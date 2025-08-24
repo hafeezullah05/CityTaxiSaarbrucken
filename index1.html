@@ -584,10 +584,18 @@
     function calc(){
       const lang = localStorage.getItem('cts_lang') || 'en';
       let L;
-      if(lang==='de'){
-        L = { base:'Grundgebühr', dist:'Strecke', wait:'Wartezeit', add:'Zusatzkosten', total:'Gesamtschätzung', minutes:'Min', perHour:'@ 32 €/Std.', type_day:'Tagestarif', type_night:'Nachttarif' };
-      } else if(lang==='fr'){
-        L = { base:'Prise en charge', dist:'Distance', wait:'Attente', add:'Suppléments', total:'Total estimé', minutes:'min', perHour:'@ 32 €/h', type_day:'tarif jour', type_night:'tarif nuit/jours fériés' };
+      if(lang==='de'||lang==='fr'){
+        L = {
+          base: lang==='de' ? 'Grundgebühr' : 'Prise en charge',
+          dist: lang==='de' ? 'Strecke' : 'Distance',
+          wait: lang==='de' ? 'Wartezeit' : 'Attente',
+          add: lang==='de' ? 'Zusatzkosten' : 'Suppléments',
+          total: lang==='de' ? 'Gesamtschätzung' : 'Total estimé',
+          minutes: lang==='de' ? 'Min' : 'min',
+          perHour: lang==='de' ? '@ 32 €/Std.' : '@ 32 €/h',
+          type_day: lang==='de' ? 'Tagestarif' : 'tarif jour',
+          type_night: lang==='de' ? 'Nachttarif' : 'tarif nuit/jours fériés'
+        };
       } else {
         L = { base:'Base', dist:'Distance', wait:'Waiting', add:'Additional', total:'Total Estimate', minutes:'min', perHour:'@ €32/h', type_day:'day', type_night:'night/holiday' };
       }
@@ -622,12 +630,9 @@
       document.getElementById('message')?.setAttribute('placeholder', ph.message || '');
       const sel = document.getElementById('timeType');
       if(sel){
-      if(lang==='de'){
-        sel.options[0].text = 'Tag (06:00–22:00)';
-        sel.options[1].text = 'Nacht / Sonn- & Feiertage';
-      } else if(lang==='fr'){
-        sel.options[0].text = 'Jour (06:00–22:00)';
-        sel.options[1].text = 'Nuit / dimanches & jours fériés';
+      if(lang==='de'||lang==='fr'){
+        sel.options[0].text = lang==='de' ? 'Tag (06:00–22:00)' : 'Jour (06:00–22:00)';
+        sel.options[1].text = lang==='de' ? 'Nacht / Sonn- & Feiertage' : 'Nuit / dimanches & jours fériés';
       } else {
         sel.options[0].text = 'Day (06:00–22:00)';
         sel.options[1].text = 'Night / Sundays & Holidays';
@@ -667,14 +672,7 @@
     addEventListener('scroll', setActive, {passive:true});
 
     const revealEls = document.querySelectorAll('.reveal');
-    const ro = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){
-          e.target.classList.add('in');
-          ro.unobserve(e.target);
-        }
-      });
-    }, {threshold:.18});
+    const ro = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } }); }, {threshold:.18});
     revealEls.forEach(el=>ro.observe(el));
 
     (function(){ const layers = document.querySelectorAll('[data-parallax]'); if(!layers.length) return; let raf=false;
@@ -688,8 +686,7 @@
         });
         raf=false;
       }
-      function onScroll(){
-        if(!raf){ raf=true; requestAnimationFrame(apply);}
+      function onScroll(){ if(!raf){ raf=true; requestAnimationFrame(apply);}
       }
       apply();
       addEventListener('scroll', onScroll, {passive:true});
@@ -701,13 +698,9 @@
       if(!imgs.length) return;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const active = new Set();
-      const io = new IntersectionObserver((entries)=>{
-        entries.forEach(e=>{
+      const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{
           if(e.isIntersecting) active.add(e.target);
-          else {
-            active.delete(e.target);
-            e.target.style.transform='translate3d(0,0,0)';
-          }
+          else { active.delete(e.target); e.target.style.transform='translate3d(0,0,0)'; }
         });
       }, {root:null, rootMargin:'10% 0px 10% 0px', threshold:0});
       imgs.forEach(img=>io.observe(img));
@@ -724,8 +717,7 @@
         });
         ticking=false;
       }
-      function onScroll(){
-        if(!ticking){ ticking=true; requestAnimationFrame(update);}
+      function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update);}
       }
       update();
       addEventListener('scroll', onScroll, {passive:true});
@@ -786,122 +778,6 @@
         }
       }catch(_){ status.textContent = (lang==='de') ? 'Netzwerkfehler. Später erneut versuchen.' : 'Network error. Please try again later.'; }
     }); }
-  });
-
-    (function(){
-      const slideshowContainer = document.getElementById('slideshow-container');
-      if (!slideshowContainer) return;
-
-      const images = Array.from(slideshowContainer.querySelectorAll('.slide-image'));
-      let currentImageIndex = 0;
-
-      function showNextImage() {
-        images[currentImageIndex].classList.remove('active');
-        currentImageIndex = (currentImageIndex + 1) % images.length;
-        images[currentImageIndex].classList.add('active');
-      }
-
-      // Start slideshow only if there are images
-      if (images.length > 0) {
-        setInterval(showNextImage, 2000); // Change image every 2 seconds
-      }
-    })();
-  </script>
-</body>
-</html>
-
-    function calc(){
-      const lang = localStorage.getItem('cts_lang') || 'en';
-      let L;
-      if(lang==='de'){
-        L = { base:'Grundgebühr', dist:'Strecke', wait:'Wartezeit', add:'Zusatzkosten', total:'Gesamtschätzung', minutes:'Min', perHour:'@ 32 €/Std.', type_day:'Tagestarif', type_night:'Nachttarif' };
-      } else if(lang==='fr'){
-        L = { base:'Prise en charge', dist:'Distance', wait:'Attente', add:'Suppléments', total:'Total estimé', minutes:'min', perHour:'@ 32 €/h', type_day:'tarif jour', type_night:'tarif nuit/jours fériés' };
-      } else {
-        L = { base:'Base', dist:'Distance', wait:'Waiting', add:'Additional', total:'Total Estimate', minutes:'min', perHour:'@ €32/h', type_day:'day', type_night:'night/holiday' };
-      }
-      const km = Math.max(0, parseFloat((document.getElementById('distance')?.value || 0)));
-      const waitMin = Math.max(0, parseFloat((document.getElementById('waiting')?.value || 0)));
-      const extras = Math.max(0, parseFloat((document.getElementById('extras')?.value || 0)));
-      const type = document.getElementById('timeType')?.value || 'day';
-      const base = 4.50; let dist = 0;
-      if(type==='day'){ if(km <= 2){ dist = km * 2.70; } else if(km <= 10){ dist = (2*2.70) + (km-2)*2.50; } else { dist = (2*2.70) + (8*2.50) + (km-10)*2.30; } }
-      else { if(km <= 2){ dist = km * 2.70; } else { dist = (2*2.70) + (km-2)*2.60; } }
-      const wait = (32/60) * waitMin; const total = base + dist + wait + extras;
-      const euro = n => new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
-      document.getElementById('result').innerHTML = [
-        `<div><strong>${L.base}:</strong> ${euro(base)}</div>`,
-        `<div><strong>${L.dist}:</strong> ${euro(dist)} <span class='muted'>(${km.toFixed(1)} km, ${type==='day'?L.type_day:L.type_night})</span></div>`,
-        `<div><strong>${L.wait}:</strong> ${euro(wait)} <span class='muted'>(${(waitMin|0)} ${L.minutes} ${L.perHour})</span></div>`,
-        extras?`<div><strong>${L.add}:</strong> ${euro(extras)}</div>`:'',
-        `<hr style='border:none;border-top:1px solid var(--stroke);margin:8px 0'>`,
-        `<div style='font-size:1.25rem'><strong>${L.total}:</strong> ${euro(total)}</div>`
-      ].join('');
-    }
-
-    const textIds = ['tg1','tg2','tg3','lead','hero_bullets','h_services','services_intro','s_air_title','s_air_desc','s_corp_title','s_corp_desc','s_city_title','s_city_desc','s_krank_title','s_krank_desc','s_db_title','s_db_desc','s_payment_title','s_payment_desc','h_fleet','fleet_intro','fleet_spec1','fleet_spec2','h_tariff','tariff_intro','day_title','night_title','t_basic','t_u2','t_u10','t_f10','t_wait','t_basic2','t_u2b','t_o2','calc_title','lbl_tariff','lbl_distance','lbl_waiting','lbl_extras','h_reviews','reviews_intro','reviews_fallback','btn_view_reviews','btn_leave_review','h_booking','booking_intro','lbl_name','lbl_email','lbl_phone','lbl_message','booking_hint','booking_fast_title','booking_fast_desc','booking_fast_call','h_find','business_title','business_bullets','privacy','gdpr1','gdpr2','lnk_imprint','lnk_privacy','lnk_jobs','lnk_contact','cookie_title','cookie_text','cookie_link1','cookie_link2','cookie_link3','cookie_link4','essentialsCookies','declineCookies','acceptCookies', 'content_responsibility', 'jobs', 'copyright_text', 'nav_home', 'nav_services', 'nav_fleet', 'nav_tariff', 'nav_booking', 'nav_location'];
-
-    function applyLang(lang){
-      const dict = i18n[lang] || i18n.en;
-      textIds.forEach(id=>{ const el = document.getElementById(id); if(el && dict[id]) el.textContent = dict[id]; });
-      const ph = dict.placeholders || {};
-      document.getElementById('name')?.setAttribute('placeholder', ph.name || '');
-      document.getElementById('email')?.setAttribute('placeholder', ph.email || '');
-      document.getElementById('phone')?.setAttribute('placeholder', ph.phone || '');
-      document.getElementById('message')?.setAttribute('placeholder', ph.message || '');
-      const sel = document.getElementById('timeType');
-      if(sel){
-      if(lang==='de'){
-        sel.options[0].text = 'Tag (06:00–22:00)';
-        sel.options[1].text = 'Nacht / Sonn- & Feiertage';
-      } else if(lang==='fr'){
-        sel.options[0].text = 'Jour (06:00–22:00)';
-        sel.options[1].text = 'Nuit / dimanches & jours fériés';
-      } else {
-        sel.options[0].text = 'Day (06:00–22:00)';
-        sel.options[1].text = 'Night / Sundays & Holidays';
-      }
-    }
-      document.querySelectorAll('#langGroup .chip').forEach(ch=>ch.classList.toggle('active', ch.dataset.lang===lang));
-      document.documentElement.setAttribute('lang', lang);
-      localStorage.setItem('cts_lang', lang);
-      calc();
-    }
-
-    const initialLang = localStorage.getItem('cts_lang') || 'de';
-    applyLang(initialLang);
-    document.getElementById('langGroup')?.addEventListener('click', (e)=>{ const btn = e.target.closest('.chip'); if(!btn) return; applyLang(btn.dataset.lang); });
-
-    const header = document.querySelector('header');
-    const links = document.querySelectorAll('.nav-links a');
-    links.forEach(a=>{ if(a.getAttribute('href').startsWith('#')){ a.addEventListener('click', (ev)=>{ ev.preventDefault(); const el = document.querySelector(a.getAttribute('href')); if(!el) return; const y = el.getBoundingClientRect().top + window.pageYOffset - (header?.offsetHeight||70) - 10; window.scrollTo({top: Math.max(y,0), behavior:'smooth'}); }); } });
-    const sections = ['#home','#services','#fleet','#tariff','#booking','#location'].map(s=>document.querySelector(s));
-    function setActive(){ const y = window.scrollY + (header?.offsetHeight||70) + 20; let current = null; sections.forEach(sec=>{ if(sec && sec.offsetTop <= y) current = sec.id; }); links.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#' + current)); }
-    setActive(); addEventListener('scroll', setActive, {passive:true});
-
-    const revealEls = document.querySelectorAll('.reveal');
-    const ro = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target);} }); }, {threshold:.18});
-    revealEls.forEach(el=>ro.observe(el));
-
-    (function(){ const layers = document.querySelectorAll('[data-parallax]'); if(!layers.length) return; let raf=false; function apply(){ const top = window.pageYOffset; layers.forEach(el=>{ const s = parseFloat(el.dataset.parallax||0); const parentTop = (el.closest('section')?.offsetTop)||0; const y = (top - parentTop) * s; el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`; }); raf=false; } function onScroll(){ if(!raf){ raf=true; requestAnimationFrame(apply);} } apply(); addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', apply); })();
-
-    (function(){ const imgs = Array.from(document.querySelectorAll('[data-parallax-img]')); if(!imgs.length) return; if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const active = new Set(); const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) active.add(e.target); else { active.delete(e.target); e.target.style.transform='translate3d(0,0,0)'; } }); }, {root:null, rootMargin:'10% 0px 10% 0px', threshold:0}); imgs.forEach(img=>io.observe(img)); let ticking=false; function update(){ const mid = (innerHeight || document.documentElement.clientHeight) / 2; active.forEach(el=>{ const rect = el.getBoundingClientRect(); const center = rect.top + rect.height/2; const prog = (center - mid) / mid; const speed = parseFloat(el.getAttribute('data-parallax-img')) || 0.15; const dy = -prog * (120 * speed); el.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`; }); ticking=false; } function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update);} } update(); addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', update); })();
-
-    const cookie = document.getElementById('cookie'); const ck = localStorage.getItem('cts_cookies'); if(!ck){ cookie.style.display='block'; }
-    document.getElementById('acceptCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','accepted'); cookie.style.display='none'; });
-    document.getElementById('declineCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','declined'); cookie.style.display='none'; });
-    document.getElementById('essentialsCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','essentials'); cookie.style.display='none'; });
-
-    if(document.getElementById('distance')) document.getElementById('distance').value = 7.5;
-    if(document.getElementById('waiting')) document.getElementById('waiting').value = 5;
-    document.getElementById('calculateFare')?.addEventListener('click', calc);
-
-    (function(){ const fab = document.getElementById('fab'), fabMain = document.getElementById('fabMain'); if(!fab||!fabMain) return; fabMain.addEventListener('click', ()=>fab.classList.toggle('open')); document.addEventListener('click', (e)=>{ if(!fab.contains(e.target)) fab.classList.remove('open'); }); document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') fab.classList.remove('open'); }); })();
-
-    (function(){ const liveKey='cts_live', banner=document.getElementById('liveBanner'), btn=document.getElementById('enableLive'); function enable(){ localStorage.setItem(liveKey,'1'); if(banner) banner.style.display='none'; document.querySelectorAll('iframe[data-src]').forEach(el=>{ const src=el.getAttribute('data-src'); if(src){ el.setAttribute('src',src); el.removeAttribute('data-src'); } }); } const allowed = localStorage.getItem(liveKey)==='1'; if(!allowed && banner){ banner.style.display='block'; } if(allowed) enable(); btn?.addEventListener('click', enable); })();
-
-    const bookingForm = document.getElementById('bookingForm');
-    if(bookingForm){ bookingForm.addEventListener('submit', async (e)=>{ e.preventDefault(); const status = document.getElementById('bookingStatus'); const lang = localStorage.getItem('cts_lang') || 'en'; status.textContent = (lang==='de') ? 'Senden…' : 'Sending…'; const data = { Name: bookingForm.Name.value, Email: bookingForm.Email.value, Phone: bookingForm.Phone.value, Message: bookingForm.Message.value, _subject: 'New Taxi Booking Request — City Taxi Saarbrücken', _template:'table' }; try{ const res = await fetch('https://formsubmit.co/ajax/Umar.abbas1987@gmail.com',{ method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data) }); if(res.ok){ bookingForm.reset(); status.textContent = (lang==='de') ? 'Vielen Dank! Wir haben Ihre Anfrage erhalten.' : 'Thank you! We have received your request.'; } else { status.textContent = (lang==='de') ? 'Fehler beim Senden. Bitte versuchen Sie es erneut.' : 'Sending failed. Please try again.'; } }catch(_){ status.textContent = (lang==='de') ? 'Netzwerkfehler. Später erneut versuchen.' : 'Network error. Please try again later.'; } }); }
   });
 
     (function(){
