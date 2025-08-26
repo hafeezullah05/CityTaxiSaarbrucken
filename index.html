@@ -131,14 +131,7 @@
         <div class="nav-links" id="navMenu">
           <a href="#home" id="nav_home">Home</a>
           <a href="#services" id="nav_services">Services</a>
-          <a href="#fleet" id="nav_fleet">Fleet</a>
           <a href="#tariff" id="nav_tariff">Tariff</a>
-          <a href="#booking" id="nav_booking">Booking</a>
-          <a href="#location" id="nav_location">Contact</a>
-        </div>
-        <div class="top-ctas">
-          <a class="ico wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><img src="images/whatsapp.webp" alt="WhatsApp" style="width: 24px; height: 24px;"></a>
-          <a class="ico call" href="tel:+4915560777077" aria-label="Call" title="Call"><img src="images/call.png" alt="Call" style="width: 24px; height: 24px;"></a>
         </div>
         <div class="toggles">
           <div class="chip-group" id="langGroup" aria-label="Language">
@@ -224,7 +217,7 @@
     </div>
   </section>
 
-  <section id="fleet" class="fleet">
+  <section class="fleet" style="display: none;">
     <div class="container">
       <h2 class="reveal" id="h_fleet">Taxi Fleet</h2>
       <p class="muted reveal" id="fleet_intro">Comfortable, spacious, and safe — vehicles for solo rides and groups.</p>
@@ -314,7 +307,7 @@
     </div>
   </section>
 
-  <section id="booking">
+  <section style="display: none;">
     <div class="container">
       <h2 class="reveal" id="h_booking">Booking</h2>
       <p class="muted reveal" id="booking_intro">Prefer WhatsApp or a quick call? Use the buttons in the header. For email bookings, fill out the form below.</p>
@@ -354,7 +347,7 @@
     </div>
   </section>
 
-  <section id="location">
+  <section style="display: none;">
     <div class="container">
       <h2 class="reveal" id="h_find">Find Us</h2>
       <div class="location-grid">
@@ -395,7 +388,6 @@
         <a href="#imprint" id="lnk_imprint">Imprint</a>
         <a href="#privacy" id="lnk_privacy">Data protection</a>
         <a href="#jobs" id="lnk_jobs">Job advertisements</a>
-        <a href="#contact" id="lnk_contact">Contact</a>
       </div>
       <p id="jobs" class="muted" style="margin:12px 0 0">Job advertisements: We occasionally hire professional drivers with a valid German passenger transport license. Call for the available positions.</p>
       <p id="copyright_text" class="muted" style="margin:8px 0 0">© <span id="y"></span> City Taxi Saarbrücken. All rights reserved.</p>
@@ -467,7 +459,7 @@
         privacy:'Data Protection (GDPR)',
         gdpr1: 'We process personal data (e.g., contact details and booking information) solely to provide taxi services and handle your requests. Legal bases: Art. 6(1)(b) & (f) GDPR. We do not share data with third parties unless required by law or necessary to fulfill the service. Data is retained only as long as needed for these purposes and legal obligations. You have the right to access, rectify, erase, restrict processing, data portability, and to object. You also have the right to lodge a complaint with your supervisory authority.',
         gdpr2: 'By using this website you consent to the use of functional cookies necessary for operation. Analytics cookies are only used if you accept them in the banner.',
-        lnk_imprint:'Imprint', lnk_privacy:'Data protection', lnk_jobs:'Job advertisements', lnk_contact:'Contact',
+        lnk_imprint:'Imprint', lnk_privacy:'Data protection', lnk_jobs:'Job advertisements',
         cookie_title:'Your privacy is important to us.',
         cookie_text: 'We use cookies to enable you to use our site, understand how you use our site and to improve your overall experience. Cookies also allow us to personalize content and provide advertising that may be relevant to you. You can learn more about our cookies and manage your preferences using this tool. Please note that Strictly Necessary cookies are required and cannot be disabled. As such, they are the only cookies that are enabled by default. By continuing to use our site, you accept our use of cookies, revised',
         cookie_link1: 'Privacy Policy',
@@ -480,10 +472,7 @@
         placeholders:{name:'Your full name', email:'you@example.com', phone:'+49 …', message:'Pickup address, destination, date & time, passengers, luggage…'},
         nav_home: 'Home',
         nav_services: 'Services',
-        nav_fleet: 'Fleet',
-        nav_tariff: 'Tariff',
-        nav_booking: 'Booking',
-        nav_location: 'Contact'
+        nav_tariff: 'Tariff'
       },
       de: { tg1:'Zuverlässig', tg2:'Schnell', tg3:'Faire Tarife',
         lead:'24/7 Fahrten in Saarbrücken und Umgebung — Flughafentransfer, Firmenabholung und entspannte Stadtfahrten. Transparente, behördlich geregelte Preise. Online buchen, anrufen oder per WhatsApp.',
@@ -514,7 +503,7 @@
         privacy:'Datenschutz (DSGVO)',
         gdpr1:'Wir verarbeiten personenbezogene Daten (z. B. Kontakt- und Buchungsdaten) ausschließlich zur Erbringung von Taxidienstleistungen und zur Bearbeitung Ihrer Anfragen. Rechtsgrundlagen: Art. 6 Abs. 1 lit. b & f DSGVO. Eine Weitergabe erfolgt nur, wenn gesetzlich erforderlich oder zur Vertragserfüllung nötig. Die Daten werden nur so lange gespeichert, wie es für diese Zwecke und gesetzliche Pflichten erforderlich ist. Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Kontakt: Umar.abbas1987@gmail.com. Zudem besteht ein Beschwerderecht bei der zuständigen Aufsichtsbehörde.',
         gdpr2:'Durch die Nutzung dieser Website stimmen Sie technisch notwendigen Cookies zu. Analyse-Cookies verwenden wir nur nach Ihrer Einwilligung.',
-        lnk_imprint:'Impressum', lnk_privacy:'Datenschutz', lnk_jobs:'Stellenanzeigen', lnk_contact:'Kontakt',
+        lnk_imprint:'Impressum', lnk_privacy:'Datenschutz', lnk_jobs:'Stellenanzeigen',
         cookie_title:'Ihre Privatsphäre ist uns wichtig.',
         cookie_text: 'Wir verwenden Cookies, damit Sie unsere Website nutzen können, um zu verstehen, wie Sie unsere Website nutzen, und um Ihr Gesamterlebnis zu verbessern. Cookies ermöglichen es uns auch, Inhalte zu personalisieren und für Sie relevante Werbung bereitzustellen. Mit diesem Tool können Sie mehr über unsere Cookies erfahren und Ihre Präferenzen verwalten. Bitte beachten Sie, dass unbedingt erforderliche Cookies erforderlich sind und nicht deaktiviert werden können. Daher sind sie die einzigen Cookies, die standardmäßig aktiviert sind. Indem Sie unsere Website weiterhin nutzen, akzeptieren Sie unsere Verwendung von Cookies, die überarbeitete',
         cookie_link1: 'Datenschutz-Bestimmungen',
@@ -527,10 +516,7 @@
         placeholders:{name:'Ihr vollständiger Name', email:'sie@example.com', phone:'+49 …', message:'Abholadresse, Ziel, Datum & Uhrzeit, Personen, Gepäck…'},
         nav_home: 'Startseite',
         nav_services: 'Leistungen',
-        nav_fleet: 'Flotte',
-        nav_tariff: 'Tarif',
-        nav_booking: 'Buchung',
-        nav_location: 'Kontakt'
+        nav_tariff: 'Tarif'
       },
       fr: { tg1:'Fiable', tg2:'Rapide', tg3:'Tarifs équitables',
         lead:'Service 24/7 à Sarrebruck et alentours — transferts aéroport, prises en charge entreprises et trajets urbains fluides. Tarifs transparents et réglementés. Réservez en ligne, appelez ou WhatsApp.',
@@ -561,7 +547,7 @@
         privacy:'Protection des données (RGPD)',
         gdpr1:'Nous traitons les données personnelles (p. ex. coordonnées et infos de réservation) uniquement pour fournir les services de taxi et traiter vos demandes. Bases juridiques : art. 6(1)(b) et (f) RGPD. Aucune transmission à des tiers sauf obligation légale ou nécessité du service. Les données sont conservées uniquement pendant la durée nécessaire et les obligations légales. Vous disposez des droits d\'accès, de rectification, d\'effacement, de limitation, de portabilité et d\'opposition. Contact : Umar.abbas1987@gmail.com. Vous pouvez aussi saisir votre autorité de contrôle.',
         gdpr2:'En utilisant ce site, vous acceptez les cookies techniques nécessaires. Des cookies d\'analyse ne sont utilisés qu\'avec votre consentement.',
-        lnk_imprint:'Mentions légales', lnk_privacy:'Protection des données', lnk_jobs:'Offres d\'emploi', lnk_contact:'Contact',
+        lnk_imprint:'Mentions légales', lnk_privacy:'Protection des données', lnk_jobs:'Offres d\'emploi',
         cookie_title:'Votre vie privée est importante pour nous.',
         cookie_text: 'Nous utilisons des cookies pour vous permettre d\'utiliser notre site, pour comprendre comment vous utilisez notre site et pour améliorer votre expérience globale. Les cookies nous permettent également de personnaliser le contenu et de fournir des publicités susceptibles de vous intéresser. Vous pouvez en savoir plus sur nos cookies et gérer vos préférences à l\'aide de cet outil. Veuillez noter que les cookies strictement nécessaires sont requis et ne peuvent pas être désactivés. En tant que tels, ce sont les seuls cookies activés par défaut. En continuant à utiliser notre site, vous acceptez notre utilisation des cookies, version révisée',
         cookie_link1: 'Politique de confidentialité',
@@ -574,10 +560,7 @@
         placeholders:{name:'Votre nom complet', email:'vous@example.com', phone:'+49 …', message:'Adresse de départ, destination, date & heure, passagers, bagages…'},
         nav_home: 'Accueil',
         nav_services: 'Services',
-        nav_fleet: 'Flotte',
-        nav_tariff: 'Tarif',
-        nav_booking: 'Réservation',
-        nav_location: 'Contact'
+        nav_tariff: 'Tarif'
       }
     };
 
@@ -618,7 +601,7 @@
       ].join('');
     }
 
-    const textIds = ['tg1','tg2','tg3','lead','hero_bullets','h_services','services_intro','s_air_title','s_air_desc','s_corp_title','s_corp_desc','s_city_title','s_city_desc','s_krank_title','s_krank_desc','s_db_title','s_db_desc','s_payment_title','s_payment_desc','h_fleet','fleet_intro','fleet_spec1','fleet_spec2','h_tariff','tariff_intro','day_title','night_title','t_basic','t_u2','t_u10','t_f10','t_wait','t_basic2','t_u2b','t_o2','calc_title','lbl_tariff','lbl_distance','lbl_waiting','lbl_extras','h_reviews','reviews_intro','reviews_fallback','btn_view_reviews','btn_leave_review','h_booking','booking_intro','lbl_name','lbl_email','lbl_phone','lbl_message','booking_hint','booking_fast_title','booking_fast_desc','booking_fast_call','h_find','business_title','business_bullets','privacy','gdpr1','gdpr2','lnk_imprint','lnk_privacy','lnk_jobs','lnk_contact','cookie_title','cookie_text','cookie_link1','cookie_link2','cookie_link3','cookie_link4','essentialsCookies','declineCookies','acceptCookies', 'content_responsibility', 'jobs', 'copyright_text', 'nav_home', 'nav_services', 'nav_fleet', 'nav_tariff', 'nav_booking', 'nav_location'];
+    const textIds = ['tg1','tg2','tg3','lead','hero_bullets','h_services','services_intro','s_air_title','s_air_desc','s_corp_title','s_corp_desc','s_city_title','s_city_desc','s_krank_title','s_krank_desc','s_db_title','s_db_desc','s_payment_title','s_payment_desc','h_fleet','fleet_intro','fleet_spec1','fleet_spec2','h_tariff','tariff_intro','day_title','night_title','t_basic','t_u2','t_u10','t_f10','t_wait','t_basic2','t_u2b','t_o2','calc_title','lbl_tariff','lbl_distance','lbl_waiting','lbl_extras','h_reviews','reviews_intro','reviews_fallback','btn_view_reviews','btn_leave_review','h_booking','booking_intro','lbl_name','lbl_email','lbl_phone','lbl_message','booking_hint','booking_fast_title','booking_fast_desc','booking_fast_call','h_find','business_title','business_bullets','privacy','gdpr1','gdpr2','lnk_imprint','lnk_privacy','lnk_jobs','cookie_title','cookie_text','cookie_link1','cookie_link2','cookie_link3','cookie_link4','essentialsCookies','declineCookies','acceptCookies', 'content_responsibility', 'jobs', 'copyright_text', 'nav_home', 'nav_services', 'nav_tariff'];
 
     function applyLang(lang){
       const dict = i18n[lang] || i18n.en;
@@ -659,7 +642,7 @@
         window.scrollTo({top: Math.max(y,0), behavior:'smooth'});
       });
     } });
-    const sections = ['#home','#services','#fleet','#tariff','#booking','#location'].map(s=>document.querySelector(s));
+    const sections = ['#home','#services','#tariff'].map(s=>document.querySelector(s));
     function setActive(){
       const y = window.scrollY + (header?.offsetHeight||70) + 20;
       let current = null;
