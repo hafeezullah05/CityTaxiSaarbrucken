@@ -79,6 +79,14 @@
     }
     .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
     .reveal.in{opacity:1;transform:none}
+    .nav-links{display:none;flex-direction:column;gap:18px;position:absolute;top:70px;left:0;background:var(--bg-soft);width:100%;padding:20px;border-top:1px solid var(--stroke)}
+    .nav-links.active{display:flex}
+    .hamburger{display:block;cursor:pointer;background:0 0;border:none;padding:0}
+    .hamburger .bar{display:block;width:25px;height:3px;margin:5px auto;background-color:var(--text);transition:.4s}
+    @media (min-width: 801px) {
+      .nav-links{display:flex;flex-direction:row;position:static;width:auto;padding:0;border:none;}
+      .hamburger{display:none}
+    }
     @media (max-width: 960px){ .hero-wrap,.tariff,.location{grid-template-columns:1fr} }
     @media (max-width: 800px){ .grid-3{grid-template-columns:1fr} .grid-2{grid-template-columns:1fr} nav{gap:10px} }
     body.light{ --bg:#f7f9fc; --bg-soft:#ffffff; --card:#ffffff; --text:#0b0f17; --muted:#475467; --stroke:rgba(0,0,0,.12);
@@ -96,10 +104,10 @@
     .top-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
     @media (max-width:800px){ .top-ctas{display:none} }
     .fab{position:fixed;right:18px;bottom:18px;z-index:1100}
-    .fab .dial{position:absolute;right:0;bottom:64px;display:none;flex-direction:column;gap:8px}
-    .fab.open .dial{display:flex}
+    .fab .dial{position:absolute;right:0;bottom:18px;display:flex;flex-direction:column;gap:8px}
+    
     .fab .bubble{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--stroke);box-shadow:var(--shadow);cursor:pointer}
-    .fab .bubble.main{background:linear-gradient(180deg,#121a29,#0f1521);color:#fff}
+    .fab .bubble.main{background:linear-gradient(180deg,#121a29,#0f1521);color:#fff;display:none;}
     .fab .bubble.wa{background:linear-gradient(180deg,#15d186,#0dbf78);color:#fff}
     .fab .bubble.call{background:linear-gradient(180deg,#ffd166,#f7c54b);color:#222}
     body.light .fab .bubble.main{background:#0b0f17}
@@ -133,6 +141,11 @@
           <a href="#services" id="nav_services">Services</a>
           <a href="#tariff" id="nav_tariff">Tariff</a>
         </div>
+        <button class="hamburger" id="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
         <div class="toggles">
           <div class="chip-group" id="langGroup" aria-label="Language">
             <button class="chip" data-lang="en" type="button">EN</button>
@@ -166,7 +179,7 @@
         <h1 class="reveal">City Taxi Saarbrücken</h1>
         <p class="lead reveal" id="lead">24/7 rides in Saarbrücken and beyond — airport transfers, corporate pick-ups, and smooth intra-city trips. Transparent, regulated pricing. Book online, call, or WhatsApp.</p>
         <div class="cta-row reveal">
-          <a class="btn acc" href="tel:+4915560777077">📞 Call Now</a>
+          <a class="btn acc" href="tel:+4915560777077">📞 Call Now +4915560777077</a>
           <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener">💬 WhatsApp</a>
           
         </div>
@@ -217,7 +230,7 @@
     </div>
   </section>
 
-  <section class="fleet" style="display: none;">
+  <section id="fleet" class="fleet">
     <div class="container">
       <h2 class="reveal" id="h_fleet">Taxi Fleet</h2>
       <p class="muted reveal" id="fleet_intro">Comfortable, spacious, and safe — vehicles for solo rides and groups.</p>
@@ -307,7 +320,7 @@
     </div>
   </section>
 
-  <section style="display: none;">
+  <section id="booking">
     <div class="container">
       <h2 class="reveal" id="h_booking">Booking</h2>
       <p class="muted reveal" id="booking_intro">Prefer WhatsApp or a quick call? Use the buttons in the header. For email bookings, fill out the form below.</p>
@@ -347,7 +360,7 @@
     </div>
   </section>
 
-  <section style="display: none;">
+  <section id="location">
     <div class="container">
       <h2 class="reveal" id="h_find">Find Us</h2>
       <div class="location-grid">
@@ -631,6 +644,13 @@
     applyLang(initialLang);
     document.getElementById('langGroup')?.addEventListener('click', (e)=>{ const btn = e.target.closest('.chip'); if(!btn) return; applyLang(btn.dataset.lang); });
 
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
     const header = document.querySelector('header');
     const links = document.querySelectorAll('.nav-links a');
     links.forEach(a=>{ if(a.getAttribute('href').startsWith('#')){
@@ -718,15 +738,7 @@
     if(document.getElementById('waiting')) document.getElementById('waiting').value = 5;
     document.getElementById('calculateFare')?.addEventListener('click', calc);
 
-    (function(){ const fab = document.getElementById('fab'), fabMain = document.getElementById('fabMain'); if(!fab||!fabMain) return;
-      fabMain.addEventListener('click', ()=>fab.classList.toggle('open'));
-      document.addEventListener('click', (e)=>{
-        if(!fab.contains(e.target)) fab.classList.remove('open');
-      });
-      document.addEventListener('keydown', (e)=>{
-        if(e.key==='Escape') fab.classList.remove('open');
-      });
-    })();
+    
 
     (function(){
       const liveKey='cts_live', banner=document.getElementById('liveBanner'), btn=document.getElementById('enableLive');
