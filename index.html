@@ -477,7 +477,7 @@
         tariff_intro:'Taxi fares in Saarland are regulated by law. You pay only the legally required amount. The fare consists of a base fee, distance, and any waiting time. Additional charges may apply.',
         day_title:'Day tariff (06:00–22:00)', night_title:'Night tariff (22:00–06:00) and Sundays/Public Holidays (00:00–24:00)',
         t_basic:'Basic fee', t_u2:'Up to 2 km', t_u10:'Up to 10 km', t_f10:'From 10 km', t_wait:'Waiting time (per hour)', t_o2:'Over 2 km',
-        calc_title:'Estimate your fare', lbl_tariff:'Tariff', lbl_distance:'Distance (km)', lbl_waiting:'Waiting time (minutes)', lbl_extras:'Additional charges (€)',
+        calc_title:'Estimate your fare', lbl_tariff:'Tariff', lbl_distance:'Distance (km)', lbl_waiting:'Waiting time (minutes)', lbl_extras:'Additional charges (€)', lbl_passengers:'Total Passengers',
         calc_disclaimer:'This is an estimate based on the official tariff. Final fare may vary due to traffic, route, and additional charges (e.g., tolls, special requests).',
         est_base:'Base', est_distance:'Distance', est_waiting:'Waiting', est_add:'Additional', est_total:'Total Estimate', minutes:'min', perHour:'@ €32/h',
         h_reviews:'Google Reviews', reviews_intro:'We love your feedback. Read what riders say, and leave your own review to help others choose with confidence.', reviews_fallback:'If the embedded reviews don’t load, please use the buttons above to open Google directly.',
@@ -526,7 +526,7 @@
         tariff_intro:'Taxitarife im Saarland sind gesetzlich geregelt. Sie zahlen nur den vorgeschriebenen Betrag. Der Fahrpreis setzt sich aus Grundgebühr, Strecke und ggf. Wartezeit zusammen. Zusätzliche Zuschläge können anfallen.',
         day_title:'Tagestarif (06:00–22:00)', night_title:'Nachttarif (22:00–06:00) sowie Sonn- & Feiertage (00:00–24:00)',
         t_basic:'Grundgebühr', t_u2:'Bis 2 km', t_u10:'Bis 10 km', t_f10:'Ab 10 km', t_wait:'Wartezeit (pro Stunde)', t_o2:'Über 2 km',
-        calc_title:'Fahrpreis schätzen', lbl_tariff:'Tarif', lbl_distance:'Strecke (km)', lbl_waiting:'Wartezeit (Minuten)', lbl_extras:'Zusatzkosten (€)',
+        calc_title:'Fahrpreis schätzen', lbl_tariff:'Tarif', lbl_distance:'Strecke (km)', lbl_waiting:'Wartezeit (Minuten)', lbl_extras:'Zusatzkosten (€)', lbl_passengers:'Gesamtzahl der Passagiere',
         calc_disclaimer:'Dies ist eine Schätzung gemäß offiziellem Tarif. Der Endpreis kann je nach Verkehr, Route und Zuschlägen (z. B. Maut, Sonderwünsche) abweichen.',
         est_base:'Grundgebühr', est_distance:'Strecke', est_waiting:'Wartezeit', est_add:'Zusatzkosten', est_total:'Gesamtschätzung', minutes:'Min', perHour:'@ 32 €/Std.',
         h_reviews:'Google-Bewertungen', reviews_intro:'Ihre Meinung zählt! Lesen Sie echte Bewertungen und schreiben Sie selbst eine Rezension — so helfen Sie anderen bei der Auswahl.', reviews_fallback:'Falls die Einbettung nicht lädt, nutzen Sie bitte die Buttons oben.',
@@ -571,7 +571,7 @@
         tariff_intro:'Les tarifs taxi en Sarre sont réglementés par la loi. Vous payez uniquement le montant légal. Le prix comprend la prise en charge, la distance et l\'éventuel temps d\'attente. Des suppléments peuvent s\'appliquer.',
         day_title:'Tarif jour (06:00–22:00)', night_title:'Tarif nuit (22:00–06:00) et dimanches/jours fériés (00:00–24:00)',
         t_basic:'Prise en charge', t_u2:'Jusqu\'à 2 km', t_u10:'Jusqu\'à 10 km', t_f10:'À partir de 10 km', t_wait:'Temps d\'attente (par heure)', t_o2:'Au-delà de 2 km',
-        calc_title:'Estimez votre course', lbl_tariff:'Tarif', lbl_distance:'Distance (km)', lbl_waiting:'Temps d\'attente (minutes)', lbl_extras:'Suppléments (€)',
+        calc_title:'Estimez votre course', lbl_tariff:'Tarif', lbl_distance:'Distance (km)', lbl_waiting:'Temps d\'attente (minutes)', lbl_extras:'Suppléments (€)', lbl_passengers:'Nombre total de passagers',
         calc_disclaimer:'Ceci est une estimation basée sur le tarif officiel. Le prix final peut varier selon le trafic, l\'itinéraire et les suppléments (péages, demandes spéciales, etc.).',
         est_base:'Prise en charge', est_distance:'Distance', est_waiting:'Attente', est_add:'Suppléments', est_total:'Total estimé', minutes:'min', perHour:'@ 32 €/h',
         h_reviews:'Avis Google', reviews_intro:'Votre avis compte ! Lisez les témoignages et laissez le vôtre pour aider les autres à choisir en confiance.', reviews_fallback:'Si les avis intégrés ne se chargent pas, utilisez les boutons ci‑dessus pour ouvrir Google.',
@@ -603,25 +603,21 @@
     };
 
     function calc(){
-      const lang = localStorage.getItem('cts_lang') || 'en';
-      let L;
-      if(lang==='de'||lang==='fr'){
-        L = {
-          base: lang==='de' ? 'Grundgebühr' : 'Prise en charge',
-          dist: lang==='de' ? 'Strecke' : 'Distance',
-          wait: lang==='de' ? 'Wartezeit' : 'Attente',
-          add: lang==='de' ? 'Zusatzkosten' : 'Suppléments',
-          passengers: lang==='de' ? 'Gesamtzahl der Passagiere' : 'Nombre total de passagers',
+      const lang = localStorage.getItem('cts_lang') || 'de';
+      const dict = i18n[lang] || i18n.en;
+      const L = {
+          base: dict.est_base,
+          dist: dict.est_distance,
+          wait: dict.est_waiting,
+          add: dict.est_add,
+          passengers: dict.lbl_passengers,
           pass_surcharge: lang==='de' ? 'Zuschlag für mehr als 4 Passagiere' : 'Supplément pour plus de 4 passagers',
-          total: lang==='de' ? 'Gesamtschätzung' : 'Total estimé',
-          minutes: lang==='de' ? 'Min' : 'min',
-          perHour: lang==='de' ? '@ 32 €/Std.' : '@ 32 €/h',
+          total: dict.est_total,
+          minutes: dict.minutes,
+          perHour: dict.perHour,
           type_day: lang==='de' ? 'Tagestarif' : 'tarif jour',
           type_night: lang==='de' ? 'Nachttarif' : 'tarif nuit/jours fériés'
-        };
-      } else {
-        L = { base:'Base', dist:'Distance', wait:'Waiting', add:'Additional', passengers:'Total Passengers', pass_surcharge:'Surcharge for >4 passengers', total:'Total Estimate', minutes:'min', perHour:'@ €32/h', type_day:'day', type_night:'night/holiday' };
-      }
+      };
       const km = Math.max(0, parseFloat((document.getElementById('distance')?.value || 0)));
       const passengers = Math.max(1, parseFloat((document.getElementById('passengers')?.value || 1)));
       const waitMin = Math.max(0, parseFloat((document.getElementById('waiting')?.value || 0)));
