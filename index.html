@@ -288,6 +288,10 @@
           <input id="distance" type="number" min="0" step="0.1" placeholder="e.g. 7.5" />
         </div>
         <div class="row">
+          <label for="passengers" id="lbl_passengers">Total Passengers</label>
+          <input id="passengers" type="number" min="1" step="1" value="1" />
+        </div>
+        <div class="row">
           <label for="waiting" id="lbl_waiting">Waiting time (minutes)</label>
           <input id="waiting" type="number" min="0" step="1" placeholder="e.g. 5" />
         </div>
@@ -575,6 +579,8 @@
           dist: lang==='de' ? 'Strecke' : 'Distance',
           wait: lang==='de' ? 'Wartezeit' : 'Attente',
           add: lang==='de' ? 'Zusatzkosten' : 'Suppléments',
+          passengers: lang==='de' ? 'Gesamtzahl der Passagiere' : 'Nombre total de passagers',
+          pass_surcharge: lang==='de' ? 'Zuschlag für mehr als 4 Passagiere' : 'Supplément pour plus de 4 passagers',
           total: lang==='de' ? 'Gesamtschätzung' : 'Total estimé',
           minutes: lang==='de' ? 'Min' : 'min',
           perHour: lang==='de' ? '@ 32 €/Std.' : '@ 32 €/h',
@@ -582,22 +588,29 @@
           type_night: lang==='de' ? 'Nachttarif' : 'tarif nuit/jours fériés'
         };
       } else {
-        L = { base:'Base', dist:'Distance', wait:'Waiting', add:'Additional', total:'Total Estimate', minutes:'min', perHour:'@ €32/h', type_day:'day', type_night:'night/holiday' };
+        L = { base:'Base', dist:'Distance', wait:'Waiting', add:'Additional', passengers:'Total Passengers', pass_surcharge:'Surcharge for >4 passengers', total:'Total Estimate', minutes:'min', perHour:'@ €32/h', type_day:'day', type_night:'night/holiday' };
       }
       const km = Math.max(0, parseFloat((document.getElementById('distance')?.value || 0)));
+      const passengers = Math.max(1, parseFloat((document.getElementById('passengers')?.value || 1)));
       const waitMin = Math.max(0, parseFloat((document.getElementById('waiting')?.value || 0)));
       const extras = Math.max(0, parseFloat((document.getElementById('extras')?.value || 0)));
       const type = document.getElementById('timeType')?.value || 'day';
       const base = 4.50; let dist = 0;
       if(type==='day'){ if(km <= 2){ dist = km * 2.70; } else if(km <= 10){ dist = (2*2.70) + (km-2)*2.50; } else { dist = (2*2.70) + (8*2.50) + (km-10)*2.30; } } 
       else { if(km <= 2){ dist = km * 2.70; } else { dist = (2*2.70) + (km-2)*2.60; } }
-      const wait = (32/60) * waitMin; const total = base + dist + wait + extras;
+      const wait = (32/60) * waitMin;
+      let passengerSurcharge = 0;
+      if (passengers > 4) {
+        passengerSurcharge = 10;
+      }
+      const total = base + dist + wait + extras + passengerSurcharge;
       const euro = n => new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
       document.getElementById('result').innerHTML = [
         `<div><strong>${L.base}:</strong> ${euro(base)}</div>`,
         `<div><strong>${L.dist}:</strong> ${euro(dist)} <span class='muted'>(${km.toFixed(1)} km, ${type==='day'?L.type_day:L.type_night})</span></div>`,
         `<div><strong>${L.wait}:</strong> ${euro(wait)} <span class='muted'>(${(waitMin|0)} ${L.minutes} ${L.perHour})</span></div>`,
         extras?`<div><strong>${L.add}:</strong> ${euro(extras)}</div>`:'',
+        passengerSurcharge?`<div><strong>${L.pass_surcharge}:</strong> ${euro(passengerSurcharge)}</div>`:'',
         `<hr style='border:none;border-top:1px solid var(--stroke);margin:8px 0'>`,
         `<div style='font-size:1.25rem'><strong>${L.total}:</strong> ${euro(total)}</div>`
       ].join('');
@@ -608,6 +621,17 @@
     function applyLang(lang){
       const dict = i18n[lang] || i18n.en;
       textIds.forEach(id=>{ const el = document.getElementById(id); if(el && dict[id]) el.textContent = dict[id]; });
+      // Hardcoded update for lbl_passengers
+      const lblPassengers = document.getElementById('lbl_passengers');
+      if (lblPassengers) {
+        if (lang === 'de') {
+          lblPassengers.textContent = 'Gesamtzahl der Passagiere';
+        } else if (lang === 'fr') {
+          lblPassengers.textContent = 'Nombre total de passagers';
+        } else {
+          lblPassengers.textContent = 'Total Passengers';
+        }
+      }
       const ph = dict.placeholders || {};
       document.getElementById('name')?.setAttribute('placeholder', ph.name || '');
       document.getElementById('email')?.setAttribute('placeholder', ph.email || '');
