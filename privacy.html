@@ -166,10 +166,10 @@
 
 <section>
   <div class="container">
-    <h2>Data Protection (GDPR)</h2>
+    <h2 id="h_privacy_title">Data Protection (GDPR)</h2>
     <div class="card">
-      <p>We process personal data (e.g., contact details and booking information) solely to provide taxi services and handle your requests. Legal bases: Art. 6(1)(b) &amp; (f) GDPR. We do not share data with third parties unless required by law or necessary to fulfill the service. Data is retained only as long as needed for these purposes and legal obligations. You have the right to access, rectify, erase, restrict processing, data portability, and to object. You also have the right to lodge a complaint with your supervisory authority.</p>
-      <p>By using this website you consent to the use of functional cookies necessary for operation. Analytics cookies are only used if you accept them in the banner.</p>
+      <p id="privacy_text1">We process personal data (e.g., contact details and booking information) solely to provide taxi services and handle your requests. Legal bases: Art. 6(1)(b) &amp; (f) GDPR. We do not share data with third parties unless required by law or necessary to fulfill the service. Data is retained only as long as needed for these purposes and legal obligations. You have the right to access, rectify, erase, restrict processing, data portability, and to object. You also have the right to lodge a complaint with your supervisory authority.</p>
+      <p id="privacy_text2">By using this website you consent to the use of functional cookies necessary for operation. Analytics cookies are only used if you accept them in the banner.</p>
     </div>
   </div>
 </section>
@@ -247,6 +247,104 @@
       document.getElementById('acceptCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','accepted'); cookie.style.display='none'; });
       document.getElementById('declineCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','declined'); cookie.style.display='none'; });
       document.getElementById('essentialsCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','essentials'); cookie.style.display='none'; });
+    });
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const i18n = {
+        en: {
+          h_privacy_title: "Data Protection (GDPR)",
+          privacy_text1: "We process personal data (e.g., contact details and booking information) solely to provide taxi services and handle your requests. Legal bases: Art. 6(1)(b) &amp; (f) GDPR. We do not share data with third parties unless required by law or necessary to fulfill the service. Data is retained only as long as needed for these purposes and legal obligations. You have the right to access, rectify, erase, restrict processing, data portability, and to object. You also have the right to lodge a complaint with your supervisory authority.",
+          privacy_text2: "By using this website you consent to the use of functional cookies necessary for operation. Analytics cookies are only used if you accept them in the banner."
+        },
+        de: {
+          h_privacy_title: "Datenschutz (DSGVO)",
+          privacy_text1: "Wir verarbeiten personenbezogene Daten (z. B. Kontakt- und Buchungsdaten) ausschließlich zur Erbringung von Taxidienstleistungen und zur Bearbeitung Ihrer Anfragen. Rechtsgrundlagen: Art. 6 Abs. 1 lit. b & f DSGVO. Eine Weitergabe erfolgt nur, wenn gesetzlich erforderlich oder zur Vertragserfüllung nötig. Die Daten werden nur so lange gespeichert, wie es für diese Zwecke und gesetzliche Pflichten erforderlich ist. Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Kontakt: Umar.abbas1987@gmail.com. Zudem besteht ein Beschwerderecht bei der zuständigen Aufsichtsbehörde.",
+          privacy_text2: "Durch die Nutzung dieser Website stimmen Sie technisch notwendigen Cookies zu. Analyse-Cookies verwenden wir nur nach Ihrer Einwilligung."
+        },
+        fr: {
+          h_privacy_title: "Protection des données (RGPD)",
+          privacy_text1: "Nous traitons les données personnelles (p. ex. coordonnées et infos de réservation) uniquement pour fournir les services de taxi et traiter vos demandes. Bases juridiques : art. 6(1)(b) et (f) RGPD. Aucune transmission à des tiers sauf obligation légale ou nécessité du service. Les données sont conservées uniquement pendant la durée nécessaire et les obligations légales. Vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Contact : Umar.abbas1987@gmail.com. Vous pouvez aussi saisir votre autorité de contrôle.",
+          privacy_text2: "En utilisant ce site, vous acceptez les cookies techniques nécessaires. Des cookies d'analyse ne sont utilisés qu'avec votre consentement."
+        }
+      };
+
+      const textIds = ['h_privacy_title', 'privacy_text1', 'privacy_text2'];
+
+      function applyLang(lang) {
+        const dict = i18n[lang] || i18n.en;
+        textIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && dict[id]) {
+            el.textContent = dict[id];
+          }
+        });
+        document.documentElement.setAttribute('lang', lang);
+        localStorage.setItem('cts_lang', lang);
+      }
+
+      const initialLang = localStorage.getItem('cts_lang') || 'en'; // Default to English if not set
+      applyLang(initialLang);
+
+      // Add event listener for language chips if they exist in privacy.html
+      const langGroup = document.getElementById('langGroup');
+      if (langGroup) {
+        langGroup.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch.dataset.lang === initialLang));
+        langGroup.addEventListener('click', (e) => {
+          const btn = e.target.closest('.chip');
+          if (!btn) return;
+          applyLang(btn.dataset.lang);
+        });
+      }
+    });
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const i18n = {
+        en: {
+          h_privacy_title: "Data Protection (GDPR)",
+          privacy_text1: "We process personal data (e.g., contact details and booking information) solely to provide taxi services and handle your requests. Legal bases: Art. 6(1)(b) &amp; (f) GDPR. We do not share data with third parties unless required by law or necessary to fulfill the service. Data is retained only as long as needed for these purposes and legal obligations. You have the right to access, rectify, erase, restrict processing, data portability, and to object. You also have the right to lodge a complaint with your supervisory authority.",
+          privacy_text2: "By using this website you consent to the use of functional cookies necessary for operation. Analytics cookies are only used if you accept them in the banner."
+        },
+        de: {
+          h_privacy_title: "Datenschutz (DSGVO)",
+          privacy_text1: "Wir verarbeiten personenbezogene Daten (z. B. Kontakt- und Buchungsdaten) ausschließlich zur Erbringung von Taxidienstleistungen und zur Bearbeitung Ihrer Anfragen. Rechtsgrundlagen: Art. 6 Abs. 1 lit. b & f DSGVO. Eine Weitergabe erfolgt nur, wenn gesetzlich erforderlich oder zur Vertragserfüllung nötig. Die Daten werden nur so lange gespeichert, wie es für diese Zwecke und gesetzliche Pflichten erforderlich ist. Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Kontakt: Umar.abbas1987@gmail.com. Zudem besteht ein Beschwerderecht bei der zuständigen Aufsichtsbehörde.",
+          privacy_text2: "Durch die Nutzung dieser Website stimmen Sie technisch notwendigen Cookies zu. Analyse-Cookies verwenden wir nur nach Ihrer Einwilligung."
+        },
+        fr: {
+          h_privacy_title: "Protection des données (RGPD)",
+          privacy_text1: "Nous traitons les données personnelles (p. ex. coordonnées et infos de réservation) uniquement pour fournir les services de taxi et traiter vos demandes. Bases juridiques : art. 6(1)(b) et (f) RGPD. Aucune transmission à des tiers sauf obligation légale ou nécessité du service. Les données sont conservées uniquement pendant la durée nécessaire et les obligations légales. Vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Contact : Umar.abbas1987@gmail.com. Vous pouvez aussi saisir votre autorité de contrôle.",
+          privacy_text2: "En utilisant ce site, vous acceptez les cookies techniques nécessaires. Des cookies d'analyse ne sont utilisés qu'avec votre consentement."
+        }
+      };
+
+      const textIds = ['h_privacy_title', 'privacy_text1', 'privacy_text2'];
+
+      function applyLang(lang) {
+        const dict = i18n[lang] || i18n.en;
+        textIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && dict[id]) {
+            el.textContent = dict[id];
+          }
+        });
+        document.documentElement.setAttribute('lang', lang);
+        localStorage.setItem('cts_lang', lang);
+      }
+
+      const initialLang = localStorage.getItem('cts_lang') || 'en'; // Default to English if not set
+      applyLang(initialLang);
+
+      // Add event listener for language chips if they exist in privacy.html
+      const langGroup = document.getElementById('langGroup');
+      if (langGroup) {
+        langGroup.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch.dataset.lang === initialLang));
+        langGroup.addEventListener('click', (e) => {
+          const btn = e.target.closest('.chip');
+          if (!btn) return;
+          applyLang(btn.dataset.lang);
+        });
+      }
     });
   </script>
 </body>

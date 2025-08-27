@@ -128,7 +128,7 @@
     .slide-image.active {
       display: block; /* Show the active image */
     }
-      .location-grid{display:grid;grid-template-columns:0.5fr 1.5fr;gap:16px}
+      .location-grid{display:grid;grid-template-columns:1fr;gap:16px}
   </style>
 </head>
 <body>
@@ -371,12 +371,7 @@
     <div class="container">
       <h2 class="reveal" id="h_find">Find Us</h2>
       <div class="location-grid">
-        <div class="card reveal">
-          <h3 style="margin-top:0" id="business_title">Business Address</h3>
-          <p><strong>City Taxi Saarbrücken</strong><br/>Ursulinenstr. 42<br/>66111 Saarbrücken</p>
-          <p>Phone: <a href="tel:+4915560777077">+49 155 607 770 77</a><br/>Email: <a href="mailto:Umar.abbas1987@gmail.com">Umar.abbas1987@gmail.com</a></p>
-          <p class="muted" id="business_bullets">Open 24/7 • Card payments • Receipts on request</p>
-        </div>
+        
         <div class="map reveal">
           <iframe title="Map of City Taxi Saarbrücken" loading="lazy" allowfullscreen data-src="https://www.google.com/maps?q=Ursulinenstr.+42,+66111+Saarbr%C3%BCcken&output=embed"></iframe>
         </div>
@@ -390,6 +385,8 @@
       
     </div>
     <div class="container" style="margin-top:14px">
+      <p id="job_ads_text" class="muted" style="margin:12px 0 0">Job advertisements: We occasionally hire professional drivers with a valid German passenger transport license. Call for the available positions.</p>
+      <br><br>
       <div class="footer-links">
         <a href="imprint.html" id="lnk_imprint">Imprint</a>
         <a href="privacy.html" id="lnk_privacy">Data protection</a>
@@ -426,7 +423,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     const $ = id => document.getElementById(id);
     const fmt = n => new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
-    $('y').textContent = new Date().getFullYear();
+    $('y').textContent = '2025';
     const savedTheme = localStorage.getItem('cts_theme') || 'dark';
     document.body.classList.toggle('light', savedTheme==='light');
     $('themeToggle')?.addEventListener('change', e=>{
@@ -616,22 +613,11 @@
       ].join('');
     }
 
-    const textIds = ['tg1','tg2','tg3','lead','hero_bullets','h_services','services_intro','s_air_title','s_air_desc','s_corp_title','s_corp_desc','s_city_title','s_city_desc','s_krank_title','s_krank_desc','s_db_title','s_db_desc','s_payment_title','s_payment_desc','h_fleet','fleet_intro','fleet_spec1','fleet_spec2','h_tariff','tariff_intro','day_title','night_title','t_basic','t_u2','t_u10','t_f10','t_wait','t_basic2','t_u2b','t_o2','calc_title','lbl_tariff','lbl_distance','lbl_waiting','lbl_extras','h_reviews','reviews_intro','reviews_fallback','btn_view_reviews','btn_leave_review','h_booking','booking_intro','lbl_name','lbl_email','lbl_phone','lbl_message','booking_hint','booking_fast_title','booking_fast_desc','booking_fast_call','h_find','business_title','business_bullets','privacy','gdpr1','gdpr2','lnk_imprint','lnk_privacy','lnk_jobs','cookie_title','cookie_text','cookie_link1','cookie_link2','cookie_link3','cookie_link4','essentialsCookies','declineCookies','acceptCookies', 'content_responsibility', 'jobs', 'copyright_text', 'nav_home', 'nav_services', 'nav_tariff'];
+    const textIds = ['tg1','tg2','tg3','lead','hero_bullets','h_services','services_intro','s_air_title','s_air_desc','s_corp_title','s_corp_desc','s_city_title','s_city_desc','s_krank_title','s_krank_desc','s_db_title','s_db_desc','s_payment_title','s_payment_desc','h_fleet','fleet_intro','fleet_spec1','fleet_spec2','h_tariff','tariff_intro','day_title','night_title','t_basic','t_u2','t_u10','t_f10','t_wait','t_basic2','t_u2b','t_o2','calc_title','lbl_tariff','lbl_distance','lbl_waiting','lbl_extras','lbl_passengers','h_reviews','reviews_intro','reviews_fallback','btn_view_reviews','btn_leave_review','h_booking','booking_intro','lbl_name','lbl_email','lbl_phone','lbl_message','booking_hint','booking_fast_title','booking_fast_desc','booking_fast_call','h_find','business_title','business_bullets','privacy','gdpr1','gdpr2','lnk_imprint','lnk_privacy','lnk_jobs','cookie_title','cookie_text','cookie_link1','cookie_link2','cookie_link3','cookie_link4','essentialsCookies','declineCookies','acceptCookies', 'content_responsibility', 'jobs', 'copyright_text', 'nav_home', 'nav_services', 'nav_tariff'];
 
     function applyLang(lang){
       const dict = i18n[lang] || i18n.en;
       textIds.forEach(id=>{ const el = document.getElementById(id); if(el && dict[id]) el.textContent = dict[id]; });
-      // Hardcoded update for lbl_passengers
-      const lblPassengers = document.getElementById('lbl_passengers');
-      if (lblPassengers) {
-        if (lang === 'de') {
-          lblPassengers.textContent = 'Gesamtzahl der Passagiere';
-        } else if (lang === 'fr') {
-          lblPassengers.textContent = 'Nombre total de passagers';
-        } else {
-          lblPassengers.textContent = 'Total Passengers';
-        }
-      }
       const ph = dict.placeholders || {};
       document.getElementById('name')?.setAttribute('placeholder', ph.name || '');
       document.getElementById('email')?.setAttribute('placeholder', ph.email || '');
