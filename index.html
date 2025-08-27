@@ -104,10 +104,13 @@
     .top-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
     @media (max-width:800px){ .top-ctas{display:none} }
     .fab{position:fixed;right:18px;bottom:18px;z-index:1100}
-    .fab .dial{position:absolute;right:0;bottom:18px;display:flex;flex-direction:column;gap:8px}
+    .fab .dial{position:absolute;right:0;bottom:64px;display:flex;flex-direction:column;gap:8px}
+    .fab.minimized .dial{display:none;}
+    .fab.minimized .bubble.main{display:flex;} /* Show main button when minimized */
+    .fab .bubble.main{display:none;} /* Hide main button when not minimized */
     
     .fab .bubble{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--stroke);box-shadow:var(--shadow);cursor:pointer}
-    .fab .bubble.main{background:linear-gradient(180deg,#121a29,#0f1521);color:#fff;display:none;}
+    .fab .bubble.main{background:linear-gradient(180deg,#121a29,#0f1521);color:#fff;display:flex;}
     .fab .bubble.wa{background:linear-gradient(180deg,#15d186,#0dbf78);color:#fff}
     .fab .bubble.call{background:linear-gradient(180deg,#ffd166,#f7c54b);color:#222}
     body.light .fab .bubble.main{background:#0b0f17}
@@ -740,6 +743,10 @@
 
     
 
+        if(document.getElementById('calculateFare')) document.getElementById('calculateFare').addEventListener('click', calc);
+
+    
+
     (function(){
       const liveKey='cts_live', banner=document.getElementById('liveBanner'), btn=document.getElementById('enableLive');
       function enable(){
@@ -754,6 +761,34 @@
       if(!allowed && banner){ banner.style.display='block'; }
       if(allowed) enable();
       btn?.addEventListener('click', enable);
+    })();
+
+    (function(){
+      const fab = document.getElementById('fab');
+      const fabMain = document.getElementById('fabMain');
+
+      if(!fab || !fabMain) return;
+
+      // Initially, the FAB is not minimized (i.e., expanded)
+      fab.classList.remove('minimized');
+
+      fabMain.addEventListener('click', ()=>{
+        fab.classList.toggle('minimized');
+      });
+
+      // Close when clicking outside, but only if not minimized
+      document.addEventListener('click', (e)=>{
+        if(!fab.contains(e.target) && !fab.classList.contains('minimized')) {
+          fab.classList.add('minimized'); // Minimize when clicking outside
+        }
+      });
+
+      // Minimize on Escape key, but only if not minimized
+      document.addEventListener('keydown', (e)=>{
+        if(e.key==='Escape' && !fab.classList.contains('minimized')) {
+          fab.classList.add('minimized'); // Minimize on Escape
+        }
+      });
     })();
 
     const bookingForm = document.getElementById('bookingForm');
