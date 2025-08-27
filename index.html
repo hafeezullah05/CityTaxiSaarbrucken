@@ -164,12 +164,7 @@
     </div>
   </header>
 
-  <div class="live-banner" id="liveBanner" style="display:none">
-    <div class="container" style="display:flex;gap:10px;align-items:center;justify-content:space-between">
-      <span class="muted">External content (maps, reviews & images) is paused to reduce preview prompts.</span>
-      <button class="btn small acc" id="enableLive" type="button">Enable live content</button>
-    </div>
-  </div>
+  
 
   <section id="home" class="hero">
     <div class="hero-parallax" aria-hidden="true">
@@ -463,6 +458,7 @@
         gdpr1: 'We process personal data (e.g., contact details and booking information) solely to provide taxi services and handle your requests. Legal bases: Art. 6(1)(b) & (f) GDPR. We do not share data with third parties unless required by law or necessary to fulfill the service. Data is retained only as long as needed for these purposes and legal obligations. You have the right to access, rectify, erase, restrict processing, data portability, and to object. You also have the right to lodge a complaint with your supervisory authority.',
         gdpr2: 'By using this website you consent to the use of functional cookies necessary for operation. Analytics cookies are only used if you accept them in the banner.',
         lnk_imprint:'Imprint', lnk_privacy:'Data protection', lnk_jobs:'Find Us',
+        job_ads_text:'Job advertisements: We occasionally hire professional drivers with a valid German passenger transport license. Call for the available positions.',
         cookie_title:'Your privacy is important to us.',
         cookie_text: 'We use cookies to enable you to use our site, understand how you use our site and to improve your overall experience. Cookies also allow us to personalize content and provide advertising that may be relevant to you. You can learn more about our cookies and manage your preferences using this tool. Please note that Strictly Necessary cookies are required and cannot be disabled. As such, they are the only cookies that are enabled by default. By continuing to use our site, you accept our use of cookies, revised',
         cookie_link1: 'Privacy Policy',
@@ -507,6 +503,7 @@
         gdpr1:'Wir verarbeiten personenbezogene Daten (z. B. Kontakt- und Buchungsdaten) ausschließlich zur Erbringung von Taxidienstleistungen und zur Bearbeitung Ihrer Anfragen. Rechtsgrundlagen: Art. 6 Abs. 1 lit. b & f DSGVO. Eine Weitergabe erfolgt nur, wenn gesetzlich erforderlich oder zur Vertragserfüllung nötig. Die Daten werden nur so lange gespeichert, wie es für diese Zwecke und gesetzliche Pflichten erforderlich ist. Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Kontakt: Umar.abbas1987@gmail.com. Zudem besteht ein Beschwerderecht bei der zuständigen Aufsichtsbehörde.',
         gdpr2:'Durch die Nutzung dieser Website stimmen Sie technisch notwendigen Cookies zu. Analyse-Cookies verwenden wir nur nach Ihrer Einwilligung.',
         lnk_imprint:'Impressum', lnk_privacy:'Datenschutz', lnk_jobs:'Stellenanzeigen',
+        job_ads_text:'Stellenangebote: Wir stellen gelegentlich professionelle Fahrer mit einem gültigen deutschen Personenbeförderungsschein ein. Rufen Sie uns für die verfügbaren Positionen an.',
         cookie_title:'Ihre Privatsphäre ist uns wichtig.',
         cookie_text: 'Wir verwenden Cookies, damit Sie unsere Website nutzen können, um zu verstehen, wie Sie unsere Website nutzen, und um Ihr Gesamterlebnis zu verbessern. Cookies ermöglichen es uns auch, Inhalte zu personalisieren und für Sie relevante Werbung bereitzustellen. Mit diesem Tool können Sie mehr über unsere Cookies erfahren und Ihre Präferenzen verwalten. Bitte beachten Sie, dass unbedingt erforderliche Cookies erforderlich sind und nicht deaktiviert werden können. Daher sind sie die einzigen Cookies, die standardmäßig aktiviert sind. Indem Sie unsere Website weiterhin nutzen, akzeptieren Sie unsere Verwendung von Cookies, die überarbeitete',
         cookie_link1: 'Datenschutz-Bestimmungen',
@@ -551,6 +548,7 @@
         gdpr1:'Nous traitons les données personnelles (p. ex. coordonnées et infos de réservation) uniquement pour fournir les services de taxi et traiter vos demandes. Bases juridiques : art. 6(1)(b) et (f) RGPD. Aucune transmission à des tiers sauf obligation légale ou nécessité du service. Les données sont conservées uniquement pendant la durée nécessaire et les obligations légales. Vous disposez des droits d\'accès, de rectification, d\'effacement, de limitation, de portabilité et d\'opposition. Contact : Umar.abbas1987@gmail.com. Vous pouvez aussi saisir votre autorité de contrôle.',
         gdpr2:'En utilisant ce site, vous acceptez les cookies techniques nécessaires. Des cookies d\'analyse ne sont utilisés qu\'avec votre consentement.',
         lnk_imprint:'Mentions légales', lnk_privacy:'Protection des données', lnk_jobs:'Offres d\'emploi',
+        job_ads_text:'Offres d\'emploi : Nous recrutons occasionnellement des chauffeurs professionnels titulaires d\'un permis de transport de passagers allemand valide. Appelez pour connaître les postes disponibles.',
         cookie_title:'Votre vie privée est importante pour nous.',
         cookie_text: 'Nous utilisons des cookies pour vous permettre d\'utiliser notre site, pour comprendre comment vous utilisez notre site et pour améliorer votre expérience globale. Les cookies nous permettent également de personnaliser le contenu et de fournir des publicités susceptibles de vous intéresser. Vous pouvez en savoir plus sur nos cookies et gérer vos préférences à l\'aide de cet outil. Veuillez noter que les cookies strictement nécessaires sont requis et ne peuvent pas être désactivés. En tant que tels, ce sont les seuls cookies activés par défaut. En continuant à utiliser notre site, vous acceptez notre utilisation des cookies, version révisée',
         cookie_link1: 'Politique de confidentialité',
@@ -613,7 +611,7 @@
       ].join('');
     }
 
-    const textIds = ['tg1','tg2','tg3','lead','hero_bullets','h_services','services_intro','s_air_title','s_air_desc','s_corp_title','s_corp_desc','s_city_title','s_city_desc','s_krank_title','s_krank_desc','s_db_title','s_db_desc','s_payment_title','s_payment_desc','h_fleet','fleet_intro','fleet_spec1','fleet_spec2','h_tariff','tariff_intro','day_title','night_title','t_basic','t_u2','t_u10','t_f10','t_wait','t_basic2','t_u2b','t_o2','calc_title','lbl_tariff','lbl_distance','lbl_waiting','lbl_extras','lbl_passengers','h_reviews','reviews_intro','reviews_fallback','btn_view_reviews','btn_leave_review','h_booking','booking_intro','lbl_name','lbl_email','lbl_phone','lbl_message','booking_hint','booking_fast_title','booking_fast_desc','booking_fast_call','h_find','business_title','business_bullets','privacy','gdpr1','gdpr2','lnk_imprint','lnk_privacy','lnk_jobs','cookie_title','cookie_text','cookie_link1','cookie_link2','cookie_link3','cookie_link4','essentialsCookies','declineCookies','acceptCookies', 'content_responsibility', 'jobs', 'copyright_text', 'nav_home', 'nav_services', 'nav_tariff'];
+    const textIds = ['tg1','tg2','tg3','lead','hero_bullets','h_services','services_intro','s_air_title','s_air_desc','s_corp_title','s_corp_desc','s_city_title','s_city_desc','s_krank_title','s_krank_desc','s_db_title','s_db_desc','s_payment_title','s_payment_desc','h_fleet','fleet_intro','fleet_spec1','fleet_spec2','h_tariff','tariff_intro','day_title','night_title','t_basic','t_u2','t_u10','t_f10','t_wait','t_basic2','t_u2b','t_o2','calc_title','lbl_tariff','lbl_distance','lbl_waiting','lbl_extras','lbl_passengers','h_reviews','reviews_intro','reviews_fallback','btn_view_reviews','btn_leave_review','h_booking','booking_intro','lbl_name','lbl_email','lbl_phone','lbl_message','booking_hint','booking_fast_title','booking_fast_desc','booking_fast_call','h_find','business_title','business_bullets','privacy','gdpr1','gdpr2','lnk_imprint','lnk_privacy','lnk_jobs','job_ads_text','cookie_title','cookie_text','cookie_link1','cookie_link2','cookie_link3','cookie_link4','essentialsCookies','declineCookies','acceptCookies', 'content_responsibility', 'jobs', 'copyright_text', 'nav_home', 'nav_services', 'nav_tariff'];
 
     function applyLang(lang){
       const dict = i18n[lang] || i18n.en;
@@ -744,19 +742,10 @@
     
 
     (function(){
-      const liveKey='cts_live', banner=document.getElementById('liveBanner'), btn=document.getElementById('enableLive');
-      function enable(){
-        localStorage.setItem(liveKey,'1');
-        if(banner) banner.style.display='none';
-        document.querySelectorAll('iframe[data-src]').forEach(el=>{
-          const src=el.getAttribute('data-src');
-          if(src){ el.setAttribute('src',src); el.removeAttribute('data-src'); }
-        });
-      }
-      const allowed = localStorage.getItem(liveKey)==='1';
-      if(!allowed && banner){ banner.style.display='block'; }
-      if(allowed) enable();
-      btn?.addEventListener('click', enable);
+      document.querySelectorAll('iframe[data-src]').forEach(el=>{
+        const src=el.getAttribute('data-src');
+        if(src){ el.setAttribute('src',src); el.removeAttribute('data-src'); }
+      });
     })();
 
     (function(){
