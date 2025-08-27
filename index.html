@@ -87,7 +87,40 @@
       .nav-links{display:flex;flex-direction:row;position:static;width:auto;padding:0;border:none;}
       .hamburger{display:none}
     }
-    @media (max-width: 960px){ .hero-wrap,.tariff,.location{grid-template-columns:1fr} }
+    @media (max-width: 768px){
+      .hero-wrap{
+        grid-template-columns:1fr;
+        padding: 20px 20px;
+        justify-items: center;
+      }
+      .hero-wrap > div:first-child {
+        text-align: center;
+        max-width: 90%;
+        margin: 0 auto;
+      }
+      .tagline, h1, .lead {
+        text-align: center;
+      }
+      .lead {
+        max-width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-card {
+        margin: 20px auto 0 auto;
+        max-width: 300px;
+      }
+      .tariff,.location{grid-template-columns:1fr}
+      .cta-row{
+        flex-direction:column;
+        gap:10px;
+        align-items: center;
+        width: 100%;
+      }
+      .cta-row .btn {
+        width: 100%;
+      }
+    }
     @media (max-width: 800px){ .grid-3{grid-template-columns:1fr} .grid-2{grid-template-columns:1fr} nav{gap:10px} }
     body.light{ --bg:#f7f9fc; --bg-soft:#ffffff; --card:#ffffff; --text:#0b0f17; --muted:#475467; --stroke:rgba(0,0,0,.12);
       background:radial-gradient(1200px 600px at 80% -10%, rgba(6,214,160,.15), transparent 60%), radial-gradient(900px 450px at 10% -10%, rgba(255,209,102,.12), transparent 60%), var(--bg) }
