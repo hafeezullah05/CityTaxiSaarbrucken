@@ -323,6 +323,7 @@
       document.getElementById('essentialsCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','essentials'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
 
       const expandCookie = document.getElementById('expandCookie');
+      if(expandCookie) expandCookie.textContent = '▲';
       const cookieText = document.getElementById('cookie_text');
       expandCookie?.addEventListener('click', () => {
         if (cookieText.style.display === 'none') {
