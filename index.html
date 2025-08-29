@@ -471,6 +471,7 @@
     $('y').textContent = '2025';
     const savedTheme = localStorage.getItem('cts_theme') || 'dark';
     document.body.classList.toggle('light', savedTheme==='light');
+    const togg = document.getElementById('themeToggle'); if(togg) togg.checked = (savedTheme==='light');
     $('themeToggle')?.addEventListener('change', e=>{
       const t = e.target.checked ? 'light' : 'dark';
       document.body.classList.toggle('light', t==='light');
