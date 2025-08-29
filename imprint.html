@@ -68,14 +68,27 @@
     footer{border-top:1px solid var(--stroke);padding:40px 0;color:var(--muted)}
     .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
     .footer-links{display:flex;gap:16px;flex-wrap:wrap}
-    .cookie{position:fixed;bottom:16px;left:16px;right:16px;z-index:9999;display:none}
+    .cookie{position:fixed;bottom:16px;left:16px;right:16px;z-index:9999;}
+    .cookie-hidden{display:none;}
     .cookie .wrap{max-width:1080px;margin:auto;background:#0f1521;border:1px solid var(--stroke);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow)}
     .cookie .wrap p{margin:0;color:var(--muted)}
     .cookie .wrap .content {flex-grow: 1;}
     .cookie .wrap .cta-row {display: flex;gap: 10px;flex-shrink: 0;}
     @media (max-width: 800px) {
-      .cookie .wrap {flex-direction: column;align-items: stretch;}
-      .cookie .wrap .cta-row {margin-top: 10px;justify-content: flex-end;}
+      .cookie .wrap {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+      }
+      .cookie .wrap .content p {
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      .cookie .wrap .cta-row {
+        flex-direction: row;
+        gap: 8px;
+        justify-content: flex-end;
+      }
     }
     .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
     .reveal.in{opacity:1;transform:none}
@@ -153,7 +166,8 @@
     .switch input:checked + .slider:before{transform:translateX(20px)}
     .top-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
     @media (max-width:800px){ .top-ctas{display:none} }
-    .fab{position:fixed;right:18px;bottom:18px;z-index:1100}
+    .fab{position:fixed;right:18px;bottom:18px;z-index:10000;transition: bottom 0.3s ease;}
+    .fab.fab-raised{bottom: 150px;}
     .fab .dial{position:absolute;right:0;bottom:64px;display:flex;flex-direction:column;gap:8px}
     .fab.minimized .dial{display:none;}
     .fab.minimized .bubble.main{display:flex;} /* Show main button when minimized */
@@ -249,10 +263,11 @@
   <div class="cookie" id="cookie">
     <div class="wrap">
       <div class="content">
-        <p><strong id="cookie_title">Your privacy is important to us.</strong></p>
-        <p class="muted" id="cookie_text">We use cookies to enable you to use our site, understand how you use our site and to improve your overall experience. Cookies also allow us to personalize content and provide advertising that may be relevant to you. You can learn more about our cookies and manage your preferences using this tool. Please note that Strictly Necessary cookies are required and cannot be disabled. As such, they are the only cookies that are enabled by default. By continuing to use our site, you accept our use of cookies, revised <a href="privacy.html">Privacy Policy</a>, <a href="imprint.html">Terms of Service</a> and <a href="privacy.html">Cookie Policy</a>.</p>
+        <p><strong id="cookie_title">Ihre Privatsphäre ist uns wichtig.</strong></p>
+        <p class="muted" id="cookie_text" style="display: none;">We use cookies to enable you to use our site, understand how you use our site and to improve your overall experience. Cookies also allow us to personalize content and provide advertising that may be relevant to you. You can learn more about our cookies and manage your preferences using this tool. Please note that Strictly Necessary cookies are required and cannot be disabled. As such, they are the only cookies that are enabled by default. By continuing to use our site, you accept our use of cookies, revised <a href="#privacy">Privacy Policy</a>, <a href="#imprint">Terms of Service</a> and <a href="#privacy">Cookie Policy</a>.</p>
       </div>
       <div class="cta-row" style="margin-left:auto">
+        <button class="btn small" id="expandCookie" type="button">▼</button>
         <button class="btn small" id="essentialsCookies" type="button">Essentials only</button>
         <button class="btn small" id="declineCookies" type="button">Decline</button>
         <button class="btn small acc" id="acceptCookies" type="button">Accept</button>
@@ -294,13 +309,30 @@
         langGroup.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch===btn));
       });
 
-      // Cookie banner
       const cookie = document.getElementById('cookie');
+      const fab = document.getElementById('fab');
       const ck = localStorage.getItem('cts_cookies');
-      if(!ck){ cookie.style.display='block'; }
-      document.getElementById('acceptCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','accepted'); cookie.style.display='none'; });
-      document.getElementById('declineCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','declined'); cookie.style.display='none'; });
-      document.getElementById('essentialsCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','essentials'); cookie.style.display='none'; });
+      if(!ck){
+        cookie.classList.remove('cookie-hidden');
+        fab.classList.add('fab-raised');
+      } else {
+        cookie.classList.add('cookie-hidden');
+      }
+      document.getElementById('acceptCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','accepted'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
+      document.getElementById('declineCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','declined'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
+      document.getElementById('essentialsCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','essentials'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
+
+      const expandCookie = document.getElementById('expandCookie');
+      const cookieText = document.getElementById('cookie_text');
+      expandCookie?.addEventListener('click', () => {
+        if (cookieText.style.display === 'none') {
+          cookieText.style.display = 'block';
+          expandCookie.textContent = '▼';
+        } else {
+          cookieText.style.display = 'none';
+          expandCookie.textContent = '▲';
+        }
+      });
     });
   </script>
 </body>
