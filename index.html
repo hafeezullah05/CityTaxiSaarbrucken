@@ -378,19 +378,7 @@
       <div class="grid-2">
         <div class="card reveal">
           <form class="book" action="https://formsubmit.co/citytaxisaarbruecken@gmail.com" method="POST">
-            <input type="hidden" name="_autoresponse" value="Dear [customer name],
-
-Thank you for your booking request. We have received it and will contact you shortly to confirm your booking.
-
-Here are the details of your booking request:
-
-[booking details]
-
-Thank you for choosing our service.
-
-Sincerely,
-
-The City Taxi Saarbrücken team">
+            <input type="hidden" id="autoresponse" name="_autoresponse" value="">
             <input type="hidden" name="_cc" value="umar.abbas1987@googlemail.com">
             <label for="name">
               <span id="lbl_name">Name</span>
@@ -694,6 +682,14 @@ The City Taxi Saarbrücken team">
       document.querySelectorAll('#langGroup .chip').forEach(ch=>ch.classList.toggle('active', ch.dataset.lang===lang));
       document.documentElement.setAttribute('lang', lang);
       localStorage.setItem('cts_lang', lang);
+      const autoresponse = document.getElementById('autoresponse');
+      if(autoresponse) {
+        if(lang === 'de') {
+          autoresponse.value = `Sehr geehrte Kundin, sehr geehrter Kunde,\n\nvielen Dank für Ihre Buchungsanfrage über unsere Website.\nWir haben diese erhalten und melden uns in Kürze bei Ihnen, um die Buchung zu bestätigen.\n\nVielen Dank, dass Sie unseren Service gewählt haben.\n\nMit freundlichen Grüßen\nIhr City Taxi Saarbrücken Team`;
+        } else {
+          autoresponse.value = `Dear customer,\nThank you for your booking request made via our official website. We have received it and will contact you shortly to confirm your booking. Thank you for choosing our service.\nSincerely,\nThe City Taxi Saarbrücken team`;
+        }
+      }
       calc();
     }
 
