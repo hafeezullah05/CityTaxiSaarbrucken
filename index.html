@@ -377,7 +377,7 @@
       <p class="muted reveal" id="booking_intro">Prefer WhatsApp or a quick call? Use the buttons in the header. For email bookings, fill out the form below.</p>
       <div class="grid-2">
         <div class="card reveal">
-          <form class="book" id="bookingForm">
+          <form class="book" action="https://formsubmit.co/Umar.abbas1987@gmail.com" method="POST">
             <input type="hidden" name="_autoresponse" value="Dear [customer name],
 
 Thank you for your booking request. We have received it and will contact you shortly to confirm your booking.
@@ -835,23 +835,7 @@ The City Taxi Saarbrücken team">
       });
     })();
 
-    const bookingForm = document.getElementById('bookingForm');
-    if(bookingForm){ bookingForm.addEventListener('submit', async (e)=>{
-      e.preventDefault();
-      const status = document.getElementById('bookingStatus');
-      const lang = localStorage.getItem('cts_lang') || 'en';
-      status.textContent = (lang==='de') ? 'Senden…' : 'Sending…';
-      const data = { Name: bookingForm.Name.value, Email: bookingForm.Email.value, Phone: bookingForm.Phone.value, Message: bookingForm.Message.value, _subject: 'New Taxi Booking Request — City Taxi Saarbrücken', _template:'table' };
-      try{
-        const res = await fetch('https://formsubmit.co/ajax/Umar.abbas1987@gmail.com',{ method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data) });
-        if(res.ok){
-          bookingForm.reset();
-          status.textContent = (lang==='de') ? 'Vielen Dank! Wir haben Ihre Anfrage erhalten.' : 'Thank you! We have received your request.';
-        } else {
-          status.textContent = (lang==='de') ? 'Fehler beim Senden. Bitte versuchen Sie es erneut.' : 'Sending failed. Please try again.';
-        }
-      }catch(_){ status.textContent = (lang==='de') ? 'Netzwerkfehler. Später erneut versuchen.' : 'Network error. Please try again later.'; }
-    }); }
+    
   });
 
     (function(){
