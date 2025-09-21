@@ -211,6 +211,25 @@
       display: block; /* Show the active image */
     }
       .location-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    #scroll-to-top {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--stroke);
+      cursor: pointer;
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    #scroll-to-top:hover {
+      background: var(--bg-soft);
+    }
   </style>
 </head>
 <body>
@@ -881,6 +900,26 @@
         setInterval(showNextImage, 2000); // Change image every 2 seconds
       }
     })();
+
+    const scrollToTopBtn = document.getElementById('scroll-to-top');
+
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        scrollToTopBtn.style.display = 'flex';
+      } else {
+        scrollToTopBtn.style.display = 'none';
+      }
+    });
+
+    scrollToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
   </script>
+  <button id="scroll-to-top" title="Go to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 </body>
 </html>
