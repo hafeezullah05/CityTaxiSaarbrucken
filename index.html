@@ -227,6 +227,9 @@
       justify-content: center;
       align-items: center;
     }
+    #scroll-to-top.is-visible {
+      display: flex;
+    }
     #scroll-to-top:hover {
       background: var(--bg-soft);
     }
@@ -905,9 +908,9 @@
 
     window.addEventListener('scroll', () => {
       if (window.pageYOffset > 300) {
-        scrollToTopBtn.style.display = 'flex';
+        scrollToTopBtn.classList.add('is-visible');
       } else {
-        scrollToTopBtn.style.display = 'none';
+        scrollToTopBtn.classList.remove('is-visible');
       }
     });
 
