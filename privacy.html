@@ -186,14 +186,12 @@
       width: 24px;
       height: 24px;
       color: var(--text);
-    }
-    .theme-icon-moon {
-      display: none;
-    }
-    body.light .theme-icon-sun {
       display: none;
     }
     body.light .theme-icon-moon {
+      display: block;
+    }
+    body:not(.light) .theme-icon-sun {
       display: block;
     }
     .top-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}

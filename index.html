@@ -127,15 +127,11 @@
       .tariff,.location{grid-template-columns:1fr}
       .cta-row{
         flex-direction:column;
-        gap:20px;
         align-items: center;
         width: 100%;
       }
       .cta-row .btn {
         width: 100%;
-      }
-      .cta-row .btn:nth-child(2) {
-        margin-top: 20px;
       }
     }
     @media (max-width: 800px){ .grid-3{grid-template-columns:1fr} .grid-2{grid-template-columns:1fr} nav{gap:10px} }
@@ -165,14 +161,12 @@
       width: 24px;
       height: 24px;
       color: var(--text);
-    }
-    .theme-icon-moon {
-      display: none;
-    }
-    body.light .theme-icon-sun {
       display: none;
     }
     body.light .theme-icon-moon {
+      display: block;
+    }
+    body:not(.light) .theme-icon-sun {
       display: block;
     }
     .top-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
