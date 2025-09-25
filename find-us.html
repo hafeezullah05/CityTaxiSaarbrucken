@@ -48,6 +48,7 @@
     .btn.wa{background:linear-gradient(180deg,#15d186,#0dbf78)}
     #declineCookies{background:linear-gradient(180deg,#ef4444,#dc2626);color:#fff;border-color:#b91c1c;}
     .ico{width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--stroke);box-shadow:var(--shadow);background:linear-gradient(180deg,#111827,#0f172a)}
+    .ico:hover{transform:translateY(-1px);box-shadow:0 12px 20px rgba(0,0,0,.35)}
     .hero{position:relative;overflow:hidden;perspective:1000px}
     .hero-parallax{position:absolute;inset:0;pointer-events:none}
     .hero-parallax .p-layer{position:absolute;filter:blur(40px);opacity:.3;border-radius:50%}
@@ -221,6 +222,7 @@
     .fab .bubble.wa{background:linear-gradient(180deg,#15d186,#0dbf78);color:#fff}
     .fab .bubble.call{background:linear-gradient(180deg,#ffd166,#f7c54b);color:#222}
     body.light .fab .bubble.main{ background: var(--bg-soft); color: var(--text); border: 1px solid var(--stroke); }
+    body.light .ico{ background: var(--bg-soft); border-color: var(--stroke); color: var(--text); }
     .ico:hover{transform:translateY(-1px);box-shadow:0 12px 20px rgba(0,0,0,.35)}
     .live-banner{position:sticky;top:0;z-index:999;background:var(--bg-soft);border-bottom:1px solid var(--stroke);}
     .par-svc{will-change:transform; transform:translate3d(0,0,0)}
@@ -263,7 +265,7 @@
             <button class="chip" data-lang="de" type="button">DE</button>
             <button class="chip" data-lang="fr" type="button">FR</button>
           </div>
-          <button id="theme-toggle-btn" class="theme-toggle" title="Toggle theme">
+          <button id="theme-toggle-btn" class="ico theme-toggle" title="Toggle theme">
             <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
             <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           </button>
