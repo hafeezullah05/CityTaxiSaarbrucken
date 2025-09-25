@@ -176,6 +176,7 @@
     body.light .cookie .wrap{ background: var(--bg-soft); }
     body.light .fab .bubble.main{ background: var(--bg-soft); color: var(--text); border: 1px solid var(--stroke); }
     body.light .ico{ background: var(--bg-soft); border-color: var(--stroke); color: var(--text); }
+    body.light .ico{ background: var(--bg-soft); border-color: var(--stroke); color: var(--text); }
     body.light .nav-links a{ color: var(--text); }
     body.light .nav-links a:hover{ background: rgba(0,0,0,.06); }
     body.light .nav-links a.active{ background: rgba(0,0,0,.1); }
@@ -309,6 +310,66 @@
   </div>
 
   <script>
+    // Minimal shared JS for theme, year, hamburger and FAB
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const setYear = ()=>{ const y = document.getElementById('y'); if(y) y.textContent = new Date().getFullYear(); }; setYear();
+      const savedTheme = localStorage.getItem('cts_theme') || 'dark';
+      document.body.classList.toggle('light', savedTheme==='light');
+      document.getElementById('theme-toggle-btn')?.addEventListener('click', ()=>{
+        const isLight = document.body.classList.toggle('light');
+        localStorage.setItem('cts_theme', isLight ? 'light' : 'dark');
+      });
+      // Respect saved theme state in checkbox
+      const togg = document.getElementById('themeToggle'); if(togg) togg.checked = (savedTheme==='light');
+
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      hamburger?.addEventListener('click', ()=> navMenu.classList.toggle('active'));
+
+      const fab = document.getElementById('fab');
+      const fabMain = document.getElementById('fabMain');
+      fabMain?.addEventListener('click', ()=> fab.classList.toggle('minimized'));
+      document.addEventListener('click', (e)=>{ if(!fab.contains(e.target) && !fab.classList.contains('minimized')) fab.classList.add('minimized'); });
+      document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && !fab.classList.contains('minimized')) fab.classList.add('minimized'); });
+
+      // Language chips keep the visual state only (content is static on subpages)
+      const langGroup = document.getElementById('langGroup');
+      const savedLang = localStorage.getItem('cts_lang') || 'en';
+      langGroup?.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch.dataset.lang===savedLang));
+      langGroup?.addEventListener('click', (e)=>{
+        const btn = e.target.closest('.chip'); if(!btn) return;
+        localStorage.setItem('cts_lang', btn.dataset.lang);
+        langGroup.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch===btn));
+      });
+
+      const cookie = document.getElementById('cookie');
+      const fab = document.getElementById('fab');
+      const ck = localStorage.getItem('cts_cookies');
+      if(!ck){
+        cookie.classList.remove('cookie-hidden');
+        fab.classList.add('fab-raised');
+      } else {
+        cookie.classList.add('cookie-hidden');
+      }
+      document.getElementById('acceptCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','accepted'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
+      document.getElementById('declineCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','declined'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
+      document.getElementById('essentialsCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','essentials'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
+
+      const expandCookie = document.getElementById('expandCookie');
+      if(expandCookie) expandCookie.textContent = '▲';
+      const cookieText = document.getElementById('cookie_text');
+      expandCookie?.addEventListener('click', () => {
+        if (cookieText.style.display === 'none') {
+          cookieText.style.display = 'block';
+          expandCookie.textContent = '▼';
+        } else {
+          cookieText.style.display = 'none';
+          expandCookie.textContent = '▲';
+        }
+      });
+    });
+  </script>
+    <script>
     // Minimal shared JS for theme, year, hamburger and FAB
     document.addEventListener('DOMContentLoaded', ()=>{
       const setYear = ()=>{ const y = document.getElementById('y'); if(y) y.textContent = new Date().getFullYear(); }; setYear();
