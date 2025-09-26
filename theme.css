@@ -1,0 +1,50 @@
+
+:root{ --bg:#0b0f17; --bg-soft:#0f1521; --card:#121a29; --acc:#ffd166; --acc-2:#06d6a0; --text:#e6edf6; --muted:#98a2b3; --stroke:rgba(255,255,255,.08); --shadow:0 10px 30px rgba(0,0,0,.35); --radius:18px; }
+body.light{ --bg:#f7f9fc; --bg-soft:#ffffff; --card:#ffffff; --text:#0b0f17; --muted:#475467; --stroke:rgba(0,0,0,.12);
+      background:radial-gradient(1200px 600px at 80% -10%, rgba(6,214,160,.15), transparent 60%), radial-gradient(900px 450px at 10% -10%, rgba(255,209,102,.12), transparent 60%), var(--bg) }
+    body.light header{ background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65)); }
+    body.light .btn{ background: var(--bg-soft); border-color: var(--stroke); color: var(--text); }
+    body.light .btn.acc{ background:linear-gradient(180deg,#ffd166,#f7c54b);color:#2b2b2b;border-color:#e1b748 }
+    body.light .btn.mail { background: #0078D4; color: #fff; }
+    body.light .hero-card{ background: var(--bg-soft); }
+    body.light .card{ background: var(--bg-soft); }
+    body.light .calc{ background: var(--bg-soft); }
+    body.light .calc input, body.light .calc select{ background: #f0f3f8; color: var(--text); border-color: var(--stroke); }
+    body.light .total{ background: #f0f3f8; }
+    body.light th{ background: #f0f3f8; }
+    body.light .reviews-embed{ background: var(--bg-soft); }
+    body.light form.book input, body.light form.book textarea{ background: #f0f3f8; color: var(--text); border-color: var(--stroke); }
+    body.light .cookie .wrap{ background: var(--bg-soft); }
+    body.light .fab .bubble.main{ background: var(--bg-soft); color: var(--text); }
+    body.light .ico{ background: var(--bg-soft); border-color: var(--stroke); color: var(--text); }
+    body.light .fab .btn.wa {
+        background: linear-gradient(180deg,#15d186,#0dbf78);
+        color: #fff;
+    }
+
+    body.light .fab .btn.acc {
+        background: linear-gradient(180deg,#ffd166,#f7c54b);
+        color: #2b2b2b;
+        border-color: #e1b748;
+    }
+
+    
+    body.light .nav-links a{ color: var(--text); }
+    body.light .nav-links a:hover{ background: rgba(0,0,0,.06); }
+    body.light .nav-links a.active{ background: rgba(0,0,0,.1); }
+    .toggles{display:flex;gap:10px;align-items:center}
+    .chip-group{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--stroke);padding:4px;border-radius:999px}
+    .chip{background:transparent;border:0;color:var(--text);padding:6px 10px;border-radius:999px;cursor:pointer;opacity:1}
+    .chip.active{background:rgba(255,255,255,.1);font-weight:700;opacity:1}
+    .theme-icon-sun, .theme-icon-moon {
+      width: 24px;
+      height: 24px;
+      color: var(--text);
+      display: none;
+    }
+    body.light .theme-icon-moon {
+      display: block;
+    }
+    body:not(.light) .theme-icon-sun {
+      display: block;
+    }
