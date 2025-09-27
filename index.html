@@ -7,8 +7,235 @@
   <title>City Taxi Saarbrücken</title>
   <link rel="icon" href="images/logo png.png" type="image/png">
   <meta name="description" content="City Taxi Saarbrücken – Reliable • Fast • Fair fares. Airport, corporate, and intra-city rides. Book online, call, or WhatsApp." />
-  <link rel="stylesheet" href="theme.css">
- </head>
+  <style>
+    :root{ --bg:#0b0f17; --bg-soft:#0f1521; --card:#121a29; --acc:#ffd166; --acc-2:#06d6a0; --text:#e6edf6; --muted:#98a2b3; --stroke:rgba(255,255,255,.08); --shadow:0 10px 30px rgba(0,0,0,.35); --radius:18px; }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{ font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif; color:var(--text);
+      background:radial-gradient(1200px 600px at 80% -10%, rgba(6,214,160,.15), transparent 60%), radial-gradient(900px 450px at 10% -10%, rgba(255,209,102,.12), transparent 60%), var(--bg); line-height:1.6; scroll-behavior:smooth; }
+    a{color:var(--acc)} .container{max-width:1100px;margin:auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:1000;backdrop-filter:saturate(140%) blur(8px); background:linear-gradient(180deg, rgba(15,21,33,.85), rgba(15,21,33,.65)); border-bottom:1px solid var(--stroke)}
+    nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;}
+    .brand .logo{width:38px;height:38px;border-radius:12px;background: radial-gradient(35px 35px at 30% 30%, #fff8, #fff0 60%), linear-gradient(135deg, #ffd166, #06d6a0); box-shadow:var(--shadow);}
+    .nav-links{display:flex;gap:18px;flex-wrap:wrap}
+    .nav-links a{padding:10px 12px;border-radius:12px;border:1px solid transparent;color:var(--text);transition:background .2s ease, color .2s ease, border-color .2s ease}
+    .nav-links a:hover{border-color:var(--stroke);background:rgba(255,255,255,.06)}
+    .nav-links a.active{background:rgba(255,255,255,.1);border-color:var(--stroke)}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid var(--stroke);text-decoration:none;color:var(--text);background:linear-gradient(180deg,#121a29,#0f1521);box-shadow:var(--shadow)}
+    .btn.acc{background:linear-gradient(180deg,#ffd166,#f7c54b);color:#2b2b2b;border-color:#e1b748}
+    .btn.wa{background:linear-gradient(180deg,#15d186,#0dbf78)}
+    .btn.mail{background: #0078D4}
+    .ico{width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--stroke);box-shadow:var(--shadow);background:linear-gradient(180deg,#111827,#0f172a)}
+    .hero{position:relative;overflow:hidden;perspective:1000px}
+    .hero-parallax{position:absolute;inset:0;pointer-events:none}
+    .hero-parallax .p-layer{position:absolute;filter:blur(40px);opacity:.3;border-radius:50%}
+    .hero-parallax .l1{width:520px;height:520px;background:#ffd16622;top:-120px;left:-160px}
+    .hero-parallax .l2{width:420px;height:420px;background:#06d6a022;top:-80px;right:-120px}
+    .hero-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:68px 0}
+    .tagline{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--stroke);padding:8px 12px;border-radius:999px;font-weight:600;margin-bottom:14px}
+    h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:8px 0 14px}
+    .lead{color:var(--muted);max-width:60ch;margin-bottom:22px}
+    .phone{font-weight:700;font-size:1.25rem;letter-spacing:.3px}
+    .hero-card{border:1px solid var(--stroke);background:linear-gradient(180deg,#101827,#0d1422);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transform:translateY(10px)}
+    .hero-card img{width:100%;border-radius:14px;display:block}
+    section{padding:70px 0;border-top:1px solid var(--stroke);scroll-margin-top:90px}
+    section h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin:0 0 14px}
+    .muted{color:var(--muted)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{border:1px solid var(--stroke);background:linear-gradient(180deg,#121a29,#0f1521);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);overflow:hidden}
+    .card img{width:100%;height:170px;object-fit:cover;border-radius:14px;margin-bottom:10px;will-change:transform;transform:translateZ(0)}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .tariff{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+    table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;border:1px solid var(--stroke)}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--stroke)} tr:last-child td{border-bottom:none} th{background:#0f1521;text-align:left}
+    .calc{border:1px solid var(--stroke);border-radius:var(--radius);padding:16px;background:linear-gradient(180deg,#111a2a,#0f1521)}
+    .calc .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    .calc label{font-size:.95rem;color:var(--muted)}
+    .calc input,.calc select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--stroke);background:#0f1521;color:var(--text)}
+    .calc .total{margin-top:12px;padding:12px;border-radius:12px;background:#0f1521;border:1px dashed var(--stroke)}
+    .reviews-embed{border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;background:#0f1521}
+    .reviews-embed iframe{display:block;width:100%;height:420px;border:0}
+    form.book{display:grid;gap:12px}
+    form.book label {
+      display: grid;
+      grid-template-columns: 120px 1fr; /* Fixed width for label, rest for input */
+      align-items: center; /* Vertically align items in the row */
+      gap: 10px; /* Gap between label and input */
+    }
+    form.book input, form.book textarea{padding:12px;border-radius:12px;border:1px solid var(--stroke);background:#0f1521;color:var(--text)}
+    form.book textarea{min-height:120px;resize:vertical}
+    .location{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .map-container {
+      position: relative;
+      overflow: hidden;
+      padding-top: 56.25%; /* 16:9 Aspect Ratio */
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+    }
+    .map-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    footer{border-top:1px solid var(--stroke);padding:40px 0;color:var(--muted)}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .footer-links{display:flex;gap:16px;flex-wrap:wrap}
+    .cookie{position:fixed;bottom:16px;left:16px;right:16px;z-index:9999;display:none}
+    .cookie .wrap{max-width:1080px;margin:auto;background:#0f1521;border:1px solid var(--stroke);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow)}
+    .cookie .wrap p{margin:0;color:var(--muted)}
+    .cookie .wrap .content {flex-grow: 1;}
+    .cookie .wrap .cta-row {display: flex;gap: 10px;flex-shrink: 0;}
+    @media (max-width: 800px) {
+      .cookie .wrap {flex-direction: column;align-items: stretch;}
+      .cookie .wrap .cta-row {margin-top: 10px;justify-content: flex-end;}
+    }
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.in{opacity:1;transform:none}
+    .nav-links{display:none;flex-direction:column;gap:18px;position:absolute;top:70px;left:0;background:var(--bg-soft);width:100%;padding:20px;border-top:1px solid var(--stroke)}
+    .nav-links.active{display:flex}
+    .hamburger{display:block;cursor:pointer;background:0 0;border:none;padding:0}
+    .hamburger .bar{display:block;width:25px;height:3px;margin:5px auto;background-color:var(--text);transition:.4s}
+    @media (min-width: 801px) {
+      .nav-links{display:flex;flex-direction:row;position:static;width:auto;padding:0;border:none;}
+      .hamburger{display:none}
+    }
+    @media (max-width: 768px){
+      .hero-wrap{
+        grid-template-columns:1fr;
+        padding: 20px 20px;
+        justify-items: center;
+      }
+      .hero-wrap > div:first-child {
+        text-align: center;
+        max-width: 90%;
+        margin: 0 auto;
+      }
+      .tagline, h1, .lead {
+        text-align: center;
+      }
+      .lead {
+        max-width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-card {
+        margin: 20px auto 0 auto;
+        max-width: 300px;
+      }
+      .tariff,.location{grid-template-columns:1fr}
+      .cta-row{
+        flex-direction:column;
+        align-items: center;
+        width: 100%;
+      }
+      .cta-row .btn {
+        width: 100%;
+      }
+    }
+    @media (max-width: 800px){ .grid-3{grid-template-columns:1fr} .grid-2{grid-template-columns:1fr} nav{gap:10px} }
+    body.light{ --bg:#f7f9fc; --bg-soft:#ffffff; --card:#ffffff; --text:#0b0f17; --muted:#475467; --stroke:rgba(0,0,0,.12);
+      background:radial-gradient(1200px 600px at 80% -10%, rgba(6,214,160,.15), transparent 60%), radial-gradient(900px 450px at 10% -10%, rgba(255,209,102,.12), transparent 60%), var(--bg) }
+    body.light header{ background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65)); }
+    body.light .btn{ background: var(--bg-soft); border-color: var(--stroke); color: var(--text); }
+    body.light .btn.acc{ background:linear-gradient(180deg,#ffd166,#f7c54b);color:#2b2b2b;border-color:#e1b748 }
+    body.light .btn.mail { background: #0078D4; color: #fff; }
+    body.light .hero-card{ background: var(--bg-soft); }
+    body.light .card{ background: var(--bg-soft); }
+    body.light .calc{ background: var(--bg-soft); }
+    body.light .calc input, body.light .calc select{ background: #f0f3f8; color: var(--text); border-color: var(--stroke); }
+    body.light .total{ background: #f0f3f8; }
+    body.light th{ background: #f0f3f8; }
+    body.light .reviews-embed{ background: var(--bg-soft); }
+    body.light form.book input, body.light form.book textarea{ background: #f0f3f8; color: var(--text); border-color: var(--stroke); }
+    body.light .cookie .wrap{ background: var(--bg-soft); }
+    body.light .fab .bubble.main{ background: var(--bg-soft); color: var(--text); }
+    body.light .ico{ background: var(--bg-soft); border-color: var(--stroke); color: var(--text); }
+    body.light .fab .btn.wa {
+        background: linear-gradient(180deg,#15d186,#0dbf78);
+        color: #fff;
+    }
+
+    body.light .fab .btn.acc {
+        background: linear-gradient(180deg,#ffd166,#f7c54b);
+        color: #2b2b2b;
+        border-color: #e1b748;
+    }
+
+    
+    body.light .nav-links a{ color: var(--text); }
+    body.light .nav-links a:hover{ background: rgba(0,0,0,.06); }
+    body.light .nav-links a.active{ background: rgba(0,0,0,.1); }
+    .toggles{display:flex;gap:10px;align-items:center}
+    .chip-group{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--stroke);padding:4px;border-radius:999px}
+    .chip{background:transparent;border:0;color:var(--text);padding:6px 10px;border-radius:999px;cursor:pointer;opacity:1}
+    .chip.active{background:rgba(255,255,255,.1);font-weight:700;opacity:1}
+    .theme-icon-sun, .theme-icon-moon {
+      width: 24px;
+      height: 24px;
+      color: var(--text);
+      display: none;
+    }
+    body.light .theme-icon-moon {
+      display: block;
+    }
+    body:not(.light) .theme-icon-sun {
+      display: block;
+    }
+    .top-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    @media (max-width:800px){ .top-ctas{display:none} }
+    .fab{position:fixed;right:18px;bottom:18px;z-index:1100}
+    .fab .dial{position:absolute;right:0;bottom:64px;display:flex;flex-direction:column;gap:8px}
+    .fab.minimized .dial{display:none;} /* Show main button when minimized */
+    .fab.minimized .bubble.main{display:flex;} /* Show main button when minimized */
+    .fab .bubble.main{display:none;} /* Hide main button when not minimized */
+    
+    .fab .bubble{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--stroke);box-shadow:var(--shadow);cursor:pointer}
+    .fab .bubble.main{background:linear-gradient(180deg,#121a29,#0f1521);color:#fff;display:flex;}
+    .fab .bubble.wa{background:linear-gradient(180deg,#15d186,#0dbf78);color:#fff}
+    .fab .bubble.call{background:linear-gradient(180deg,#ffd166,#f7c54b);color:#222}
+    body.light .fab .bubble.main{background:var(--bg-soft); color:var(--text);}
+    .ico:hover{transform:translateY(-1px);box-shadow:0 12px 20px rgba(0,0,0,.35)}
+    .live-banner{position:sticky;top:0;z-index:999;background:var(--bg-soft);border-bottom:1px solid var(--stroke);}
+    .par-svc{will-change:transform; transform:translate3d(0,0,0)}
+    @media (prefers-reduced-motion: reduce){ .par-svc{transform:none !important} }
+  .slide-image {
+      width: 100%;
+      height: 420px; /* Same height as the iframe */
+      object-fit: contain; /* Ensure images cover the area */
+      display: none; /* Hide all images by default */
+      border-radius: 14px; /* Match existing card styling */
+    }
+    .slide-image.active {
+      display: block; /* Show the active image */
+    }
+      .location-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    #scroll-to-top {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--stroke);
+      cursor: pointer;
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    #scroll-to-top.is-visible {
+      display: flex;
+    }
+    #scroll-to-top:hover {
+      background: var(--bg-soft);
+    }
+  </style>
+</head>
 <body>
   <header>
     <div class="container">
@@ -296,6 +523,434 @@
     </div>
   </div>
 
-  <script src="theme.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const $ = id => document.getElementById(id);
+    const fmt = n => new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
+    $('y').textContent = '2025';
+    const savedTheme = localStorage.getItem('cts_theme') || 'dark';
+    document.body.classList.toggle('light', savedTheme === 'light');
+
+    document.getElementById('theme-toggle-btn')?.addEventListener('click', () => {
+      const isLight = document.body.classList.toggle('light');
+      localStorage.setItem('cts_theme', isLight ? 'light' : 'dark');
+    });
+
+    const i18n = {
+      en: {
+        tg1:'Reliable', tg2:'Fast', tg3:'Fair Fares',
+        lead:'24/7 rides in Saarbrücken and beyond — airport transfers, corporate pick-ups, and smooth intra-city trips. Transparent, regulated pricing. Book online, call, or WhatsApp.',
+        hero_bullets:'Always on time • Clean cars • Card payments accepted',
+        h_services:'Our Services', services_intro:'From quick city hops to business travel and airport runs — choose what you need:',
+        s_air_title:'Airport Pickup', s_air_desc:'SCN transfers made easy — terminal pickup with live flight tracking.',
+        s_corp_title:'Corporate Pickup', s_corp_desc:'Professional drivers, punctual schedules, and invoices on request.',
+        s_city_title:'Intra-City Pickup', s_city_desc:'Tap, ride, arrive — fast city trips anywhere in Saarbrücken.',
+        s_krank_title:'Medical Transport', s_krank_desc:'Reliable and comfortable transport to your medical appointments.',
+        s_db_title: 'DB Vouchers', s_db_desc: 'We accept DB vouchers for your train-to-taxi journey.',
+        s_payment_title: 'Payment Methods', s_payment_desc: 'Payment accepted by card, contactless, PayPal, or cash.',
+        h_fleet:'Taxi Fleet', fleet_intro:'Comfortable, spacious, and safe — vehicles for solo rides and groups.',
+        fleet_spec1:'👥 Up to 7 passengers • 🧳 Extra luggage', fleet_spec2:'🛋️ Executive comfort • 🔇 Quiet ride',
+        h_tariff:'Tariff & Fare Calculator',
+        tariff_intro:'Taxi fares in Saarland are regulated by law. You pay only the legally required amount. The fare consists of a base fee, distance, and any waiting time. Additional charges may apply.',
+        day_title:'Day tariff (06:00–22:00)', night_title:'Night tariff (22:00–06:00) and Sundays/Public Holidays (00:00–24:00)',
+        t_basic:'Basic fee', t_u2:'Up to 2 km', t_u10:'Up to 10 km', t_f10:'From 10 km', t_wait:'Waiting time (per hour)', t_o2:'Over 2 km',
+        calc_title:'Estimate your fare', lbl_tariff:'Tariff', lbl_distance:'Distance (km)', lbl_waiting:'Waiting time (minutes)', lbl_extras:'Additional charges (€)', lbl_passengers:'Total Passengers',
+        calc_disclaimer:'This is an estimate based on the official tariff. Final fare may vary due to traffic, route, and additional charges (e.g., tolls, special requests).',
+        est_base:'Base', est_distance:'Distance', est_waiting:'Waiting', est_add:'Additional', est_total:'Total Estimate', minutes:'min', perHour:'@ €32/h',
+        h_reviews:'Google Reviews', reviews_intro:'We love your feedback. Read what riders say, and leave your own review to help others choose with confidence.', reviews_fallback:'If the embedded reviews don’t load, please use the buttons above to open Google directly.',
+        btn_view_reviews:'🔗 View live reviews on Google', btn_leave_review:'★ Leave a Google Review',
+        h_booking:'Booking', booking_intro:'Prefer WhatsApp or a quick call? Use the buttons in the header. For email bookings, fill out the form below.',
+        lbl_name:'Name', lbl_email:'Email', lbl_phone:'Contact Number', lbl_message:'Message',
+        booking_hint:'The request will be sent directly to our inbox without opening your email app. A confirmation appears here.',
+        booking_fast_title:'Need instant confirmation?', booking_fast_desc:'For the fastest response, please call or WhatsApp us:', booking_fast_call:'📞 Call +49 155 607 770 77',
+        h_find:'Find Us', business_title:'Business Address', business_bullets:'Open 24/7 • Card payments • Receipts on request',
+        privacy:'Data Protection (GDPR)',
+        gdpr1: 'We process personal data (e.g., contact details and booking information) solely to provide taxi services and handle your requests. Legal bases: Art. 6(1)(b) & (f) GDPR. We do not share data with third parties unless required by law or necessary to fulfill the service. Data is retained only as long as needed for these purposes and legal obligations. You have the right to access, rectify, erase, restrict processing, data portability, and to object. You also have the right to lodge a complaint with your supervisory authority.',
+        gdpr2: 'By using this website you consent to the use of functional cookies necessary for operation. Analytics cookies are only used if you accept them in the banner.',
+                lnk_imprint:'Impressum', lnk_privacy:'Datenschutz', lnk_jobs:'Stellenanzeigen',
+        job_ads_text:'Stellenangebote: Wir stellen gelegentlich professionelle Fahrer mit einem gültigen deutschen Personenbeförderungsschein ein. Rufen Sie uns für die verfügbaren Positionen an.',
+        cookie_title:'Ihre Privatsphäre ist uns wichtig.',
+        job_ads_text:'Job advertisements: We occasionally hire professional drivers with a valid German passenger transport license. Call for the available positions.',
+        cookie_title:'Your privacy is important to us.',
+        job_ads_text:'Job advertisements: We occasionally hire professional drivers with a valid German passenger transport license. Call for the available positions.',
+        cookie_title:'Your privacy is important to us.',
+        cookie_text: 'We use cookies to enable you to use our site, understand how you use our site and to improve your overall experience. Cookies also allow us to personalize content and provide advertising that may be relevant to you. You can learn more about our cookies and manage your preferences using this tool. Please note that Strictly Necessary cookies are required and cannot be disabled. As such, they are the only cookies that are enabled by default. By continuing to use our site, you accept our use of cookies, revised',
+        cookie_link1: 'Privacy Policy',
+        cookie_link2: 'Terms of Service',
+        cookie_link3: 'and',
+        cookie_link4: 'Cookie Policy',
+        essentialsCookies: 'Essentials only',
+        declineCookies: 'Decline',
+        acceptCookies: 'Accept',
+        placeholders:{name:'Your full name', email:'you@example.com', phone:'+49 …', message:'Pickup address, destination, date & time, passengers, luggage…'},
+        nav_home: 'Home',
+        nav_services: 'Services',
+        nav_tariff: 'Tariff',
+        nav_booking: 'Booking'
+      },
+      de: {
+        tg1:'Zuverlässig', tg2:'Schnell', tg3:'Faire Tarife',
+        lead:'24/7 Fahrten in Saarbrücken und Umgebung — Flughafentransfer, Firmenabholung und entspannte Stadtfahrten. Transparente, behördlich geregelte Preise. Online buchen, anrufen oder per WhatsApp.',
+        hero_bullets:'Immer pünktlich • Saubere Fahrzeuge • Kartenzahlung möglich',
+        h_services:'Unsere Leistungen', services_intro:'Von kurzen Stadtfahrten bis Geschäftsreisen und Flughafentransfers — wählen Sie, was Sie brauchen:',
+        s_air_title:'Flughafentransfer', s_air_desc:'SCN ganz entspannt — Abholung am Terminal mit Live-Flugverfolgung.',
+        s_corp_title:'Firmenabholung', s_corp_desc:'Professionelle Fahrer, pünktliche Abläufe und Rechnung auf Wunsch.',
+        s_city_title:'Stadtfahrten', s_city_desc:'Einsteigen, losfahren, ankommen — schnelle Fahrten überall in Saarbrücken.',
+        s_krank_title:'Krankenfahrten', s_krank_desc:'Zuverlässiger und komfortabler Transport zu Ihren Arztterminen.',
+        s_db_title: 'DB Gutscheine', s_db_desc: 'Wir akzeptieren DB-Gutscheine für Ihre Zug-zum-Taxi-Fahrt.',
+        s_payment_title: 'Zahlungsmethoden', s_payment_desc: 'Zahlung per Karte, kontaktlos, PayPal oder bar möglich.',
+        h_fleet:'Fahrzeugflotte', fleet_intro:'Bequem, geräumig und sicher — Fahrzeuge für Alleinreisende und Gruppen.',
+        fleet_spec1:'👥 Bis zu 7 Personen • 🧳 Extra Gepäck', fleet_spec2:'🛋️ Exekutiv-Komfort • 🔇 Ruhige Fahrt',
+        h_tariff:'Tarif & Fahrpreisrechner',
+        tariff_intro:'Taxitarife im Saarland sind gesetzlich geregelt. Sie zahlen nur den vorgeschriebenen Betrag. Der Fahrpreis setzt sich aus Grundgebühr, Strecke und ggf. Wartezeit zusammen. Zusätzliche Zuschläge können anfallen.',
+        day_title:'Tagestarif (06:00–22:00)', night_title:'Nachttarif (22:00–06:00) sowie Sonn- & Feiertage (00:00–24:00)',
+        t_basic:'Grundgebühr', t_u2:'Bis 2 km', t_u10:'Bis 10 km', t_f10:'Ab 10 km', t_wait:'Wartezeit (pro Stunde)', t_o2:'Über 2 km',
+        calc_title:'Fahrpreis schätzen', lbl_tariff:'Tarif', lbl_distance:'Strecke (km)', lbl_waiting:'Wartezeit (Minuten)', lbl_extras:'Zusatzkosten (€)', lbl_passengers:'Gesamtzahl der Passagiere',
+        calc_disclaimer:'Dies ist eine Schätzung gemäß offiziellem Tarif. Der Endpreis kann je nach Verkehr, Route und Zuschlägen (z. B. Maut, Sonderwünsche) abweichen.',
+        est_base:'Grundgebühr', est_distance:'Strecke', est_waiting:'Wartezeit', est_add:'Zusatzkosten', est_total:'Gesamtschätzung', minutes:'Min', perHour:'@ 32 €/Std.',
+        h_reviews:'Google-Bewertungen', reviews_intro:'Ihre Meinung zählt! Lesen Sie echte Bewertungen und schreiben Sie selbst eine Rezension — so helfen Sie anderen bei der Auswahl.', reviews_fallback:'Falls die Einbettung nicht lädt, nutzen Sie bitte die Buttons oben.',
+        btn_view_reviews:'🔗 Bewertungen auf Google ansehen', btn_leave_review:'★ Rezension auf Google schreiben',
+        h_booking:'Buchung', booking_intro:'Lieber per WhatsApp oder Anruf? Nutzen Sie die Buttons oben. Für E-Mail-Buchungen füllen Sie das Formular aus.',
+        lbl_name:'Name', lbl_email:'E-Mail', lbl_phone:'Telefonnummer', lbl_message:'Nachricht',
+        booking_hint:'Die Anfrage wird direkt in unser Postfach gesendet, ohne Ihr Mail-Programm zu öffnen. Eine Bestätigung erscheint hier.',
+        booking_fast_title:'Sofortige Bestätigung nötig?', booking_fast_desc:'Für die schnellste Rückmeldung rufen Sie bitte an oder schreiben Sie per WhatsApp:', booking_fast_call:'📞 Anruf +49 155 607 770 77',
+        h_find:'Anfahrt', business_title:'Geschäftsanschrift', business_bullets:'Rund um die Uhr geöffnet • Kartenzahlung • Quittung auf Wunsch',
+        privacy:'Datenschutz (DSGVO)',
+        gdpr1:'Wir verarbeiten personenbezogene Daten (z. B. Kontakt- und Buchungsdaten) ausschließlich zur Erbringung von Taxidienstleistungen und zur Bearbeitung Ihrer Anfragen. Rechtsgrundlagen: Art. 6 Abs. 1 lit. b & f DSGVO. Eine Weitergabe erfolgt nur, wenn gesetzlich erforderlich oder zur Vertragserfüllung nötig. Die Daten werden nur so lange gespeichert, wie es für diese Zwecke und gesetzliche Pflichten erforderlich ist. Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Kontakt: citytaxisaarbruecken@gmail.com. Zudem besteht ein Beschwerderecht bei der zuständigen Aufsichtsbehörde.',
+        gdpr2:'Durch die Nutzung dieser Website stimmen Sie technisch notwendigen Cookies zu. Analyse-Cookies verwenden wir nur nach Ihrer Einwilligung.',
+        lnk_imprint:'Impressum', lnk_privacy:'Datenschutz', lnk_jobs:'Stellenanzeigen',
+        job_ads_text:'Stellenangebote: Wir stellen gelegentlich professionelle Fahrer mit einem gültigen deutschen Personenbeförderungsschein ein. Rufen Sie uns für die verfügbaren Positionen an.',
+        cookie_title:'Ihre Privatsphäre ist uns wichtig.',
+        cookie_text: 'Wir verwenden Cookies, damit Sie unsere Website nutzen können, um zu verstehen, wie Sie unsere Website nutzen, und um Ihr Gesamterlebnis zu verbessern. Cookies ermöglichen es uns auch, Inhalte zu personalisieren und für Sie relevante Werbung bereitzustellen. Mit diesem Tool können Sie mehr über unsere Cookies erfahren und Ihre Präferenzen verwalten. Bitte beachten Sie, dass unbedingt erforderliche Cookies erforderlich sind und nicht deaktiviert werden können. Daher sind sie die einzigen Cookies, die standardmäßig aktiviert sind. Indem Sie unsere Website weiterhin nutzen, akzeptieren Sie unsere Verwendung von Cookies, die überarbeitete',
+        cookie_link1: 'Datenschutz-Bestimmungen',
+        cookie_link2: 'Nutzungsbedingungen',
+        cookie_link3: 'und',
+        cookie_link4: 'Cookie-Richtlinie',
+        essentialsCookies: 'Nur das Nötigste',
+        declineCookies: 'Ablehnen',
+        acceptCookies: 'Akzeptieren',
+        placeholders:{name:'Ihr vollständiger Name', email:'sie@example.com', phone:'+49 …', message:'Abholadresse, Ziel, Datum & Uhrzeit, Personen, Gepäck…'},
+        nav_home: 'Startseite',
+        nav_services: 'Leistungen',
+        nav_tariff: 'Tarif',
+        nav_booking: 'Buchung'
+      },
+      fr: {
+        tg1:'Fiable', tg2:'Rapide', tg3:'Tarifs équitables',
+        lead:'Service 24/7 à Sarrebruck et alentours — transferts aéroport, prises en charge entreprises et trajets urbains fluides. Tarifs transparents et réglementés. Réservez en ligne, appelez ou WhatsApp.',
+        hero_bullets:'Toujours à l\'heure • Voitures propres • Paiement par carte',
+        h_services:'Nos services', services_intro:'Des trajets rapides en ville aux voyages d\'affaires et transferts aéroport — choisissez ce dont vous avez besoin :',
+        s_air_title:'Transfert aéroport', s_air_desc:'SCN en toute simplicité — prise en charge au terminal avec suivi de vol en temps réel.',
+        s_corp_title:'Prise en charge entreprises', s_corp_desc:'Chauffeurs professionnels, ponctualité, factures sur demande.',
+        s_city_title:'Trajets urbains', s_city_desc:'Montez, partez, arrivez — trajets rapides partout à Sarrebruck.',
+        s_krank_title:'Transport Médical', s_krank_desc:'Transport fiable et confortable pour vos rendez-vous médicaux.',
+        s_db_title: 'Bons DB', s_db_desc: 'Nous acceptons les bons DB pour votre trajet train-taxi.',
+        s_payment_title: 'Méthodes de paiement', s_payment_desc: 'Paiement accepté par carte, sans contact, PayPal ou en espèces.',
+        h_fleet:'Flotte de taxis', fleet_intro:'Confortables, spacieuses et sûres — pour voyageurs solo et groupes.',
+        fleet_spec1:'👥 Jusqu\'à 7 passagers • 🧳 Bagages supplémentaires', fleet_spec2:'🛋️ Confort exécutif • 🔇 Trajet silencieux',
+        h_tariff:'Tarif & estimateur de prix',
+        tariff_intro:'Les tarifs taxi en Sarre sont réglementés par la loi. Vous payez uniquement le montant légal. Le prix comprend la prise en charge, la distance et l\'éventuel temps d\'attente. Des suppléments peuvent s\'appliquer.',
+        day_title:'Tarif jour (06:00–22:00)', night_title:'Tarif nuit (22:00–06:00) et dimanches/jours fériés (00:00–24:00)',
+        t_basic:'Prise en charge', t_u2:'Jusqu\'à 2 km', t_u10:'Jusqu\'à 10 km', t_f10:'À partir de 10 km', t_wait:'Temps d\'attente (par heure)', t_o2:'Au-delà de 2 km',
+        calc_title:'Estimez votre course', lbl_tariff:'Tarif', lbl_distance:'Distance (km)', lbl_waiting:'Temps d\'attente (minutes)', lbl_extras:'Suppléments (€)', lbl_passengers:'Nombre total de passagers',
+        calc_disclaimer:'Ceci est une estimation basée sur le tarif officiel. Le prix final peut varier selon le trafic, l\'itinéraire et les suppléments (péages, demandes spéciales, etc.).',
+        est_base:'Prise en charge', est_distance:'Distance', est_waiting:'Attente', est_add:'Suppléments', est_total:'Total estimé', minutes:'min', perHour:'@ 32 €/h',
+        h_reviews:'Avis Google', reviews_intro:'Votre avis compte ! Lisez les témoignages et laissez le vôtre pour aider les autres à choisir en confiance.', reviews_fallback:'Si les avis intégrés ne se chargent pas, utilisez les boutons ci‑dessus pour ouvrir Google.',
+        btn_view_reviews:'🔗 Voir les avis sur Google', btn_leave_review:'★ Laisser un avis Google',
+        h_booking:'Réservation', booking_intro:'Vous préférez WhatsApp ou un appel ? Utilisez les boutons en haut. Pour une réservation par e‑mail, remplissez le formulaire ci‑dessous.',
+        lbl_name:'Nom', lbl_email:'E‑mail', lbl_phone:'Numéro de contact', lbl_message:'Message',
+        booking_hint:'Votre demande sera envoyée directement dans notre boîte de réception sans ouvrir votre application e‑mail. Une confirmation s\'affichera ici.',
+        booking_fast_title:'Besoin d\'une confirmation immédiate ?', booking_fast_desc:'Pour la réponse la plus rapide, appelez‑nous ou écrivez‑nous sur WhatsApp :', booking_fast_call:'📞 Appeler +49 155 607 770 77',
+        h_find:'Nous trouver', business_title:'Adresse professionnelle', business_bullets:'Ouvert 24/7 • Paiement par carte • Reçus sur demande',
+        privacy:'Protection des données (RGPD)',
+        gdpr1:'Nous traitons les données personnelles (p. ex. coordonnées et infos de réservation) uniquement pour fournir les services de taxi et traiter vos demandes. Bases juridiques : art. 6(1)(b) et (f) RGPD. Aucune transmission à des tiers sauf obligation légale ou nécessité du service. Les données sont conservées uniquement pendant la durée nécessaire et les obligations légales. Vous disposez des droits d\'accès, de rectification, d\'effacement, de limitation, de portabilité et d\'opposition. Contact : citytaxisaarbruecken@gmail.com. Vous pouvez aussi saisir votre autorité de contrôle.',
+        gdpr2:'En utilisant ce site, vous acceptez les cookies techniques nécessaires. Des cookies d\'analyse ne sont utilisés qu\'avec votre consentement.',
+        lnk_imprint:'Mentions légales', lnk_privacy:'Protection des données', lnk_jobs:'Offres d\'emploi',
+        job_ads_text:'Offres d\'emploi : Nous recrutons occasionnellement des chauffeurs professionnels titulaires d\'un permis de transport de passagers allemand valide. Appelez pour connaître les postes disponibles.',
+        cookie_title:'Votre vie privée est importante pour nous.',
+        cookie_text: 'Nous utilisons des cookies pour vous permettre d\'utiliser notre site, pour comprendre comment vous utilisez notre site et pour améliorer votre expérience globale. Les cookies nous permettent également de personnaliser le contenu et de fournir des publicités susceptibles de vous intéresser. Vous pouvez en savoir plus sur nos cookies et gérer vos préférences à l\'aide de cet outil. Veuillez noter que les cookies strictement nécessaires sont requis et ne peuvent pas être désactivés. En tant que tels, ce sont les seuls cookies activés par défaut. En continuant à utiliser notre site, vous acceptez notre utilisation des cookies, version révisée',
+        cookie_link1: 'Politique de confidentialité',
+        cookie_link2: 'Conditions d\'utilisation',
+        cookie_link3: 'et',
+        cookie_link4: 'Politique relative aux cookies',
+        essentialsCookies: 'Essentiels uniquement',
+        declineCookies: 'Refuser',
+        acceptCookies: 'Accepter',
+        placeholders:{name:'Votre nom complet', email:'vous@example.com', phone:'+49 …', message:'Adresse de départ, destination, date & heure, passagers, bagages…'},
+        nav_home: 'Accueil',
+        nav_services: 'Services',
+        nav_tariff: 'Tarif',
+        nav_booking: 'Réservation'
+      }
+    };
+
+    function calc(){
+      const lang = localStorage.getItem('cts_lang') || 'de';
+      const dict = i18n[lang] || i18n.en;
+      const L = {
+          base: dict.est_base,
+          dist: dict.est_distance,
+          wait: dict.est_waiting,
+          add: dict.est_add,
+          passengers: dict.lbl_passengers,
+          pass_surcharge: lang==='de' ? 'Zuschlag für mehr als 4 Passagiere' : 'Supplément pour plus de 4 passagers',
+          total: dict.est_total,
+          minutes: dict.minutes,
+          perHour: dict.perHour,
+          type_day: lang==='de' ? 'Tagestarif' : 'tarif jour',
+          type_night: lang==='de' ? 'Nachttarif' : 'tarif nuit/jours fériés'
+      };
+      const km = Math.max(0, parseFloat((document.getElementById('distance')?.value || 0)));
+      const passengers = Math.max(1, parseFloat((document.getElementById('passengers')?.value || 1)));
+      const waitMin = Math.max(0, parseFloat((document.getElementById('waiting')?.value || 0)));
+      const extras = Math.max(0, parseFloat((document.getElementById('extras')?.value || 0)));
+      const type = document.getElementById('timeType')?.value || 'day';
+      const base = 4.50; let dist = 0;
+      if(type==='day'){ if(km <= 2){ dist = km * 2.70; } else if(km <= 10){ dist = (2*2.70) + (km-2)*2.50; } else { dist = (2*2.70) + (8*2.50) + (km-10)*2.30; } } 
+      else { if(km <= 2){ dist = km * 2.70; } else { dist = (2*2.70) + (km-2)*2.60; } }
+      const wait = (32/60) * waitMin;
+      let passengerSurcharge = 0;
+      if (passengers > 4) {
+        passengerSurcharge = 10;
+      }
+      const total = base + dist + wait + extras + passengerSurcharge;
+      const euro = n => new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
+      document.getElementById('result').innerHTML = [
+        `<div><strong>${L.base}:</strong> ${euro(base)}</div>`,
+        `<div><strong>${L.dist}:</strong> ${euro(dist)} <span class='muted'>(${km.toFixed(1)} km, ${type==='day'?L.type_day:L.type_night})</span></div>`,
+        `<div><strong>${L.wait}:</strong> ${euro(wait)} <span class='muted'>(${(waitMin|0)} ${L.minutes} ${L.perHour})</span></div>`,
+        extras?`<div><strong>${L.add}:</strong> ${euro(extras)}</div>`:'',
+        passengerSurcharge?`<div><strong>${L.pass_surcharge}:</strong> ${euro(passengerSurcharge)}</div>`:'',
+        `<hr style='border:none;border-top:1px solid var(--stroke);margin:8px 0'>`,
+        `<div style='font-size:1.25rem'><strong>${L.total}:</strong> ${euro(total)}</div>`
+      ].join('');
+    }
+
+    const textIds = ['tg1','tg2','tg3','lead','hero_bullets','h_services','services_intro','s_air_title','s_air_desc','s_corp_title','s_corp_desc','s_city_title','s_city_desc','s_krank_title','s_krank_desc','s_db_title','s_db_desc','s_payment_title','s_payment_desc','h_fleet','fleet_intro','fleet_spec1','fleet_spec2','h_tariff','tariff_intro','day_title','night_title','t_basic','t_u2','t_u10','t_f10','t_wait','t_basic2','t_u2b','t_o2','calc_title','lbl_tariff','lbl_distance','lbl_waiting','lbl_extras','lbl_passengers','h_reviews','reviews_intro','reviews_fallback','btn_view_reviews','btn_leave_review','h_booking','booking_intro','lbl_name','lbl_email','lbl_phone','lbl_message','booking_hint','booking_fast_title','booking_fast_desc','booking_fast_call','h_find','business_title','business_bullets','privacy','gdpr1','gdpr2','lnk_imprint','lnk_privacy','lnk_jobs','job_ads_text','cookie_title','cookie_text','cookie_link1','cookie_link2','cookie_link3','cookie_link4','essentialsCookies','declineCookies','acceptCookies', 'content_responsibility', 'jobs', 'copyright_text', 'nav_home', 'nav_services', 'nav_tariff', 'nav_booking'];
+
+    function applyLang(lang){
+      const dict = i18n[lang] || i18n.en;
+      textIds.forEach(id=>{
+        const el = document.getElementById(id);
+        if(el && dict[id]) {
+          if (el.tagName === 'IMG' && dict[id].startsWith('images/')) {
+            el.src = dict[id];
+          } else {
+            el.textContent = dict[id];
+          }
+        }
+      });
+      const ph = dict.placeholders || {};
+      document.getElementById('name')?.setAttribute('placeholder', ph.name || '');
+      document.getElementById('email')?.setAttribute('placeholder', ph.email || '');
+      document.getElementById('phone')?.setAttribute('placeholder', ph.phone || '');
+      document.getElementById('message')?.setAttribute('placeholder', ph.message || '');
+      const sel = document.getElementById('timeType');
+      if(sel){
+        if(lang==='de'||lang==='fr'||lang==='en'||lang==='es'){ /* Add other languages as needed */ 
+          sel.options[0].text = lang==='de' ? 'Tag (06:00–22:00)' : lang==='fr' ? 'Jour (06:00–22:00)' : lang==='es' ? 'Día (06:00–22:00)' : 'Day (06:00–22:00)';
+          sel.options[1].text = lang==='de' ? 'Nacht / Sonn- & Feiertage' : lang==='fr' ? 'Nuit / dimanches & jours fériés' : lang==='es' ? 'Noche / domingos y festivos' : 'Night / Sundays & Holidays';
+        }
+      }
+      document.querySelectorAll('#langGroup .chip').forEach(ch=>ch.classList.toggle('active', ch.dataset.lang===lang));
+      document.documentElement.setAttribute('lang', lang);
+      localStorage.setItem('cts_lang', lang);
+      calc();
+    }
+
+    const initialLang = localStorage.getItem('cts_lang') || 'de';
+    applyLang(initialLang);
+    document.getElementById('langGroup')?.addEventListener('click', (e)=>{
+      const btn = e.target.closest('.chip');
+      if(!btn) return;
+      applyLang(btn.dataset.lang);
+    });
+
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    const header = document.querySelector('header');
+    const links = document.querySelectorAll('.nav-links a');
+    links.forEach(a=>{
+      if(a.getAttribute('href').startsWith('#')){
+        a.addEventListener('click', (ev)=>{
+          ev.preventDefault();
+          const el = document.querySelector(a.getAttribute('href'));
+          if(!el) return;
+          const y = el.getBoundingClientRect().top + window.pageYOffset - (header?.offsetHeight||70) - 10;
+          window.scrollTo({top: Math.max(y,0), behavior:'smooth'});
+        });
+      }
+    });
+    const sections = ['#home','#services','#tariff', '#booking'].map(s=>document.querySelector(s));
+    function setActive(){
+      const y = window.scrollY + (header?.offsetHeight||70) + 20;
+      let current = null;
+      sections.forEach(sec=>{
+        if(sec && sec.offsetTop <= y) current = sec.id;
+      });
+      links.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    }
+    setActive();
+    addEventListener('scroll', setActive, {passive:true});
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } }); }, {threshold:.18});
+    revealEls.forEach(el=>ro.observe(el));
+
+    (function(){
+      const layers = document.querySelectorAll('[data-parallax]');
+      if(!layers.length) return;
+      let raf=false;
+      function apply(){
+        const top = window.pageYOffset;
+        layers.forEach(el=>{
+          const s = parseFloat(el.dataset.parallax||0);
+          const parentTop = (el.closest('section')?.offsetTop)||0;
+          const y = (top - parentTop) * s;
+          el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+        });
+        raf=false;
+      }
+      function onScroll(){
+        if(!raf){ raf=true; requestAnimationFrame(apply);}
+      }
+      apply();
+      addEventListener('scroll', onScroll, {passive:true});
+      addEventListener('resize', apply);
+    })();
+
+    (function(){
+      const imgs = Array.from(document.querySelectorAll('[data-parallax-img]'));
+      if(!imgs.length) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const active = new Set();
+      const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{
+          if(e.isIntersecting) active.add(e.target);
+          else { active.delete(e.target); e.target.style.transform='translate3d(0,0,0)'; }
+        });
+      }, {root:null, rootMargin:'10% 0px 10% 0px', threshold:0});
+      imgs.forEach(img=>io.observe(img));
+      let ticking=false;
+      function update(){
+        const mid = (innerHeight || document.documentElement.clientHeight) / 2;
+        active.forEach(el=>{
+          const rect = el.getBoundingClientRect();
+          const center = rect.top + rect.height/2;
+          const prog = (center - mid) / mid;
+          const speed = parseFloat(el.getAttribute('data-parallax-img')) || 0.15;
+          const dy = -prog * (120 * speed);
+          el.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+        });
+        ticking=false;
+      }
+      function onScroll(){
+        if(!ticking){ ticking=true; requestAnimationFrame(update);}
+      }
+      update();
+      addEventListener('scroll', onScroll, {passive:true});
+      addEventListener('resize', update);
+    })();
+
+    const cookie = document.getElementById('cookie');
+    const ck = localStorage.getItem('cts_cookies');
+    if(!ck){ cookie.style.display='block'; }
+    document.getElementById('acceptCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','accepted'); cookie.style.display='none'; });
+    document.getElementById('declineCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','declined'); cookie.style.display='none'; });
+    document.getElementById('essentialsCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','essentials'); cookie.style.display='none'; });
+
+    if(document.getElementById('distance')) document.getElementById('distance').value = 7.5;
+    if(document.getElementById('waiting')) document.getElementById('waiting').value = 5;
+    document.getElementById('calculateFare')?.addEventListener('click', calc);
+
+    
+
+        if(document.getElementById('calculateFare')) document.getElementById('calculateFare').addEventListener('click', calc);
+
+    
+
+    (function(){
+      document.querySelectorAll('iframe[data-src]').forEach(el=>{
+        const src=el.getAttribute('data-src');
+        if(src){ el.setAttribute('src',src); el.removeAttribute('data-src'); }
+      });
+    })();
+
+    (function(){
+      const fab = document.getElementById('fab');
+      const fabMain = document.getElementById('fabMain');
+
+      if(!fab || !fabMain) return;
+
+      // Initially, the FAB is not minimized (i.e., expanded)
+      fab.classList.remove('minimized');
+
+      fabMain.addEventListener('click', ()=>{
+        fab.classList.toggle('minimized');
+      });
+
+      // Close when clicking outside, but only if not minimized
+      document.addEventListener('click', (e)=>{
+        if(!fab.contains(e.target) && !fab.classList.contains('minimized')) {
+          fab.classList.add('minimized'); // Minimize when clicking outside
+        }
+      });
+
+      // Minimize on Escape key, but only if not minimized
+      document.addEventListener('keydown', (e)=>{
+        if(e.key==='Escape' && !fab.classList.contains('minimized')) {
+          fab.classList.add('minimized'); // Minimize on Escape
+        }
+      });
+    })();
+
+    const scrollToTopBtn = document.getElementById('scroll-to-top');
+
+    if (scrollToTopBtn) {
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+          scrollToTopBtn.classList.add('is-visible');
+        } else {
+          scrollToTopBtn.classList.remove('is-visible');
+        }
+      });
+
+      scrollToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    }
+  });
+
+    (function(){
+      const slideshowContainer = document.getElementById('slideshow-container');
+      if (!slideshowContainer) return;
+
+      const images = Array.from(slideshowContainer.querySelectorAll('.slide-image'));
+      let currentImageIndex = 0;
+
+      function showNextImage() {
+        images[currentImageIndex].classList.remove('active');
+        currentImageIndex = (currentImageIndex + 1) % images.length;
+        images[currentImageIndex].classList.add('active');
+      }
+
+      // Start slideshow only if there are images
+      if (images.length > 0) {
+        setInterval(showNextImage, 2000); // Change image every 2 seconds
+      }
+    })();
+
+    
+  </script>
+  <button id="scroll-to-top" title="Go to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 </body>
 </html>
