@@ -263,14 +263,15 @@
 
 <section>
   <div class="container">
-    <h2>Imprint</h2>
+    <h2 id="imprint_title">Imprint</h2>
     <div class="card">
-      <p><strong>City Taxi Saarbrücken</strong><br/>
-      Owner: Umar Abbas<br/>
-      Address: Ursulinenstr. 42, 66111 Saarbrücken, Germany<br/>
-      Phone: <a href="tel:+4915560777077">+49 155 607 770 77</a><br/>
-      Email: <a href="mailto:citytaxisaarbruecken@gmail.com">citytaxisaarbruecken@gmail.com</a></p>
-      <p class="muted">Content responsibility according to § 55 Abs. 2 RStV: City Taxi Saarbrücken</p>
+      <p><strong id="imprint_company">City Taxi Saarbrücken</strong></p>
+      <p><span id="imprint_owner_label">Owner</span>: Umar Abbas</p>
+      <p><span id="imprint_address_label">Address</span>: Ursulinenstr. 42, 66111 Saarbrücken, Germany</p>
+      <p><span id="imprint_contact_label">Contact</span>: <a href="tel:+4915560777077">+49 155 607 770 77</a> • <a href="mailto:citytaxisaarbruecken@gmail.com">citytaxisaarbruecken@gmail.com</a></p>
+      <p class="muted" id="imprint_note">Content responsibility according to § 55(2) RStV: City Taxi Saarbrücken.</p>
+      <p class="muted" id="imprint_license">Licensed taxi operator in Saarbrücken. VAT ID: n/a (small business regulation).</p>
+      <p class="muted" id="imprint_disclaimer">Despite careful content control we assume no liability for the content of external links. The operators of linked pages are solely responsible for their content.</p>
     </div>
   </div>
 </section>
@@ -279,7 +280,7 @@
       <div class="footer-links">
         <a href="imprint.html" id="lnk_imprint">Imprint</a>
         <a href="privacy.html" id="lnk_privacy">Data protection</a>
-        <a href="find-us.html" id="lnk_findus">Find Us</a>
+        <a href="find-us.html" id="lnk_jobs">Find Us</a>
       </div>
       <p id="copyright_text" class="muted" style="margin:8px 0 0">© <span id="y"></span> City Taxi Saarbrücken. All rights reserved.</p>
     </div>
@@ -296,8 +297,8 @@
   <div class="cookie" id="cookie">
     <div class="wrap">
       <div class="content">
-        <p><strong id="cookie_title">Ihre Privatsphäre ist uns wichtig.</strong></p>
-        <p class="muted" id="cookie_text" style="display: none;">We use cookies to enable you to use our site, understand how you use our site and to improve your overall experience. Cookies also allow us to personalize content and provide advertising that may be relevant to you. You can learn more about our cookies and manage your preferences using this tool. Please note that Strictly Necessary cookies are required and cannot be disabled. As such, they are the only cookies that are enabled by default. By continuing to use our site, you accept our use of cookies, revised <a href="#privacy">Privacy Policy</a>, <a href="#imprint">Terms of Service</a> and <a href="#privacy">Cookie Policy</a>.</p>
+        <p><strong id="cookie_title">Your privacy is important to us.</strong></p>
+        <p class="muted" id="cookie_text"></p>
       </div>
       <div class="cta-row" style="margin-left:auto">
         <button class="btn small" id="expandCookie" type="button">▼</button>
@@ -308,65 +309,8 @@
     </div>
   </div>
 
-  <script>
-    // Minimal shared JS for theme, year, hamburger and FAB
-    document.addEventListener('DOMContentLoaded', ()=>{
-      const setYear = ()=>{ const y = document.getElementById('y'); if(y) y.textContent = new Date().getFullYear(); }; setYear();
-      const savedTheme = localStorage.getItem('cts_theme') || 'dark';
-      document.body.classList.toggle('light', savedTheme==='light');
-      document.getElementById('theme-toggle-btn')?.addEventListener('click', ()=>{
-        const isLight = document.body.classList.toggle('light');
-        localStorage.setItem('cts_theme', isLight ? 'light' : 'dark');
-      });
-      // Respect saved theme state in checkbox
-      const togg = document.getElementById('themeToggle'); if(togg) togg.checked = (savedTheme==='light');
-
-      const hamburger = document.getElementById('hamburger');
-      const navMenu = document.getElementById('navMenu');
-      hamburger?.addEventListener('click', ()=> navMenu.classList.toggle('active'));
-
-      const fab = document.getElementById('fab');
-      const fabMain = document.getElementById('fabMain');
-      fabMain?.addEventListener('click', ()=> fab.classList.toggle('minimized'));
-      document.addEventListener('click', (e)=>{ if(!fab.contains(e.target) && !fab.classList.contains('minimized')) fab.classList.add('minimized'); });
-      document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && !fab.classList.contains('minimized')) fab.classList.add('minimized'); });
-
-      // Language chips keep the visual state only (content is static on subpages)
-      const langGroup = document.getElementById('langGroup');
-      const savedLang = localStorage.getItem('cts_lang') || 'en';
-      langGroup?.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch.dataset.lang===savedLang));
-      langGroup?.addEventListener('click', (e)=>{
-        const btn = e.target.closest('.chip'); if(!btn) return;
-        localStorage.setItem('cts_lang', btn.dataset.lang);
-        langGroup.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch===btn));
-      });
-
-      const cookie = document.getElementById('cookie');
-      const fab = document.getElementById('fab');
-      const ck = localStorage.getItem('cts_cookies');
-      if(!ck){
-        cookie.classList.remove('cookie-hidden');
-        fab.classList.add('fab-raised');
-      } else {
-        cookie.classList.add('cookie-hidden');
-      }
-      document.getElementById('acceptCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','accepted'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
-      document.getElementById('declineCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','declined'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
-      document.getElementById('essentialsCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','essentials'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
-
-      const expandCookie = document.getElementById('expandCookie');
-      if(expandCookie) expandCookie.textContent = '▲';
-      const cookieText = document.getElementById('cookie_text');
-      expandCookie?.addEventListener('click', () => {
-        if (cookieText.style.display === 'none') {
-          cookieText.style.display = 'block';
-          expandCookie.textContent = '▼';
-        } else {
-          cookieText.style.display = 'none';
-          expandCookie.textContent = '▲';
-        }
-      });
-    });
-  </script>
+  <script src="js/i18n-data.js" defer></script>
+  <script src="js/shared.js" defer></script>
+  <script src="js/imprint.js" defer></script>
 </body>
 </html>

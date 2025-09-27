@@ -227,7 +227,7 @@
       .location-grid{display:grid;grid-template-columns:1fr;gap:16px}
   </style>
 </head>
-<body>
+<body data-page="privacy">
   <header>
     <div class="container">
       <nav>
@@ -267,6 +267,7 @@
     <div class="card">
       <p id="privacy_text1">We process personal data (e.g., contact details and booking information) solely to provide taxi services and handle your requests. Legal bases: Art. 6(1)(b) &amp; (f) GDPR. We do not share data with third parties unless required by law or necessary to fulfill the service. Data is retained only as long as needed for these purposes and legal obligations. You have the right to access, rectify, erase, restrict processing, data portability, and to object. You also have the right to lodge a complaint with your supervisory authority.</p>
       <p id="privacy_text2">By using this website you consent to the use of functional cookies necessary for operation. Analytics cookies are only used if you accept them in the banner.</p>
+      <p><strong id="privacy_contact">Contact for privacy queries</strong><br/><span id="privacy_contact_details">citytaxisaarbruecken@gmail.com • +49 155 607 770 77</span></p>
     </div>
   </div>
 </section>
@@ -275,7 +276,7 @@
       <div class="footer-links">
         <a href="imprint.html" id="lnk_imprint">Imprint</a>
         <a href="privacy.html" id="lnk_privacy">Data protection</a>
-        <a href="find-us.html" id="lnk_findus">Find Us</a>
+        <a href="find-us.html" id="lnk_jobs">Find Us</a>
       </div>
       <p id="copyright_text" class="muted" style="margin:8px 0 0">© <span id="y"></span> City Taxi Saarbrücken. All rights reserved.</p>
     </div>
@@ -289,11 +290,11 @@
     <button class="bubble main" id="fabMain" aria-label="Open contact options">☎</button>
   </div>
 
-  <div class="cookie" id="cookie">
+    <div class="cookie" id="cookie">
     <div class="wrap">
       <div class="content">
-        <p><strong id="cookie_title">Ihre Privatsphäre ist uns wichtig.</strong></p>
-        <p class="muted" id="cookie_text" style="display: none;">We use cookies to enable you to use our site, understand how you use our site and to improve your overall experience. Cookies also allow us to personalize content and provide advertising that may be relevant to you. You can learn more about our cookies and manage your preferences using this tool. Please note that Strictly Necessary cookies are required and cannot be disabled. As such, they are the only cookies that are enabled by default. By continuing to use our site, you accept our use of cookies, revised <a href="#privacy">Privacy Policy</a>, <a href="#imprint">Terms of Service</a> and <a href="#privacy">Cookie Policy</a>.</p>
+        <p><strong id="cookie_title">Your privacy is important to us.</strong></p>
+        <p class="muted" id="cookie_text"></p>
       </div>
       <div class="cta-row" style="margin-left:auto">
         <button class="btn small" id="expandCookie" type="button">▼</button>
@@ -304,163 +305,8 @@
     </div>
   </div>
 
-  <script>
-    // Minimal shared JS for theme, year, hamburger and FAB
-    document.addEventListener('DOMContentLoaded', ()=>{
-      const setYear = ()=>{ const y = document.getElementById('y'); if(y) y.textContent = new Date().getFullYear(); }; setYear();
-      const savedTheme = localStorage.getItem('cts_theme') || 'dark';
-      document.body.classList.toggle('light', savedTheme==='light');
-      document.getElementById('theme-toggle-btn')?.addEventListener('click', ()=>{
-        const isLight = document.body.classList.toggle('light');
-        localStorage.setItem('cts_theme', isLight ? 'light' : 'dark');
-      });
-      // Respect saved theme state in checkbox
-      const togg = document.getElementById('themeToggle'); if(togg) togg.checked = (savedTheme==='light');
-
-      const hamburger = document.getElementById('hamburger');
-      const navMenu = document.getElementById('navMenu');
-      hamburger?.addEventListener('click', ()=> navMenu.classList.toggle('active'));
-
-      const fab = document.getElementById('fab');
-      const fabMain = document.getElementById('fabMain');
-      fabMain?.addEventListener('click', ()=> fab.classList.toggle('minimized'));
-      document.addEventListener('click', (e)=>{ if(!fab.contains(e.target) && !fab.classList.contains('minimized')) fab.classList.add('minimized'); });
-      document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && !fab.classList.contains('minimized')) fab.classList.add('minimized'); });
-
-      // Language chips keep the visual state only (content is static on subpages)
-      const langGroup = document.getElementById('langGroup');
-      const savedLang = localStorage.getItem('cts_lang') || 'en';
-      langGroup?.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch.dataset.lang===savedLang));
-      langGroup?.addEventListener('click', (e)=>{
-        const btn = e.target.closest('.chip'); if(!btn) return;
-        localStorage.setItem('cts_lang', btn.dataset.lang);
-        langGroup.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch===btn));
-      });
-
-      const cookie = document.getElementById('cookie');
-      const fab = document.getElementById('fab');
-      const ck = localStorage.getItem('cts_cookies');
-      if(!ck){
-        cookie.classList.remove('cookie-hidden');
-        fab.classList.add('fab-raised');
-      } else {
-        cookie.classList.add('cookie-hidden');
-      }
-      document.getElementById('acceptCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','accepted'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
-      document.getElementById('declineCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','declined'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
-      document.getElementById('essentialsCookies')?.addEventListener('click',()=>{ localStorage.setItem('cts_cookies','essentials'); cookie.classList.add('cookie-hidden'); fab.classList.remove('fab-raised'); });
-
-      const expandCookie = document.getElementById('expandCookie');
-      if(expandCookie) expandCookie.textContent = '▲';
-      const cookieText = document.getElementById('cookie_text');
-      expandCookie?.addEventListener('click', () => {
-        if (cookieText.style.display === 'none') {
-          cookieText.style.display = 'block';
-          expandCookie.textContent = '▼';
-        } else {
-          cookieText.style.display = 'none';
-          expandCookie.textContent = '▲';
-        }
-      });
-    });
-  </script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const i18n = {
-        en: {
-          h_privacy_title: "Data Protection (GDPR)",
-          privacy_text1: "We process personal data (e.g., contact details and booking information) solely to provide taxi services and handle your requests. Legal bases: Art. 6(1)(b) &amp; (f) GDPR. We do not share data with third parties unless required by law or necessary to fulfill the service. Data is retained only as long as needed for these purposes and legal obligations. You have the right to access, rectify, erase, restrict processing, data portability, and to object. You also have the right to lodge a complaint with your supervisory authority.",
-          privacy_text2: "By using this website you consent to the use of functional cookies necessary for operation. Analytics cookies are only used if you accept them in the banner."
-        },
-        de: {
-          h_privacy_title: "Datenschutz (DSGVO)",
-          privacy_text1: "Wir verarbeiten personenbezogene Daten (z. B. Kontakt- und Buchungsdaten) ausschließlich zur Erbringung von Taxidienstleistungen und zur Bearbeitung Ihrer Anfragen. Rechtsgrundlagen: Art. 6 Abs. 1 lit. b & f DSGVO. Eine Weitergabe erfolgt nur, wenn gesetzlich erforderlich oder zur Vertragserfüllung nötig. Die Daten werden nur so lange gespeichert, wie es für diese Zwecke und gesetzliche Pflichten erforderlich ist. Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Kontakt: citytaxisaarbruecken@gmail.com. Zudem besteht ein Beschwerderecht bei der zuständigen Aufsichtsbehörde.",
-          privacy_text2: "Durch die Nutzung dieser Website stimmen Sie technisch notwendigen Cookies zu. Analyse-Cookies verwenden wir nur nach Ihrer Einwilligung."
-        },
-        fr: {
-          h_privacy_title: "Protection des données (RGPD)",
-          privacy_text1: "Nous traitons les données personnelles (p. ex. coordonnées et infos de réservation) uniquement pour fournir les services de taxi et traiter vos demandes. Bases juridiques : art. 6(1)(b) et (f) RGPD. Aucune transmission à des tiers sauf obligation légale ou nécessité du service. Les données sont conservées uniquement pendant la durée nécessaire et les obligations légales. Vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Contact : citytaxisaarbruecken@gmail.com. Vous pouvez aussi saisir votre autorité de contrôle.",
-          privacy_text2: "En utilisant ce site, vous acceptez les cookies techniques nécessaires. Des cookies d'analyse ne sont utilisés qu'avec votre consentement."
-        }
-      };
-
-      const textIds = ['h_privacy_title', 'privacy_text1', 'privacy_text2'];
-
-      function applyLang(lang) {
-        const dict = i18n[lang] || i18n.en;
-        textIds.forEach(id => {
-          const el = document.getElementById(id);
-          if (el && dict[id]) {
-            el.textContent = dict[id];
-          }
-        });
-        document.documentElement.setAttribute('lang', lang);
-        localStorage.setItem('cts_lang', lang);
-      }
-
-      const initialLang = localStorage.getItem('cts_lang') || 'en'; // Default to English if not set
-      applyLang(initialLang);
-
-      // Add event listener for language chips if they exist in privacy.html
-      const langGroup = document.getElementById('langGroup');
-      if (langGroup) {
-        langGroup.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch.dataset.lang === initialLang));
-        langGroup.addEventListener('click', (e) => {
-          const btn = e.target.closest('.chip');
-          if (!btn) return;
-          applyLang(btn.dataset.lang);
-        });
-      }
-    });
-  </script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const i18n = {
-        en: {
-          h_privacy_title: "Data Protection (GDPR)",
-          privacy_text1: "We process personal data (e.g., contact details and booking information) solely to provide taxi services and handle your requests. Legal bases: Art. 6(1)(b) &amp; (f) GDPR. We do not share data with third parties unless required by law or necessary to fulfill the service. Data is retained only as long as needed for these purposes and legal obligations. You have the right to access, rectify, erase, restrict processing, data portability, and to object. You also have the right to lodge a complaint with your supervisory authority.",
-          privacy_text2: "By using this website you consent to the use of functional cookies necessary for operation. Analytics cookies are only used if you accept them in the banner."
-        },
-        de: {
-          h_privacy_title: "Datenschutz (DSGVO)",
-          privacy_text1: "Wir verarbeiten personenbezogene Daten (z. B. Kontakt- und Buchungsdaten) ausschließlich zur Erbringung von Taxidienstleistungen und zur Bearbeitung Ihrer Anfragen. Rechtsgrundlagen: Art. 6 Abs. 1 lit. b & f DSGVO. Eine Weitergabe erfolgt nur, wenn gesetzlich erforderlich oder zur Vertragserfüllung nötig. Die Daten werden nur so lange gespeichert, wie es für diese Zwecke und gesetzliche Pflichten erforderlich ist. Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Kontakt: citytaxisaarbruecken@gmail.com. Zudem besteht ein Beschwerderecht bei der zuständigen Aufsichtsbehörde.",
-          privacy_text2: "Durch die Nutzung dieser Website stimmen Sie technisch notwendigen Cookies zu. Analyse-Cookies verwenden wir nur nach Ihrer Einwilligung."
-        },
-        fr: {
-          h_privacy_title: "Protection des données (RGPD)",
-          privacy_text1: "Nous traitons les données personnelles (p. ex. coordonnées et infos de réservation) uniquement pour fournir les services de taxi et traiter vos demandes. Bases juridiques : art. 6(1)(b) et (f) RGPD. Aucune transmission à des tiers sauf obligation légale ou nécessité du service. Les données sont conservées uniquement pendant la durée nécessaire et les obligations légales. Vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Contact : citytaxisaarbruecken@gmail.com. Vous pouvez aussi saisir votre autorité de contrôle.",
-          privacy_text2: "En utilisant ce site, vous acceptez les cookies techniques nécessaires. Des cookies d'analyse ne sont utilisés qu'avec votre consentement."
-        }
-      };
-
-      const textIds = ['h_privacy_title', 'privacy_text1', 'privacy_text2'];
-
-      function applyLang(lang) {
-        const dict = i18n[lang] || i18n.en;
-        textIds.forEach(id => {
-          const el = document.getElementById(id);
-          if (el && dict[id]) {
-            el.textContent = dict[id];
-          }
-        });
-        document.documentElement.setAttribute('lang', lang);
-        localStorage.setItem('cts_lang', lang);
-      }
-
-      const initialLang = localStorage.getItem('cts_lang') || 'en'; // Default to English if not set
-      applyLang(initialLang);
-
-      // Add event listener for language chips if they exist in privacy.html
-      const langGroup = document.getElementById('langGroup');
-      if (langGroup) {
-        langGroup.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch.dataset.lang === initialLang));
-        langGroup.addEventListener('click', (e) => {
-          const btn = e.target.closest('.chip');
-          if (!btn) return;
-          applyLang(btn.dataset.lang);
-        });
-      }
-    });
-  </script>
+  <script src="js/i18n-data.js" defer></script>
+  <script src="js/shared.js" defer></script>
+  <script src="js/privacy.js" defer></script>
 </body>
 </html>
