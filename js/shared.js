@@ -5,9 +5,30 @@
 
   const langListeners = [];
 
+  const getDictionaries = () => window.CTS_I18N || {};
+
+  const isValidLang = (lang) => {
+    if(!lang) return false;
+    const dictionaries = getDictionaries();
+    return Object.prototype.hasOwnProperty.call(dictionaries, lang);
+  };
+
   CTS.getLang = function(defaultLang = 'en'){
+    if(CTS._lang) return CTS._lang;
+    const dictionaries = getDictionaries();
+    const params = new URLSearchParams(window.location.search);
+    const fromParam = params.get('lang');
+    if(isValidLang(fromParam)){
+      CTS._lang = fromParam;
+      localStorage.setItem(LANG_KEY, fromParam);
+      return CTS._lang;
+    }
     const stored = localStorage.getItem(LANG_KEY);
-    CTS._lang = stored || defaultLang;
+    if(isValidLang(stored)){
+      CTS._lang = stored;
+      return CTS._lang;
+    }
+    CTS._lang = defaultLang;
     return CTS._lang;
   };
 
@@ -86,6 +107,17 @@
     const apply = (lang) => {
       currentLang = lang;
       CTS.setLang(lang);
+      try{
+        const url = new URL(window.location.href);
+        if(lang === defaultLang){
+          url.searchParams.delete('lang');
+        } else {
+          url.searchParams.set('lang', lang);
+        }
+        window.history.replaceState({}, '', url);
+      }catch(err){
+        console.error('[CTS] unable to update lang param', err);
+      }
       const dict = CTS.applyTranslations({ lang, textIds, htmlIds, placeholderIds, selectId, custom, defaultLang });
       if(typeof onApply === 'function') onApply(lang, dict);
     };

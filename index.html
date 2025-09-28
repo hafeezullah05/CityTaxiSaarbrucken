@@ -6,7 +6,37 @@
   <meta name="format-detection" content="telephone=yes" />
   <title>City Taxi Saarbrücken</title>
   <link rel="icon" href="images/logo png.png" type="image/png">
+  <link rel="preload" as="image" href="images/cover.jpg" fetchpriority="high">
+  <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)">
   <meta name="description" content="City Taxi Saarbrücken – Reliable • Fast • Fair fares. Airport, corporate, and intra-city rides. Book online, call, or WhatsApp." />
+  <link rel="alternate" hreflang="en" href="https://citytaxisaarbrucken.de/index.html?lang=en" />
+  <link rel="alternate" hreflang="de" href="https://citytaxisaarbrucken.de/index.html?lang=de" />
+  <link rel="alternate" hreflang="fr" href="https://citytaxisaarbrucken.de/index.html?lang=fr" />
+  <link rel="alternate" hreflang="x-default" href="https://citytaxisaarbrucken.de/index.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TaxiService",
+    "name": "City Taxi Saarbrücken",
+    "image": "https://citytaxisaarbrucken.de/images/cover.jpg",
+    "url": "https://citytaxisaarbrucken.de/",
+    "telephone": "+49 155 607 770 77",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Ursulinenstr. 42",
+      "addressLocality": "Saarbrücken",
+      "postalCode": "66111",
+      "addressCountry": "DE"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Saarbrücken"
+    },
+    "paymentAccepted": "Cash, Card, Contactless, PayPal",
+    "openingHours": "Mo-Su 00:00-24:00"
+  }
+  </script>
   <style>
     :root{ --bg:#0b0f17; --bg-soft:#0f1521; --card:#121a29; --acc:#ffd166; --acc-2:#06d6a0; --text:#e6edf6; --muted:#98a2b3; --stroke:rgba(255,255,255,.08); --shadow:0 10px 30px rgba(0,0,0,.35); --radius:18px; }
     *{box-sizing:border-box} html,body{margin:0}
@@ -22,10 +52,13 @@
     .nav-links a{padding:10px 12px;border-radius:12px;border:1px solid transparent;color:var(--text);transition:background .2s ease, color .2s ease, border-color .2s ease}
     .nav-links a:hover{border-color:var(--stroke);background:rgba(255,255,255,.06)}
     .nav-links a.active{background:rgba(255,255,255,.1);border-color:var(--stroke)}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid var(--stroke);text-decoration:none;color:var(--text);background:linear-gradient(180deg,#121a29,#0f1521);box-shadow:var(--shadow)}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid var(--stroke);text-decoration:none;color:var(--text);background:linear-gradient(180deg,#121a29,#0f1521);box-shadow:var(--shadow);transition:transform .2s ease, box-shadow .2s ease}
     .btn.acc{background:linear-gradient(180deg,#ffd166,#f7c54b);color:#2b2b2b;border-color:#e1b748}
     .btn.wa{background:linear-gradient(180deg,#15d186,#0dbf78)}
     .btn.mail{background: #0078D4}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 18px 28px rgba(0,0,0,.38)}
+    .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+    .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     .ico{width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--stroke);box-shadow:var(--shadow);background:linear-gradient(180deg,#111827,#0f172a)}
     .hero{position:relative;overflow:hidden;perspective:1000px}
     .hero-parallax{position:absolute;inset:0;pointer-events:none}
@@ -43,8 +76,9 @@
     section h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin:0 0 14px}
     .muted{color:var(--muted)}
     .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .card{border:1px solid var(--stroke);background:linear-gradient(180deg,#121a29,#0f1521);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);overflow:hidden}
+    .card{border:1px solid var(--stroke);background:linear-gradient(180deg,#121a29,#0f1521);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);overflow:hidden;transition:transform .25s ease, box-shadow .25s ease}
     .card img{width:100%;height:170px;object-fit:cover;border-radius:14px;margin-bottom:10px;will-change:transform;transform:translateZ(0)}
+    .card:hover{transform:translateY(-6px);box-shadow:0 22px 32px rgba(0,0,0,.35)}
     .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
     .tariff{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
     table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;border:1px solid var(--stroke)}
@@ -145,6 +179,9 @@
     body.light .btn.mail { background: #0078D4; color: #fff; }
     body.light .hero-card{ background: var(--bg-soft); }
     body.light .card{ background: var(--bg-soft); }
+    body.light .trust-strip{background:var(--bg-soft);}
+    body.light .trust-icon{background:#f0f3f8;color:#06d6a0;}
+    body.light .testimonial-block{background:var(--bg-soft);}
     body.light .calc{ background: var(--bg-soft); }
     body.light .calc input, body.light .calc select{ background: #f0f3f8; color: var(--text); border-color: var(--stroke); }
     body.light .total{ background: #f0f3f8; }
@@ -198,10 +235,12 @@
     .fab .bubble.wa{background:linear-gradient(180deg,#15d186,#0dbf78);color:#fff}
     .fab .bubble.call{background:linear-gradient(180deg,#ffd166,#f7c54b);color:#222}
     body.light .fab .bubble.main{background:var(--bg-soft); color:var(--text);}
+    .fab .bubble:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
     .ico:hover{transform:translateY(-1px);box-shadow:0 12px 20px rgba(0,0,0,.35)}
     .live-banner{position:sticky;top:0;z-index:999;background:var(--bg-soft);border-bottom:1px solid var(--stroke);}
     .par-svc{will-change:transform; transform:translate3d(0,0,0)}
     @media (prefers-reduced-motion: reduce){ .par-svc{transform:none !important} }
+    @media (prefers-reduced-motion: reduce){ .card,.btn{transition:none} .btn:hover,.card:hover{transform:none;box-shadow:var(--shadow);} }
   .slide-image {
       width: 100%;
       height: 420px; /* Same height as the iframe */
@@ -213,6 +252,12 @@
       display: block; /* Show the active image */
     }
       .location-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+    .trust-strip{display:flex;gap:16px;align-items:center;justify-content:space-between;border:1px solid var(--stroke);border-radius:var(--radius);padding:16px 20px;background:linear-gradient(180deg,#121a29,#0f1521);box-shadow:var(--shadow);margin-bottom:22px;flex-wrap:wrap}
+    .trust-item{display:flex;align-items:center;gap:12px;font-weight:600}
+    .trust-icon{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:var(--acc);border:1px solid var(--stroke)}
+    .testimonial-block{border:1px solid var(--stroke);border-radius:var(--radius);padding:22px;margin-top:22px;background:linear-gradient(180deg,#121a29,#0f1521);box-shadow:var(--shadow)}
+    .testimonial-quote{font-size:1.05rem;font-style:italic;margin:0 0 8px}
+    .testimonial-author{color:var(--muted);font-weight:600;margin:0}
     .map-container{position:relative}
     .map-container iframe{width:100%;height:420px;border:0;border-radius:14px}
     .map-container .map-static{width:100%;border-radius:14px;margin-top:12px;display:block}
@@ -246,7 +291,7 @@
     <div class="container">
       <nav>
         <a href="index.html" class="brand">
-          <span class="logo" aria-hidden="true"><img src="images/logo png.png" alt=""></span>
+          <span class="logo" aria-hidden="true"><img src="images/logo png.png" alt="City Taxi Saarbrücken logo" loading="eager" decoding="async"></span>
           <div>City Taxi Saarbrücken</div>
         </a>
         <div class="nav-links" id="navMenu">
@@ -288,13 +333,15 @@
         <h1 class="reveal">City Taxi Saarbrücken</h1>
         <p class="lead reveal" id="lead">24/7 rides in Saarbrücken and beyond — airport transfers, corporate pick-ups, and smooth intra-city trips. Transparent, regulated pricing. Book online, call, or WhatsApp.</p>
         <div class="cta-row reveal">
-          <a class="btn acc" href="tel:+4915560777077">📞 Call Now +4915560777077</a>
-          <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener">💬 WhatsApp</a>
-          
+          <a class="btn acc" href="tel:+4915560777077" aria-label="Call City Taxi Saarbrücken now">📞 Call Now +4915560777077</a>
+          <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener" aria-label="Chat via WhatsApp">💬 WhatsApp</a>
+        </div>
+        <div class="cta-row reveal" style="margin-top:12px">
+          <a class="btn" id="btn_book_now" href="#booking">✍️ Book Online</a>
         </div>
       </div>
       <div class="hero-card reveal">
-        <img alt="City Taxi Saarbrücken" src="images/cover.jpg" data-parallax-img="-0.2" />
+        <img alt="City Taxi Saarbrücken" src="images/cover.jpg" data-parallax-img="-0.2" loading="eager" fetchpriority="high" decoding="async" width="640" height="426" />
         <div class="muted" id="hero_bullets" style="margin-top:10px">Always on time • Clean cars • Card payments accepted</div>
       </div>
     </div>
@@ -306,32 +353,32 @@
       <p class="muted reveal" id="services_intro">From quick city hops to business travel and airport runs — choose what you need:</p>
       <div class="grid-3">
         <div class="card reveal">
-          <img class="par-svc" data-parallax-img="-0.18" alt="Airport Pickup" src="images/airport.png" style="object-fit: contain;" />
+          <img class="par-svc" data-parallax-img="-0.18" alt="Airport Pickup" src="images/airport.png" style="object-fit: contain;" loading="lazy" width="360" height="240" />
           <h3 id="s_air_title">Airport Pickup</h3>
           <p class="muted" id="s_air_desc">SCN transfers made easy — terminal pickup with live flight tracking.</p>
         </div>
         <div class="card reveal">
-          <img class="par-svc" data-parallax-img="-0.14" alt="Corporate Pickup" src="images/corporate.jpg" />
+          <img class="par-svc" data-parallax-img="-0.14" alt="Corporate Pickup" src="images/corporate.jpg" loading="lazy" width="360" height="240" />
           <h3 id="s_corp_title">Corporate Pickup</h3>
           <p class="muted" id="s_corp_desc">Professional drivers, punctual schedules, and invoices on request.</p>
         </div>
         <div class="card reveal">
-          <img class="par-svc" data-parallax-img="-0.16" alt="Intra-City Pickup" src="images/intracity.jpg" />
+          <img class="par-svc" data-parallax-img="-0.16" alt="Intra-City Pickup" src="images/intracity.jpg" loading="lazy" width="360" height="240" />
           <h3 id="s_city_title">Intra-City Pickup</h3>
           <p class="muted" id="s_city_desc">Tap, ride, arrive — fast city trips anywhere in Saarbrücken.</p>
         </div>
         <div class="card reveal">
-          <img class="par-svc" data-parallax-img="-0.18" alt="Krankenfahrten" src="images/krankenfahrten.png" style="object-fit: contain;" />
+          <img class="par-svc" data-parallax-img="-0.18" alt="Krankenfahrten" src="images/krankenfahrten.png" style="object-fit: contain;" loading="lazy" width="360" height="240" />
           <h3 id="s_krank_title">Krankenfahrten</h3>
           <p class="muted" id="s_krank_desc">Zuverlässiger und komfortabler Transport zu Ihren Arztterminen.</p>
         </div>
         <div class="card reveal">
-          <img class="par-svc" data-parallax-img="-0.18" alt="DB Vouchers" src="images/DB.jpg" style="object-fit: contain;" />
+          <img class="par-svc" data-parallax-img="-0.18" alt="DB Vouchers" src="images/DB.jpg" style="object-fit: contain;" loading="lazy" width="360" height="240" />
           <h3 id="s_db_title">DB Vouchers</h3>
           <p class="muted" id="s_db_desc">We accept DB vouchers for your train-to-taxi journey.</p>
         </div>
         <div class="card reveal">
-          <img class="par-svc" data-parallax-img="-0.18" alt="Payment Methods" src="images/payment.png" style="object-fit: contain;" />
+          <img class="par-svc" data-parallax-img="-0.18" alt="Payment Methods" src="images/payment.png" style="object-fit: contain;" loading="lazy" width="360" height="240" />
           <h3 id="s_payment_title">Payment Methods</h3>
           <p class="muted" id="s_payment_desc">Payment accepted by card, contactless, PayPal, or cash.</p>
         </div>
@@ -345,12 +392,12 @@
       <p class="muted reveal" id="fleet_intro">Comfortable, spacious, and safe — vehicles for solo rides and groups.</p>
       <div class="grid-2">
         <div class="card reveal">
-          <img alt="VW Touran – 7-Sitzer" src="images/VW-Touran.png" style="object-fit: contain;" />
+          <img alt="VW Touran – 7-Sitzer" src="images/VW-Touran.png" style="object-fit: contain;" loading="lazy" width="480" height="320" />
           <h3>VW Touran – 7-Sitzer</h3>
           <div class="spec" id="fleet_spec1">👥 Up to 7 passengers • 🧳 Extra luggage</div>
         </div>
         <div class="card reveal">
-          <img alt="Mercedes-Benz E-Klasse 200 Limousine" src="images/benz-e-class.png" />
+          <img alt="Mercedes-Benz E-Klasse 200 Limousine" src="images/benz-e-class.png" loading="lazy" width="480" height="320" />
           <h3>Mercedes‑Benz E‑Klasse 200 – Limousine</h3>
           <div class="spec" id="fleet_spec2">🛋️ Executive comfort • 🔇 Quiet ride</div>
         </div>
@@ -359,8 +406,23 @@
   </section>
 
   <section id="tariff">
-    <div class="container tariff">
-      <div>
+    <div class="container">
+      <div class="trust-strip reveal" role="list" aria-label="Service highlights">
+        <div class="trust-item" role="listitem">
+          <span class="trust-icon" aria-hidden="true">✅</span>
+          <span id="trust_item1">Licensed taxi • Regulated fares</span>
+        </div>
+        <div class="trust-item" role="listitem">
+          <span class="trust-icon" aria-hidden="true">🕒</span>
+          <span id="trust_item2">24/7 dispatch • Live flight tracking</span>
+        </div>
+        <div class="trust-item" role="listitem">
+          <span class="trust-icon" aria-hidden="true">💳</span>
+          <span id="trust_item3">Contactless payments • Digital receipts</span>
+        </div>
+      </div>
+      <div class="tariff">
+        <div>
         <h2 class="reveal" id="h_tariff">Tariff & Fare Calculator</h2>
         <p class="muted reveal" id="tariff_intro">Taxi fares in Saarland are regulated by law. You pay only the legally required amount. The fare consists of a base fee, distance, and any waiting time. Additional charges may apply.</p>
         <h3 class="reveal" id="day_title">Day tariff (06:00–22:00)</h3>
@@ -380,7 +442,7 @@
           <tr><td id="t_o2">Over 2 km</td><td>€2.60 / km</td></tr>
         </table>
       </div>
-      <div class="calc reveal" aria-live="polite">
+        <div class="calc reveal" aria-live="polite">
         <h3 style="margin-top:0" id="calc_title">Estimate your fare</h3>
         <div class="row">
           <label for="timeType" id="lbl_tariff">Tariff</label>
@@ -408,6 +470,7 @@
         <button class="btn acc" id="calculateFare" type="button" style="margin-top: 10px;">Calculate Fare</button>
         <br><br><div class="total" id="result">Enter trip details to see the estimate.</div>
         <br><br><p class="muted" style="margin:10px 0 0" id="calc_disclaimer">This is an estimate based on the official tariff. Final fare may vary due to traffic, route, and additional charges (e.g., tolls, special requests).</p>
+        </div>
       </div>
     </div>
   </section>
@@ -421,13 +484,18 @@
         <a id="btn_leave_review" class="btn acc" href="https://share.google/eDlqIjHdvF2Ti9vQv" target="_blank" rel="noopener">★ Leave a Google Review</a>
       </div>
       <div id="slideshow-container" class="reviews-embed reveal">
-        <img src="images/1.jpg" alt="Slide 1" class="slide-image active">
-        <img src="images/2.jpg" alt="Slide 2" class="slide-image">
-        <img src="images/3.jpg" alt="Slide 3" class="slide-image">
-        <img src="images/4.jpg" alt="Slide 4" class="slide-image">
-        <img src="images/5.jpg" alt="Slide 5" class="slide-image">
-        <img src="images/6.jpg" alt="Slide 6" class="slide-image">
-        <img src="images/7.jpg" alt="Slide 7" class="slide-image">
+        <img src="images/1.jpg" alt="Customer review screenshot 1" class="slide-image active" width="640" height="420">
+        <img src="images/2.jpg" alt="Customer review screenshot 2" class="slide-image" loading="lazy" width="640" height="420">
+        <img src="images/3.jpg" alt="Customer review screenshot 3" class="slide-image" loading="lazy" width="640" height="420">
+        <img src="images/4.jpg" alt="Customer review screenshot 4" class="slide-image" loading="lazy" width="640" height="420">
+        <img src="images/5.jpg" alt="Customer review screenshot 5" class="slide-image" loading="lazy" width="640" height="420">
+        <img src="images/6.jpg" alt="Customer review screenshot 6" class="slide-image" loading="lazy" width="640" height="420">
+        <img src="images/7.jpg" alt="Customer review screenshot 7" class="slide-image" loading="lazy" width="640" height="420">
+      </div>
+      <div class="testimonial-block reveal" aria-live="polite">
+        <h3 id="testimonials_heading" style="margin-top:0">What riders say</h3>
+        <p class="testimonial-quote" id="testimonial_quote">“Professional drivers and spotless cars. Highly recommend!”</p>
+        <p class="testimonial-author" id="testimonial_author">— Lara S.</p>
       </div>
       
     </div>
@@ -520,9 +588,9 @@
 
   <div class="fab" id="fab" aria-live="polite">
     <div class="dial" role="menu" aria-label="Quick contact">
-      <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener" role="menuitem">💬 WhatsApp</a>
-      <a class="btn acc" href="tel:+4915560777077" role="menuitem">📞 Call</a>
-      <a class="btn mail" href="mailto:citytaxisaarbruecken@gmail.com" role="menuitem">📧 Email</a>
+      <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener" role="menuitem" aria-label="Contact via WhatsApp">💬 WhatsApp</a>
+      <a class="btn acc" href="tel:+4915560777077" role="menuitem" aria-label="Call City Taxi Saarbrücken">📞 Call</a>
+      <a class="btn mail" href="mailto:citytaxisaarbruecken@gmail.com" role="menuitem" aria-label="Send an email">📧 Email</a>
     </div>
     <button class="bubble main" id="fabMain" aria-label="Open contact options">☎</button>
   </div>
