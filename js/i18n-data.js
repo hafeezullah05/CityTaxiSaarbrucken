@@ -26,7 +26,7 @@
       fleet_spec2: '🛋️ Executive comfort • 🔇 Quiet ride',
       h_tariff: 'Tariff & Fare Calculator',
       trust_item1: 'Licensed taxi • Regulated fares',
-      trust_item2: 'Flight tracking • Medical transfers',
+      trust_item2: 'Airport transfers • Medical transfers',
       trust_item3: 'Contactless payments • Digital receipts',
       testimonials: [
         {quote: 'Professional drivers and spotless cars. Highly recommend when you are in Saarbrücken!', author: '— Lara S.'},
@@ -179,7 +179,7 @@
       fleet_spec2: '🛋️ Exekutiv-Komfort • 🔇 Ruhige Fahrt',
       h_tariff: 'Tarif & Fahrpreisrechner',
       trust_item1: 'Konzessioniertes Taxi • Regulierte Tarife',
-      trust_item2: 'Live-Flugverfolgung • Krankenfahrten',
+      trust_item2: 'Flughafentransfers • Krankenfahrten',
       trust_item3: 'Kontaktlose Zahlung • Digitale Quittungen',
       testimonials: [
         {quote: 'Pünktliche Fahrer und sehr saubere Fahrzeuge. Absolut empfehlenswert in Saarbrücken!', author: '— Lara S.'},
@@ -332,7 +332,7 @@
       fleet_spec2: '🛋️ Confort exécutif • 🔇 Trajet silencieux',
       h_tariff: 'Tarif & estimateur',
       trust_item1: 'Taxi agréé • Tarifs réglementés',
-      trust_item2: 'Suivi de vol • Transports médicaux',
+      trust_item2: 'Transferts aéroport • Transports médicaux',
       trust_item3: 'Paiement sans contact • Reçus numériques',
       testimonials: [
         {quote: 'Chauffeurs ponctuels, voitures impeccables à Sarrebruck. Je recommande vivement !', author: '— Lara S.'},

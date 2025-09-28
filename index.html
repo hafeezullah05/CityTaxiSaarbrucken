@@ -54,7 +54,8 @@
     .nav-links a.active{background:rgba(255,255,255,.1);border-color:var(--stroke)}
     .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid var(--stroke);text-decoration:none;color:var(--text);background:linear-gradient(180deg,#121a29,#0f1521);box-shadow:var(--shadow);transition:transform .2s ease, box-shadow .2s ease}
     .btn.acc{background:linear-gradient(180deg,#ffd166,#f7c54b);color:#2b2b2b;border-color:#e1b748}
-    .btn.wa{background:linear-gradient(180deg,#15d186,#0dbf78)}
+    .btn.wa{background:linear-gradient(180deg,#15d186,#0dbf78);color:#1f2933}
+    .btn.book{background:linear-gradient(180deg,#3b82f6,#2563eb);color:#f8fafc;border-color:#2563eb}
     .btn.mail{background: #0078D4}
     .btn:hover{transform:translateY(-2px);box-shadow:0 18px 28px rgba(0,0,0,.38)}
     .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -177,6 +178,8 @@
     body.light .btn{ background: var(--bg-soft); border-color: var(--stroke); color: var(--text); }
     body.light .btn.acc{ background:linear-gradient(180deg,#ffd166,#f7c54b);color:#2b2b2b;border-color:#e1b748 }
     body.light .btn.mail { background: #0078D4; color: #fff; }
+    body.light .btn.wa{background:linear-gradient(180deg,#15d186,#0dbf78);color:#1f2933}
+    body.light .btn.book{background:linear-gradient(180deg,#3b82f6,#2563eb);color:#f8fafc;border-color:#2563eb}
     body.light .hero-card{ background: var(--bg-soft); }
     body.light .card{ background: var(--bg-soft); }
     body.light .trust-strip{background:var(--bg-soft);}
@@ -337,7 +340,7 @@
           <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener" aria-label="Chat via WhatsApp">💬 WhatsApp</a>
         </div>
         <div class="cta-row reveal" style="margin-top:12px">
-          <a class="btn" id="btn_book_now" href="#booking">✍️ Book Online</a>
+          <a class="btn book" id="btn_book_now" href="#booking">✍️ Book Online</a>
         </div>
       </div>
       <div class="hero-card reveal">
