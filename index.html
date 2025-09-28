@@ -16,7 +16,8 @@
     header{position:sticky;top:0;z-index:1000;backdrop-filter:saturate(140%) blur(8px); background:linear-gradient(180deg, rgba(15,21,33,.85), rgba(15,21,33,.65)); border-bottom:1px solid var(--stroke)}
     nav{display:flex;align-items:center;justify-content:space-between;height:70px}
     .brand{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;}
-    .brand .logo{width:38px;height:38px;border-radius:12px;background: radial-gradient(35px 35px at 30% 30%, #fff8, #fff0 60%), linear-gradient(135deg, #ffd166, #06d6a0); box-shadow:var(--shadow);}
+    .brand .logo{width:38px;height:38px;border-radius:12px;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:var(--bg-soft);border:1px solid var(--stroke);box-shadow:var(--shadow);}
+    .brand .logo img{width:100%;height:100%;object-fit:cover;display:block;}
     .nav-links{display:flex;gap:18px;flex-wrap:wrap}
     .nav-links a{padding:10px 12px;border-radius:12px;border:1px solid transparent;color:var(--text);transition:background .2s ease, color .2s ease, border-color .2s ease}
     .nav-links a:hover{border-color:var(--stroke);background:rgba(255,255,255,.06)}
@@ -245,7 +246,7 @@
     <div class="container">
       <nav>
         <a href="index.html" class="brand">
-          <div class="logo" aria-hidden="true"></div>
+          <span class="logo" aria-hidden="true"><img src="images/logo png.png" alt=""></span>
           <div>City Taxi Saarbrücken</div>
         </a>
         <div class="nav-links" id="navMenu">
