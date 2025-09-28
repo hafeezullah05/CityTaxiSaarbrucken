@@ -11,6 +11,11 @@
     CTS.applyCopyright('copyright_text', dict);
   };
 
+  const autoresponseRenderer = (el, dict) => {
+    if(!el || !dict) return;
+    if(dict.autoresponse) el.value = dict.autoresponse;
+  };
+
   const markLoadedMaps = () => {
     document.querySelectorAll('.map-container iframe').forEach(frame => {
       frame.addEventListener('load', () => {
@@ -79,7 +84,8 @@
       selectId: 'timeType',
       custom: {
         cookie_text: cookieRenderer,
-        copyright_text: (el, dict) => updateCopyright(dict)
+        copyright_text: (el, dict) => updateCopyright(dict),
+        autoresponse: autoresponseRenderer
       },
       onApply: (lang, dict) => {
         CTS.setYear('y');
@@ -91,6 +97,8 @@
     CTS.onLangChange((lang, dict) => {
       const phoneBtn = document.getElementById('booking_fast_call');
       if(phoneBtn) phoneBtn.textContent = dict.booking_fast_call;
+      const autoresponseField = document.getElementById('autoresponse');
+      if(autoresponseField && dict.autoresponse) autoresponseField.value = dict.autoresponse;
       startTestimonials(dict);
     });
   });
