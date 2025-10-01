@@ -217,8 +217,8 @@
     .promo-cta{display:flex;flex-wrap:wrap;gap:12px}
     .promo-cta .btn{flex:1 1 120px;justify-content:center}
     .promo-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .promo-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 22px rgba(0,0,0,.32)}
-    .promo-note{color:var(--muted);font-size:.85rem;margin:4px 0 0}
+    .promo-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 22px rgba(0,0,0,.32)}
+    .promo-note{color:var(--muted);font-size:.85rem;margin:6px 0 0}
     .promo-close{position:absolute;top:12px;right:12px;background:rgba(15,21,33,.92);border:1px solid rgba(255,255,255,.25);color:#fff;width:42px;height:42px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;transition:background .2s ease, transform .2s ease;z-index:3}
     .promo-close:hover{background:rgba(255,255,255,.18);transform:scale(1.05)}
     @media(max-width:900px){
@@ -239,7 +239,6 @@
       .promo-heading{font-size:1.3rem}
       .promo-sub{font-size:.95rem}
       .promo-bullets{font-size:.9rem;padding-left:18px}
-      .promo-cta .btn{width:100%}
       .promo-gallery{grid-template-columns:1fr}
     }
 
@@ -646,18 +645,11 @@
           <li>Gültig für alle Fahrten ab Saarbrücken &amp; Umgebung vom 01.10., 13:00 Uhr bis 05.10., 23:59 Uhr.</li>
           <li>Rabatt wird nach Prüfung vor Ort oder in der Bestätigung abgezogen.</li>
         </ul>
-        <div class="promo-cta">
-          <a class="btn acc" href="tel:+4915560777077">📞 Jetzt anrufen</a>
-          <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener">💬 WhatsApp</a>
-          <a class="btn mail" href="mailto:citytaxisaarbruecken@gmail.com">📧 E-Mail senden</a>
-          <a class="btn book" href="#booking">✍️ Online anfragen</a>
+        <div class="promo-gallery">
+          <img src="images/unitysaarbrucken.jpg" alt="Saarbrücken feiert den Tag der Deutschen Einheit" loading="lazy" width="320" height="240">
+          <img src="images/unityday.jpg" alt="Tag der Deutschen Einheit 2024 Saarbrücken" loading="lazy" width="320" height="240">
         </div>
-        <div class="promo-footer">
-          <div class="promo-badge">
-            <img src="images/unityday.jpg" alt="Tag der Deutschen Einheit Saarbrücken" loading="lazy" width="140" height="140">
-          </div>
-          <span>Saarbrücken ist Gastgeberstadt – wir feiern gemeinsam die Deutsche Einheit.</span>
-        </div>
+        <p class="promo-note">Aktion nur für Anfragen, die über unsere Website auf uns aufmerksam geworden sind. Bitte den Hinweis bei Anruf, WhatsApp, E-Mail oder im Formular nennen.</p>
       </div>
     </div>
   </div>
