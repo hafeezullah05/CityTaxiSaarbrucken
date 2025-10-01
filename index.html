@@ -198,6 +198,41 @@
         background: linear-gradient(180deg,#15d186,#0dbf78);
         color: #fff;
     }
+    body.light .promo-card{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(245,247,252,.94));border-color:rgba(0,0,0,.08);box-shadow:0 30px 60px rgba(15,21,33,.25)}
+    body.light .promo-content{color:#0b0f17}
+    body.light .promo-sub, body.light .promo-footer{color:#475467}
+    body.light .promo-close{background:rgba(255,255,255,.9);color:#0b0f17;border-color:rgba(0,0,0,.12)}
+    body.light .promo-close:hover{background:rgba(15,21,33,.12)}
+    body.light .promo-highlight{color:#9a6400;background:rgba(255,209,102,.2);border-color:rgba(255,209,102,.6)}
+    .promo-overlay{position:fixed;inset:0;background:rgba(11,15,23,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:2000;transition:opacity .3s ease;}
+    .promo-overlay[hidden]{display:none}
+    .promo-card{position:relative;max-width:800px;width:100%;background:linear-gradient(180deg,rgba(15,21,33,.92),rgba(15,21,33,.88));border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);display:grid;grid-template-columns:1.1fr .9fr;min-height:420px}
+    .promo-media{position:relative;overflow:hidden}
+    .promo-media::before{content:"";position:absolute;inset:0;background:url('images/unitysaarbrucken.jpg') center/cover no-repeat;filter:brightness(.8);transform:scale(1.05)}
+    .promo-content{padding:32px;display:flex;flex-direction:column;gap:18px}
+    .promo-heading{font-size:1.9rem;margin:0;line-height:1.2;letter-spacing:.01em}
+    .promo-sub{margin:0;color:var(--muted)}
+    .promo-highlight{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:#ffd166;background:rgba(255,209,102,.12);padding:8px 12px;border-radius:999px;border:1px solid rgba(255,209,102,.35);width:max-content}
+    .promo-bullets{margin:0;padding-left:20px;color:var(--muted)}
+    .promo-bullets li{margin-bottom:6px}
+    .promo-cta{display:flex;flex-wrap:wrap;gap:12px}
+    .promo-cta .btn{flex:1 1 120px;justify-content:center}
+    .promo-close{position:absolute;top:14px;right:14px;background:rgba(15,21,33,.9);border:1px solid rgba(255,255,255,.2);color:var(--text);width:38px;height:38px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;transition:background .2s ease}
+    .promo-close:hover{background:rgba(255,255,255,.12)}
+    .promo-badge{position:relative;width:140px;height:140px;border-radius:18px;overflow:hidden;box-shadow:0 18px 36px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
+    .promo-badge img{width:100%;height:100%;object-fit:cover;display:block}
+    .promo-footer{margin-top:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+    @media(max-width:900px){
+      .promo-card{grid-template-columns:1fr}
+      .promo-media{min-height:200px}
+      .promo-content{padding:28px}
+      .promo-badge{width:120px;height:120px}
+    }
+    @media(max-width:600px){
+      .promo-content{padding:24px}
+      .promo-heading{font-size:1.6rem}
+      .promo-cta{flex-direction:column}
+    }
 
     body.light .fab .btn.acc {
         background: linear-gradient(180deg,#ffd166,#f7c54b);
@@ -587,7 +622,35 @@
       </div>
       <p id="copyright_text" class="muted" style="margin:8px 0 0">© <span id="y"></span> City Taxi Saarbrücken. All rights reserved.</p>
     </div>
-  </footer>
+</footer>
+
+  <div class="promo-overlay" id="unityPromo" hidden>
+    <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="unityPromoTitle" aria-describedby="unityPromoDesc" tabindex="-1">
+      <button class="promo-close" type="button" id="unityPromoClose" aria-label="Fenster schließen">✕</button>
+      <div class="promo-media" aria-hidden="true"></div>
+      <div class="promo-content">
+        <div class="promo-highlight">10 % Rabatt auf Fahrten &gt; 20 €</div>
+        <h2 class="promo-heading" id="unityPromoTitle">35 Jahre Deutsche Einheit – Sonderaktion in Saarbrücken</h2>
+        <p class="promo-sub" id="unityPromoDesc">Bis zum 05.10. um 23:59 Uhr schenken wir Ihnen 10 % auf jede Fahrt über 20 €, sofern Sie ausdrücklich erwähnen, dass Sie unsere Einheitsaktion auf der Website gesehen haben.</p>
+        <ul class="promo-bullets">
+          <li>Nennen Sie bitte „Einheitsrabatt“ und „gesehen auf der Website“ bei Anruf, WhatsApp oder im Formular.</li>
+          <li>Gültig für alle Fahrten ab Saarbrücken &amp; Umgebung vom 03.–05. Oktober.</li>
+          <li>Rabatt wird nach Prüfung vor Ort oder in der Bestätigung abgezogen.</li>
+        </ul>
+        <div class="promo-cta">
+          <a class="btn acc" href="tel:+4915560777077">📞 Jetzt anrufen</a>
+          <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn book" href="#booking">✍️ Online anfragen</a>
+        </div>
+        <div class="promo-footer">
+          <div class="promo-badge">
+            <img src="images/unityday.jpg" alt="Tag der Deutschen Einheit Saarbrücken" loading="lazy" width="140" height="140">
+          </div>
+          <span>Saarbrücken ist Gastgeberstadt – wir feiern gemeinsam die Deutsche Einheit.</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="fab" id="fab" aria-live="polite">
     <div class="dial" role="menu" aria-label="Quick contact">

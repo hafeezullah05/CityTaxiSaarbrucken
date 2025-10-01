@@ -3,6 +3,8 @@
   const CTS = window.CTS;
   if(!CTS) return;
 
+  const UNITY_PROMO_KEY = 'cts_unity_promo_2024';
+
   const cookieRenderer = (el, dict) => {
     el.innerHTML = `${dict.cookie_text} <a href="privacy.html">${dict.cookie_link1}</a>, <a href="imprint.html">${dict.cookie_link2}</a> ${dict.cookie_link3} <a href="privacy.html">${dict.cookie_link4}</a>.`;
   };
@@ -60,6 +62,77 @@
     }
   };
 
+  const withinUnityPromoWindow = () => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const promoStart = new Date(year, 9, 1, 0, 0, 0); // 1 Oct local time
+    const promoEnd = new Date(year, 9, 5, 23, 59, 59, 999); // 5 Oct 23:59:59
+    return now >= promoStart && now <= promoEnd;
+  };
+
+  const initUnityPromo = () => {
+    const overlay = document.getElementById('unityPromo');
+    const closeBtn = document.getElementById('unityPromoClose');
+    if(!overlay || !closeBtn) return;
+    if(!withinUnityPromoWindow()) return;
+    if(sessionStorage.getItem(UNITY_PROMO_KEY) === 'dismissed') return;
+
+    const dialog = overlay.querySelector('.promo-card');
+    let lastFocused = null;
+
+    const hideOverlay = () => {
+      overlay.style.opacity = '0';
+      setTimeout(() => {
+        overlay.hidden = true;
+        sessionStorage.setItem(UNITY_PROMO_KEY, 'dismissed');
+        if(lastFocused && typeof lastFocused.focus === 'function'){
+          lastFocused.focus({ preventScroll: true });
+        }
+      }, 260);
+      document.removeEventListener('keydown', handleKeydown);
+      overlay.removeEventListener('click', handleOverlayClick);
+      closeBtn.removeEventListener('click', hideOverlay);
+    };
+
+    const handleKeydown = (event) => {
+      if(event.key === 'Escape'){
+        event.preventDefault();
+        hideOverlay();
+      }
+      if(event.key === 'Tab' && dialog){
+        const focusable = dialog.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])');
+        if(focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if(event.shiftKey && document.activeElement === first){
+          event.preventDefault();
+          last.focus();
+        } else if(!event.shiftKey && document.activeElement === last){
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    const handleOverlayClick = (event) => {
+      if(event.target === overlay) hideOverlay();
+    };
+
+    closeBtn.addEventListener('click', hideOverlay);
+
+    overlay.hidden = false;
+    overlay.style.opacity = '0';
+    requestAnimationFrame(() => {
+      overlay.style.opacity = '1';
+      closeBtn.focus({ preventScroll: true });
+    });
+
+    document.addEventListener('keydown', handleKeydown);
+    overlay.addEventListener('click', handleOverlayClick);
+
+    lastFocused = document.activeElement;
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     CTS.initThemeToggle('theme-toggle-btn');
     CTS.initHamburger('hamburger', 'navMenu');
@@ -101,5 +174,7 @@
       if(autoresponseField && dict.autoresponse) autoresponseField.value = dict.autoresponse;
       startTestimonials(dict);
     });
+
+    initUnityPromo();
   });
 })();
