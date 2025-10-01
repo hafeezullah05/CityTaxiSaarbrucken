@@ -204,7 +204,7 @@
     body.light .promo-close{background:rgba(255,255,255,.92);color:#0b0f17;border-color:rgba(0,0,0,.12)}
     body.light .promo-close:hover{background:rgba(15,21,33,.12)}
     body.light .promo-highlight{color:#9a6400;background:rgba(255,209,102,.22);border-color:rgba(255,209,102,.6)}
-    body.light .promo-gallery img{border-color:rgba(0,0,0,.1);box-shadow:0 14px 28px rgba(15,21,33,.16);background:rgba(255,255,255,.85)}
+    body.light .promo-gallery img{border-color:rgba(0,0,0,.1);box-shadow:0 14px 28px rgba(15,21,33,.16)}
     .promo-overlay{position:fixed;inset:0;background:rgba(11,15,23,.82);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:48px 20px 20px;z-index:2000;transition:opacity .3s ease;overflow-y:auto;}
     .promo-overlay[hidden]{display:none}
     .promo-card{position:relative;width:100%;max-width:420px;margin:0 auto;background:linear-gradient(180deg,rgba(15,21,33,.97),rgba(15,21,33,.92));border-radius:18px;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column}
@@ -215,7 +215,7 @@
     .promo-bullets{margin:0;padding-left:18px;color:var(--muted);font-size:.9rem}
     .promo-bullets li{margin-bottom:4px}
     .promo-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-    .promo-gallery img{width:100%;height:auto;object-fit:contain;border-radius:14px;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 20px rgba(0,0,0,.3);background:rgba(15,21,33,.8);padding:6px}
+    .promo-gallery img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 20px rgba(0,0,0,.3)}
     .promo-note{color:var(--muted);font-size:.78rem;margin:2px 0 0}
     .promo-close{position:absolute;top:12px;right:12px;background:rgba(15,21,33,.9);border:1px solid rgba(255,255,255,.25);color:#fff;width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;transition:background .2s ease, transform .2s ease;z-index:3}
     .promo-close:hover{background:rgba(255,255,255,.18);transform:scale(1.05)}
@@ -642,8 +642,8 @@
           <li>Rabatt wird nach Prüfung vor Ort oder in der Bestätigung abgezogen.</li>
         </ul>
         <div class="promo-gallery">
-          <img src="images/unitysaarbrucken.jpg" alt="Saarbrücken feiert den Tag der Deutschen Einheit" loading="lazy" width="320" height="240">
-          <img src="images/unityday.jpg" alt="Tag der Deutschen Einheit 2024 Saarbrücken" loading="lazy" width="320" height="240">
+          <img src="images/unitysaarbrucken.jpg" alt="Saarbrücken feiert den Tag der Deutschen Einheit" loading="lazy" width="360" height="240">
+          <img src="images/happy-german-unity-day.jpg" alt="Happy German Unity Day Illustration" loading="lazy" width="360" height="240">
         </div>
         <p class="promo-note">Aktion nur für Anfragen, die über unsere Website auf uns aufmerksam geworden sind. Bitte den Hinweis bei Anruf, WhatsApp, E-Mail oder im Formular nennen.</p>
       </div>
