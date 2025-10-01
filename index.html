@@ -198,54 +198,49 @@
         background: linear-gradient(180deg,#15d186,#0dbf78);
         color: #fff;
     }
-    body.light .promo-card{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(245,247,252,.94));border-color:rgba(0,0,0,.08);box-shadow:0 30px 60px rgba(15,21,33,.25)}
+    body.light .promo-card{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(245,247,252,.94));border-color:rgba(0,0,0,.08);box-shadow:0 26px 46px rgba(15,21,33,.22)}
     body.light .promo-content{color:#0b0f17}
-    body.light .promo-sub, body.light .promo-footer{color:#475467}
-    body.light .promo-close{background:rgba(255,255,255,.9);color:#0b0f17;border-color:rgba(0,0,0,.12)}
+    body.light .promo-sub, body.light .promo-note{color:#475467}
+    body.light .promo-close{background:rgba(255,255,255,.92);color:#0b0f17;border-color:rgba(0,0,0,.12)}
     body.light .promo-close:hover{background:rgba(15,21,33,.12)}
-    body.light .promo-highlight{color:#9a6400;background:rgba(255,209,102,.2);border-color:rgba(255,209,102,.6)}
-    .promo-overlay{position:fixed;inset:0;background:rgba(11,15,23,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:2000;transition:opacity .3s ease;overflow-y:auto;}
+    body.light .promo-highlight{color:#9a6400;background:rgba(255,209,102,.22);border-color:rgba(255,209,102,.6)}
+    body.light .promo-gallery img{border-color:rgba(0,0,0,.1);box-shadow:0 14px 28px rgba(15,21,33,.16)}
+    .promo-overlay{position:fixed;inset:0;background:rgba(11,15,23,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:2000;transition:opacity .3s ease;overflow-y:auto;}
     .promo-overlay[hidden]{display:none}
-    .promo-card{position:relative;width:100%;max-width:700px;background:linear-gradient(180deg,rgba(15,21,33,.92),rgba(15,21,33,.88));border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);display:grid;grid-template-columns:1.05fr .95fr;min-height:0}
-    .promo-media{position:relative;overflow:hidden}
-    .promo-media::before{content:"";position:absolute;inset:0;background:url('images/unitysaarbrucken.jpg') center/cover no-repeat;filter:brightness(.8);transform:scale(1.05)}
-    .promo-content{padding:32px;display:flex;flex-direction:column;gap:18px}
-    .promo-heading{font-size:1.9rem;margin:0;line-height:1.2;letter-spacing:.01em}
+    .promo-card{position:relative;width:100%;max-width:520px;background:linear-gradient(180deg,rgba(15,21,33,.95),rgba(15,21,33,.9));border-radius:20px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column}
+    .promo-content{padding:26px 26px 24px;display:flex;flex-direction:column;gap:18px}
+    .promo-heading{font-size:1.6rem;margin:0;line-height:1.25;letter-spacing:.01em}
     .promo-sub{margin:0;color:var(--muted)}
     .promo-highlight{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:#ffd166;background:rgba(255,209,102,.12);padding:8px 12px;border-radius:999px;border:1px solid rgba(255,209,102,.35);width:max-content;white-space:nowrap}
     .promo-bullets{margin:0;padding-left:20px;color:var(--muted)}
     .promo-bullets li{margin-bottom:6px}
     .promo-cta{display:flex;flex-wrap:wrap;gap:12px}
     .promo-cta .btn{flex:1 1 120px;justify-content:center}
-    .promo-close{position:absolute;top:14px;right:14px;background:rgba(15,21,33,.9);border:1px solid rgba(255,255,255,.2);color:var(--text);width:38px;height:38px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;transition:background .2s ease}
-    .promo-close:hover{background:rgba(255,255,255,.12)}
-    .promo-badge{position:relative;width:140px;height:140px;border-radius:18px;overflow:hidden;box-shadow:0 18px 36px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
-    .promo-badge img{width:100%;height:100%;object-fit:cover;display:block}
-    .promo-footer{margin-top:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+    .promo-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .promo-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 22px rgba(0,0,0,.32)}
+    .promo-note{color:var(--muted);font-size:.85rem;margin:4px 0 0}
+    .promo-close{position:absolute;top:12px;right:12px;background:rgba(15,21,33,.92);border:1px solid rgba(255,255,255,.25);color:#fff;width:42px;height:42px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;transition:background .2s ease, transform .2s ease;z-index:3}
+    .promo-close:hover{background:rgba(255,255,255,.18);transform:scale(1.05)}
     @media(max-width:900px){
-      .promo-card{grid-template-columns:1fr;max-width:620px}
-      .promo-media{min-height:220px}
-      .promo-content{padding:28px}
-      .promo-badge{width:120px;height:120px}
+      .promo-card{max-width:500px}
     }
     @media(max-width:600px){
       .promo-overlay{align-items:flex-start;padding:16px}
-      .promo-card{margin:46px auto 24px;max-width:480px;border-radius:20px}
-      .promo-content{padding:22px}
-      .promo-heading{font-size:1.55rem}
+      .promo-card{margin:40px auto 24px;max-width:400px;border-radius:18px}
+      .promo-content{padding:20px}
+      .promo-heading{font-size:1.4rem}
       .promo-cta{flex-direction:column}
       .promo-highlight{white-space:normal;width:100%;justify-content:center;text-align:center}
-      .promo-badge{width:110px;height:110px}
-      .promo-footer{flex-direction:column;align-items:flex-start;font-size:.85rem}
+      .promo-note{font-size:.78rem}
     }
     @media(max-width:420px){
-      .promo-card{margin-top:36px}
+      .promo-card{margin-top:34px}
       .promo-content{padding:18px}
-      .promo-heading{font-size:1.4rem}
+      .promo-heading{font-size:1.3rem}
       .promo-sub{font-size:.95rem}
       .promo-bullets{font-size:.9rem;padding-left:18px}
       .promo-cta .btn{width:100%}
-      .promo-badge{width:100px;height:100px}
+      .promo-gallery{grid-template-columns:1fr}
     }
 
     body.light .fab .btn.acc {
