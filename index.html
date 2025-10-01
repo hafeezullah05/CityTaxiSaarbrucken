@@ -205,9 +205,9 @@
     body.light .promo-close:hover{background:rgba(15,21,33,.12)}
     body.light .promo-highlight{color:#9a6400;background:rgba(255,209,102,.22);border-color:rgba(255,209,102,.6)}
     body.light .promo-gallery img{border-color:rgba(0,0,0,.1);box-shadow:0 14px 28px rgba(15,21,33,.16)}
-    .promo-overlay{position:fixed;inset:0;background:rgba(11,15,23,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:2000;transition:opacity .3s ease;overflow-y:auto;}
+    .promo-overlay{position:fixed;inset:0;background:rgba(11,15,23,.82);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:48px 20px 20px;z-index:2000;transition:opacity .3s ease;overflow-y:auto;}
     .promo-overlay[hidden]{display:none}
-    .promo-card{position:relative;width:100%;max-width:420px;background:linear-gradient(180deg,rgba(15,21,33,.97),rgba(15,21,33,.92));border-radius:18px;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column}
+    .promo-card{position:relative;width:100%;max-width:420px;margin:0 auto;background:linear-gradient(180deg,rgba(15,21,33,.97),rgba(15,21,33,.92));border-radius:18px;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column}
     .promo-content{padding:20px 22px;display:flex;flex-direction:column;gap:14px}
     .promo-heading{font-size:1.45rem;margin:0;line-height:1.25;letter-spacing:.01em}
     .promo-sub{margin:0;color:var(--muted);font-size:.95rem}
@@ -217,21 +217,21 @@
     .promo-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
     .promo-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 20px rgba(0,0,0,.3)}
     .promo-note{color:var(--muted);font-size:.78rem;margin:2px 0 0}
-    .promo-close{position:absolute;top:10px;right:10px;background:rgba(15,21,33,.92);border:1px solid rgba(255,255,255,.25);color:#fff;width:36px;height:36px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;transition:background .2s ease, transform .2s ease;z-index:3}
+    .promo-close{position:absolute;top:12px;right:12px;background:rgba(15,21,33,.9);border:1px solid rgba(255,255,255,.25);color:#fff;width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;transition:background .2s ease, transform .2s ease;z-index:3}
     .promo-close:hover{background:rgba(255,255,255,.18);transform:scale(1.05)}
     @media(max-width:900px){
       .promo-card{max-width:360px}
     }
     @media(max-width:600px){
-      .promo-overlay{align-items:flex-start;padding:16px}
-      .promo-card{margin:30px auto 16px;max-width:300px;border-radius:16px}
+      .promo-overlay{padding:32px 16px 16px}
+      .promo-card{margin:0 auto 16px;max-width:300px;border-radius:16px}
       .promo-content{padding:16px 18px}
       .promo-heading{font-size:1.25rem}
       .promo-highlight{white-space:normal;width:100%;justify-content:center;text-align:center}
       .promo-note{font-size:.7rem}
     }
     @media(max-width:420px){
-      .promo-card{margin-top:28px}
+      .promo-card{margin-top:0}
       .promo-content{padding:15px 16px}
       .promo-heading{font-size:1.18rem}
       .promo-sub{font-size:.88rem}
