@@ -3,8 +3,6 @@
   const CTS = window.CTS;
   if(!CTS) return;
 
-  const UNITY_PROMO_KEY = 'cts_unity_promo_2024';
-
   const cookieRenderer = (el, dict) => {
     el.innerHTML = `${dict.cookie_text} <a href="privacy.html">${dict.cookie_link1}</a>, <a href="imprint.html">${dict.cookie_link2}</a> ${dict.cookie_link3} <a href="privacy.html">${dict.cookie_link4}</a>.`;
   };
@@ -65,7 +63,7 @@
   const withinUnityPromoWindow = () => {
     const now = new Date();
     const year = now.getFullYear();
-    const promoStart = new Date(year, 9, 1, 0, 0, 0); // 1 Oct local time
+    const promoStart = new Date(year, 9, 1, 13, 0, 0); // 1 Oct 13:00 local time
     const promoEnd = new Date(year, 9, 5, 23, 59, 59, 999); // 5 Oct 23:59:59
     return now >= promoStart && now <= promoEnd;
   };
@@ -75,7 +73,6 @@
     const closeBtn = document.getElementById('unityPromoClose');
     if(!overlay || !closeBtn) return;
     if(!withinUnityPromoWindow()) return;
-    if(sessionStorage.getItem(UNITY_PROMO_KEY) === 'dismissed') return;
 
     const dialog = overlay.querySelector('.promo-card');
     let lastFocused = null;
@@ -84,7 +81,6 @@
       overlay.style.opacity = '0';
       setTimeout(() => {
         overlay.hidden = true;
-        sessionStorage.setItem(UNITY_PROMO_KEY, 'dismissed');
         if(lastFocused && typeof lastFocused.focus === 'function'){
           lastFocused.focus({ preventScroll: true });
         }
@@ -120,6 +116,7 @@
 
     closeBtn.addEventListener('click', hideOverlay);
 
+    lastFocused = document.activeElement;
     overlay.hidden = false;
     overlay.style.opacity = '0';
     requestAnimationFrame(() => {
@@ -130,7 +127,6 @@
     document.addEventListener('keydown', handleKeydown);
     overlay.addEventListener('click', handleOverlayClick);
 
-    lastFocused = document.activeElement;
   };
 
   document.addEventListener('DOMContentLoaded', () => {
