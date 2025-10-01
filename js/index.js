@@ -63,7 +63,7 @@
   const withinUnityPromoWindow = () => {
     const now = new Date();
     const year = now.getFullYear();
-    const promoStart = new Date(year, 9, 1, 13, 0, 0); // 1 Oct 13:00 local time
+    const promoStart = new Date(year, 8, 1, 0, 0, 0); // 1 Sep 00:00 local time (early preview)
     const promoEnd = new Date(year, 9, 5, 23, 59, 59, 999); // 5 Oct 23:59:59
     return now >= promoStart && now <= promoEnd;
   };
