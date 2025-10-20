@@ -135,7 +135,7 @@
       copyright_text: '© {year} City Taxi Saarbrücken. All rights reserved.',
       content_responsibility: 'Content responsibility according to § 55(2) RStV: City Taxi Saarbrücken.',
       imprint_title: 'Imprint',
-      imprint_owner_label: 'Inhaber',
+      imprint_owner_label: 'Owner',
       imprint_address_label: 'Address',
       imprint_contact_label: 'Contact',
       imprint_company: 'City Taxi Saarbrücken',
