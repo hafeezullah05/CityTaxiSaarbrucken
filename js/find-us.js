@@ -25,7 +25,7 @@
 
     CTS.initLanguage({
       defaultLang: 'de',
-      textIds: ['h_find','business_title','imprint_owner_label','footer_phone_label','footer_email_label','find_open','lnk_imprint','lnk_privacy','lnk_jobs','cookie_title','essentialsCookies','declineCookies','acceptCookies','nav_home','nav_services','nav_tariff','nav_booking'],
+      textIds: ['h_find','business_title','imprint_owner_label','imprint_tax_label','footer_phone_label','footer_email_label','find_open','lnk_imprint','lnk_privacy','lnk_jobs','cookie_title','essentialsCookies','declineCookies','acceptCookies','nav_home','nav_services','nav_tariff','nav_booking'],
       custom: {
         cookie_text: renderCookie,
         copyright_text: (el, dict) => CTS.applyCopyright('copyright_text', dict)
