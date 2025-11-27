@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,8 +12,10 @@
   <link rel="preload" as="image" href="images/happy-german-unity-day.jpg">
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)">
-  <meta name="description" content="City Taxi Saarbrücken – Reliable • Fast • Fair fares. Airport, corporate, and intra-city rides. Book online, call, or WhatsApp." />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://staticmap.openstreetmap.de https://citytaxisaarbrucken.de; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-src 'self' https://www.google.com; connect-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-ancestors 'self';">
+  <meta name="description"
+    content="City Taxi Saarbrücken – Reliable • Fast • Fair fares. Airport, corporate, and intra-city rides. Book online, call, or WhatsApp." />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data: https://staticmap.openstreetmap.de https://citytaxisaarbrucken.de; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-src 'self' https://www.google.com; connect-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-ancestors 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="alternate" hreflang="en" href="https://citytaxisaarbrucken.de/index.html?lang=en" />
   <link rel="alternate" hreflang="de" href="https://citytaxisaarbrucken.de/index.html?lang=de" />
@@ -28,7 +31,7 @@
     "telephone": "+49 155 607 770 77",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Ursulinenstr. 42",
+      "streetAddress": "Jakob Str. 2",
       "addressLocality": "Saarbrücken",
       "postalCode": "66111",
       "addressCountry": "DE"
@@ -42,76 +45,442 @@
   }
   </script>
   <style>
-    :root{ --bg:#0b0f17; --bg-soft:#0f1521; --card:#121a29; --acc:#ffd166; --acc-2:#06d6a0; --text:#e6edf6; --muted:#98a2b3; --stroke:rgba(255,255,255,.08); --shadow:0 10px 30px rgba(0,0,0,.35); --radius:18px; }
-    *{box-sizing:border-box} html,body{margin:0}
-    body{ font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif; color:var(--text);
-      background:radial-gradient(1200px 600px at 80% -10%, rgba(6,214,160,.15), transparent 60%), radial-gradient(900px 450px at 10% -10%, rgba(255,209,102,.12), transparent 60%), var(--bg); line-height:1.6; scroll-behavior:smooth; }
-    a{color:var(--acc)} .container{max-width:1100px;margin:auto;padding:0 20px}
-    header{position:sticky;top:0;z-index:1000;backdrop-filter:saturate(140%) blur(8px); background:linear-gradient(180deg, rgba(15,21,33,.85), rgba(15,21,33,.65)); border-bottom:1px solid var(--stroke)}
-    nav{display:flex;align-items:center;justify-content:space-between;height:70px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;}
-    .brand .logo{width:38px;height:38px;border-radius:12px;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:var(--bg-soft);border:1px solid var(--stroke);box-shadow:var(--shadow);}
-    .brand .logo img{width:100%;height:100%;object-fit:cover;display:block;}
-    .nav-links{display:flex;gap:18px;flex-wrap:wrap}
-    .nav-links a{padding:10px 12px;border-radius:12px;border:1px solid transparent;color:var(--text);transition:background .2s ease, color .2s ease, border-color .2s ease}
-    .nav-links a:hover{border-color:var(--stroke);background:rgba(255,255,255,.06)}
-    .nav-links a.active{background:rgba(255,255,255,.1);border-color:var(--stroke)}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid var(--stroke);text-decoration:none;color:var(--text);background:linear-gradient(180deg,#121a29,#0f1521);box-shadow:var(--shadow);transition:transform .2s ease, box-shadow .2s ease}
-    .btn.acc{background:linear-gradient(180deg,#ffd166,#f7c54b);color:#2b2b2b;border-color:#e1b748}
-    .btn.wa{background:linear-gradient(180deg,#15d186,#0dbf78);color:#1f2933}
-    .btn.book{background:linear-gradient(180deg,#3b82f6,#2563eb);color:#f8fafc;border-color:#2563eb}
-    .btn.mail{background: #0078D4}
-    .btn:hover{transform:translateY(-2px);box-shadow:0 18px 28px rgba(0,0,0,.38)}
-    .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-    .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-    .ico{width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--stroke);box-shadow:var(--shadow);background:linear-gradient(180deg,#111827,#0f172a)}
-    .hero{position:relative;overflow:hidden;perspective:1000px}
-    .hero-parallax{position:absolute;inset:0;pointer-events:none}
-    .hero-parallax .p-layer{position:absolute;filter:blur(40px);opacity:.3;border-radius:50%}
-    .hero-parallax .l1{width:520px;height:520px;background:#ffd16622;top:-120px;left:-160px}
-    .hero-parallax .l2{width:420px;height:420px;background:#06d6a022;top:-80px;right:-120px}
-    .hero-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:68px 0}
-    .tagline{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--stroke);padding:8px 12px;border-radius:999px;font-weight:600;margin-bottom:14px}
-    h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:8px 0 14px}
-    .lead{color:var(--muted);max-width:60ch;margin-bottom:22px}
-    .phone{font-weight:700;font-size:1.25rem;letter-spacing:.3px}
-    .hero-card{border:1px solid var(--stroke);background:linear-gradient(180deg,#101827,#0d1422);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transform:translateY(10px)}
-    .hero-card img{width:100%;border-radius:14px;display:block}
-    section{padding:70px 0;border-top:1px solid var(--stroke);scroll-margin-top:90px}
-    section h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin:0 0 14px}
-    .muted{color:var(--muted)}
-    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .card{border:1px solid var(--stroke);background:linear-gradient(180deg,#121a29,#0f1521);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);overflow:hidden;transition:transform .25s ease, box-shadow .25s ease}
-    .card img{width:100%;height:170px;object-fit:cover;border-radius:14px;margin-bottom:10px;will-change:transform;transform:translateZ(0)}
-    .card:hover{transform:translateY(-6px);box-shadow:0 22px 32px rgba(0,0,0,.35)}
-    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-    .tariff{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
-    table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;border:1px solid var(--stroke)}
-    th,td{padding:10px 12px;border-bottom:1px solid var(--stroke)} tr:last-child td{border-bottom:none} th{background:#0f1521;text-align:left}
-    .calc{border:1px solid var(--stroke);border-radius:var(--radius);padding:16px;background:linear-gradient(180deg,#111a2a,#0f1521)}
-    .calc .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-    .calc label{font-size:.95rem;color:var(--muted)}
-    .calc input,.calc select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--stroke);background:#0f1521;color:var(--text)}
-    .calc .total{margin-top:12px;padding:12px;border-radius:12px;background:#0f1521;border:1px dashed var(--stroke)}
-    .reviews-embed{border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;background:#0f1521}
-    .reviews-embed iframe{display:block;width:100%;height:420px;border:0}
-    form.book{display:grid;gap:12px}
+    :root {
+      --bg: #0b0f17;
+      --bg-soft: #0f1521;
+      --card: #121a29;
+      --acc: #ffd166;
+      --acc-2: #06d6a0;
+      --text: #e6edf6;
+      --muted: #98a2b3;
+      --stroke: rgba(255, 255, 255, .08);
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(6, 214, 160, .15), transparent 60%), radial-gradient(900px 450px at 10% -10%, rgba(255, 209, 102, .12), transparent 60%), var(--bg);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: var(--acc)
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 20px
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: saturate(140%) blur(8px);
+      background: linear-gradient(180deg, rgba(15, 21, 33, .85), rgba(15, 21, 33, .65));
+      border-bottom: 1px solid var(--stroke)
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .brand .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-soft);
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+    }
+
+    .brand .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      color: var(--text);
+      transition: background .2s ease, color .2s ease, border-color .2s ease
+    }
+
+    .nav-links a:hover {
+      border-color: var(--stroke);
+      background: rgba(255, 255, 255, .06)
+    }
+
+    .nav-links a.active {
+      background: rgba(255, 255, 255, .1);
+      border-color: var(--stroke)
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      text-decoration: none;
+      color: var(--text);
+      background: linear-gradient(180deg, #121a29, #0f1521);
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease
+    }
+
+    .btn.acc {
+      background: linear-gradient(180deg, #ffd166, #f7c54b);
+      color: #2b2b2b;
+      border-color: #e1b748
+    }
+
+    .btn.wa {
+      background: linear-gradient(180deg, #15d186, #0dbf78);
+      color: #1f2933
+    }
+
+    .btn.book {
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+      color: #f8fafc;
+      border-color: #2563eb
+    }
+
+    .btn.mail {
+      background: #0078D4
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 28px rgba(0, 0, 0, .38)
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--acc);
+      outline-offset: 2px
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--acc);
+      outline-offset: 2px
+    }
+
+    .ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, #111827, #0f172a)
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      perspective: 1000px
+    }
+
+    .hero-parallax {
+      position: absolute;
+      inset: 0;
+      pointer-events: none
+    }
+
+    .hero-parallax .p-layer {
+      position: absolute;
+      filter: blur(40px);
+      opacity: .3;
+      border-radius: 50%
+    }
+
+    .hero-parallax .l1 {
+      width: 520px;
+      height: 520px;
+      background: #ffd16622;
+      top: -120px;
+      left: -160px
+    }
+
+    .hero-parallax .l2 {
+      width: 420px;
+      height: 420px;
+      background: #06d6a022;
+      top: -80px;
+      right: -120px
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 32px;
+      align-items: center;
+      padding: 68px 0
+    }
+
+    .tagline {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid var(--stroke);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-bottom: 14px
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin: 8px 0 14px
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 60ch;
+      margin-bottom: 22px
+    }
+
+    .phone {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: .3px
+    }
+
+    .hero-card {
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, #101827, #0d1422);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transform: translateY(10px)
+    }
+
+    .hero-card img {
+      width: 100%;
+      border-radius: 14px;
+      display: block
+    }
+
+    section {
+      padding: 70px 0;
+      border-top: 1px solid var(--stroke);
+      scroll-margin-top: 90px
+    }
+
+    section h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      margin: 0 0 14px
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .card {
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, #121a29, #0f1521);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease
+    }
+
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      will-change: transform;
+      transform: translateZ(0)
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 32px rgba(0, 0, 0, .35)
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px
+    }
+
+    .tariff {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--stroke)
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--stroke)
+    }
+
+    tr:last-child td {
+      border-bottom: none
+    }
+
+    th {
+      background: #0f1521;
+      text-align: left
+    }
+
+    .calc {
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: linear-gradient(180deg, #111a2a, #0f1521)
+    }
+
+    .calc .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px
+    }
+
+    .calc label {
+      font-size: .95rem;
+      color: var(--muted)
+    }
+
+    .calc input,
+    .calc select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: #0f1521;
+      color: var(--text)
+    }
+
+    .calc .total {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #0f1521;
+      border: 1px dashed var(--stroke)
+    }
+
+    .reviews-embed {
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #0f1521
+    }
+
+    .reviews-embed iframe {
+      display: block;
+      width: 100%;
+      height: 420px;
+      border: 0
+    }
+
+    form.book {
+      display: grid;
+      gap: 12px
+    }
+
     form.book label {
       display: grid;
-      grid-template-columns: 120px 1fr; /* Fixed width for label, rest for input */
-      align-items: center; /* Vertically align items in the row */
-      gap: 10px; /* Gap between label and input */
+      grid-template-columns: 120px 1fr;
+      /* Fixed width for label, rest for input */
+      align-items: center;
+      /* Vertically align items in the row */
+      gap: 10px;
+      /* Gap between label and input */
     }
-    form.book input, form.book textarea{padding:12px;border-radius:12px;border:1px solid var(--stroke);background:#0f1521;color:var(--text)}
-    form.book textarea{min-height:120px;resize:vertical}
-    .location{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+    form.book input,
+    form.book textarea {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: #0f1521;
+      color: var(--text)
+    }
+
+    form.book textarea {
+      min-height: 120px;
+      resize: vertical
+    }
+
+    .location {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
     .map-container {
       position: relative;
       overflow: hidden;
-      padding-top: 56.25%; /* 16:9 Aspect Ratio */
+      padding-top: 56.25%;
+      /* 16:9 Aspect Ratio */
       border: 1px solid var(--stroke);
       border-radius: var(--radius);
     }
+
     .map-container iframe {
       position: absolute;
       top: 0;
@@ -120,195 +489,815 @@
       height: 100%;
       border: 0;
     }
-    footer{border-top:1px solid var(--stroke);padding:40px 0;color:var(--muted)}
-    .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .footer-links{display:flex;gap:16px;flex-wrap:wrap}
-    .cookie{position:fixed;bottom:16px;left:16px;right:16px;z-index:9999;display:none}
-    .cookie .wrap{max-width:1080px;margin:auto;background:#0f1521;border:1px solid var(--stroke);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow)}
-    .cookie .wrap p{margin:0;color:var(--muted)}
-    .cookie .wrap .content {flex-grow: 1;}
-    .cookie .wrap .cta-row {display: flex;gap: 10px;flex-shrink: 0;}
+
+    footer {
+      border-top: 1px solid var(--stroke);
+      padding: 40px 0;
+      color: var(--muted)
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .cookie {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 9999;
+      display: none
+    }
+
+    .cookie .wrap {
+      max-width: 1080px;
+      margin: auto;
+      background: #0f1521;
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      box-shadow: var(--shadow)
+    }
+
+    .cookie .wrap p {
+      margin: 0;
+      color: var(--muted)
+    }
+
+    .cookie .wrap .content {
+      flex-grow: 1;
+    }
+
+    .cookie .wrap .cta-row {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
     @media (max-width: 800px) {
-      .cookie .wrap {flex-direction: column;align-items: stretch;}
-      .cookie .wrap .cta-row {margin-top: 10px;justify-content: flex-end;}
+      .cookie .wrap {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cookie .wrap .cta-row {
+        margin-top: 10px;
+        justify-content: flex-end;
+      }
     }
-    .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
-    .reveal.in{opacity:1;transform:none}
-    .nav-links{display:none;flex-direction:column;gap:18px;position:absolute;top:70px;left:0;background:var(--bg-soft);width:100%;padding:20px;border-top:1px solid var(--stroke)}
-    .nav-links.active{display:flex}
-    .hamburger{display:block;cursor:pointer;background:0 0;border:none;padding:0}
-    .hamburger .bar{display:block;width:25px;height:3px;margin:5px auto;background-color:var(--text);transition:.4s}
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .6s ease, transform .6s ease
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      background: var(--bg-soft);
+      width: 100%;
+      padding: 20px;
+      border-top: 1px solid var(--stroke)
+    }
+
+    .nav-links.active {
+      display: flex
+    }
+
+    .hamburger {
+      display: block;
+      cursor: pointer;
+      background: 0 0;
+      border: none;
+      padding: 0
+    }
+
+    .hamburger .bar {
+      display: block;
+      width: 25px;
+      height: 3px;
+      margin: 5px auto;
+      background-color: var(--text);
+      transition: .4s
+    }
+
     @media (min-width: 801px) {
-      .nav-links{display:flex;flex-direction:row;position:static;width:auto;padding:0;border:none;}
-      .hamburger{display:none}
+      .nav-links {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        width: auto;
+        padding: 0;
+        border: none;
+      }
+
+      .hamburger {
+        display: none
+      }
     }
-    @media (max-width: 768px){
-      .hero-wrap{
-        grid-template-columns:1fr;
+
+    @media (max-width: 768px) {
+      .hero-wrap {
+        grid-template-columns: 1fr;
         padding: 20px 20px;
         justify-items: center;
       }
-      .hero-wrap > div:first-child {
+
+      .hero-wrap>div:first-child {
         text-align: center;
         max-width: 90%;
         margin: 0 auto;
       }
-      .tagline, h1, .lead {
+
+      .tagline,
+      h1,
+      .lead {
         text-align: center;
       }
+
       .lead {
         max-width: 90%;
         margin-left: auto;
         margin-right: auto;
       }
+
       .hero-card {
         margin: 20px auto 0 auto;
         max-width: 300px;
       }
-      .tariff,.location{grid-template-columns:1fr}
-      .cta-row{
-        flex-direction:column;
+
+      .tariff,
+      .location {
+        grid-template-columns: 1fr
+      }
+
+      .cta-row {
+        flex-direction: column;
         align-items: center;
         width: 100%;
       }
+
       .cta-row .btn {
         width: 100%;
       }
     }
-    @media (max-width: 800px){ .grid-3{grid-template-columns:1fr} .grid-2{grid-template-columns:1fr} nav{gap:10px} }
-    body.light{ --bg:#f7f9fc; --bg-soft:#ffffff; --card:#ffffff; --text:#0b0f17; --muted:#475467; --stroke:rgba(0,0,0,.12);
-      background:radial-gradient(1200px 600px at 80% -10%, rgba(6,214,160,.15), transparent 60%), radial-gradient(900px 450px at 10% -10%, rgba(255,209,102,.12), transparent 60%), var(--bg) }
-    body.light header{ background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65)); }
-    body.light .btn{ background: var(--bg-soft); border-color: var(--stroke); color: var(--text); }
-    body.light .btn.acc{ background:linear-gradient(180deg,#ffd166,#f7c54b);color:#2b2b2b;border-color:#e1b748 }
-    body.light .btn.mail { background: #0078D4; color: #fff; }
-    body.light .btn.wa{background:linear-gradient(180deg,#15d186,#0dbf78);color:#1f2933}
-    body.light .btn.book{background:linear-gradient(180deg,#3b82f6,#2563eb);color:#f8fafc;border-color:#2563eb}
-    body.light .hero-card{ background: var(--bg-soft); }
-    body.light .card{ background: var(--bg-soft); }
-    body.light .trust-strip{background:var(--bg-soft);}
-    body.light .trust-icon{background:#f0f3f8;color:#06d6a0;}
-    body.light .testimonial-block{background:var(--bg-soft);}
-    body.light .calc{ background: var(--bg-soft); }
-    body.light .calc input, body.light .calc select{ background: #f0f3f8; color: var(--text); border-color: var(--stroke); }
-    body.light .total{ background: #f0f3f8; }
-    body.light th{ background: #f0f3f8; }
-    body.light .reviews-embed{ background: var(--bg-soft); }
-    body.light form.book input, body.light form.book textarea{ background: #f0f3f8; color: var(--text); border-color: var(--stroke); }
-    body.light .cookie .wrap{ background: var(--bg-soft); }
-    body.light .fab .bubble.main{ background: var(--bg-soft); color: var(--text); }
-    body.light .ico{ background: var(--bg-soft); border-color: var(--stroke); color: var(--text); }
+
+    @media (max-width: 800px) {
+      .grid-3 {
+        grid-template-columns: 1fr
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr
+      }
+
+      nav {
+        gap: 10px
+      }
+    }
+
+    body.light {
+      --bg: #f7f9fc;
+      --bg-soft: #ffffff;
+      --card: #ffffff;
+      --text: #0b0f17;
+      --muted: #475467;
+      --stroke: rgba(0, 0, 0, .12);
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(6, 214, 160, .15), transparent 60%), radial-gradient(900px 450px at 10% -10%, rgba(255, 209, 102, .12), transparent 60%), var(--bg)
+    }
+
+    body.light header {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .65));
+    }
+
+    body.light .btn {
+      background: var(--bg-soft);
+      border-color: var(--stroke);
+      color: var(--text);
+    }
+
+    body.light .btn.acc {
+      background: linear-gradient(180deg, #ffd166, #f7c54b);
+      color: #2b2b2b;
+      border-color: #e1b748
+    }
+
+    body.light .btn.mail {
+      background: #0078D4;
+      color: #fff;
+    }
+
+    body.light .btn.wa {
+      background: linear-gradient(180deg, #15d186, #0dbf78);
+      color: #1f2933
+    }
+
+    body.light .btn.book {
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+      color: #f8fafc;
+      border-color: #2563eb
+    }
+
+    body.light .hero-card {
+      background: var(--bg-soft);
+    }
+
+    body.light .card {
+      background: var(--bg-soft);
+    }
+
+    body.light .trust-strip {
+      background: var(--bg-soft);
+    }
+
+    body.light .trust-icon {
+      background: #f0f3f8;
+      color: #06d6a0;
+    }
+
+    body.light .testimonial-block {
+      background: var(--bg-soft);
+    }
+
+    body.light .calc {
+      background: var(--bg-soft);
+    }
+
+    body.light .calc input,
+    body.light .calc select {
+      background: #f0f3f8;
+      color: var(--text);
+      border-color: var(--stroke);
+    }
+
+    body.light .total {
+      background: #f0f3f8;
+    }
+
+    body.light th {
+      background: #f0f3f8;
+    }
+
+    body.light .reviews-embed {
+      background: var(--bg-soft);
+    }
+
+    body.light form.book input,
+    body.light form.book textarea {
+      background: #f0f3f8;
+      color: var(--text);
+      border-color: var(--stroke);
+    }
+
+    body.light .cookie .wrap {
+      background: var(--bg-soft);
+    }
+
+    body.light .fab .bubble.main {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+
+    body.light .ico {
+      background: var(--bg-soft);
+      border-color: var(--stroke);
+      color: var(--text);
+    }
+
     body.light .fab .btn.wa {
-        background: linear-gradient(180deg,#15d186,#0dbf78);
-        color: #fff;
+      background: linear-gradient(180deg, #15d186, #0dbf78);
+      color: #fff;
     }
-    body.light .promo-card{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(245,247,252,.94));border-color:rgba(0,0,0,.08);box-shadow:0 26px 46px rgba(15,21,33,.22)}
-    body.light .promo-content{color:#0b0f17}
-    body.light .promo-sub, body.light .promo-note{color:#475467}
-    body.light .promo-close{background:rgba(255,255,255,.92);color:#0b0f17;border-color:rgba(0,0,0,.12)}
-    body.light .promo-close:hover{background:rgba(15,21,33,.12)}
-    body.light .promo-highlight{color:#9a6400;background:rgba(255,209,102,.22);border-color:rgba(255,209,102,.6)}
-    body.light .promo-gallery img{border-color:rgba(0,0,0,.1);box-shadow:0 14px 28px rgba(15,21,33,.16)}
-    .promo-overlay{position:fixed;inset:0;background:rgba(11,15,23,.82);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:48px 20px 20px;z-index:2000;transition:opacity .3s ease;overflow-y:auto;}
-    .promo-overlay[hidden]{display:none}
-    .promo-card{position:relative;width:100%;max-width:420px;margin:0 auto;background:linear-gradient(180deg,rgba(15,21,33,.97),rgba(15,21,33,.92));border-radius:18px;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column}
-    .promo-content{padding:20px 22px;display:flex;flex-direction:column;gap:14px}
-    .promo-heading{font-size:1.45rem;margin:0;line-height:1.25;letter-spacing:.01em}
-    .promo-sub{margin:0;color:var(--muted);font-size:.95rem}
-    .promo-highlight{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#ffd166;background:rgba(255,209,102,.12);padding:6px 10px;border-radius:999px;border:1px solid rgba(255,209,102,.35);width:max-content;white-space:nowrap;font-size:.85rem}
-    .promo-bullets{margin:0;padding-left:18px;color:var(--muted);font-size:.9rem}
-    .promo-bullets li{margin-bottom:4px}
-    .promo-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-    .promo-gallery img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 20px rgba(0,0,0,.3)}
-    .promo-note{color:var(--muted);font-size:.78rem;margin:2px 0 0}
-    .promo-close{position:absolute;top:12px;right:12px;background:rgba(15,21,33,.9);border:1px solid rgba(255,255,255,.25);color:#fff;width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;transition:background .2s ease, transform .2s ease;z-index:3}
-    .promo-close:hover{background:rgba(255,255,255,.18);transform:scale(1.05)}
-    @media(max-width:900px){
-      .promo-card{max-width:360px}
+
+    body.light .promo-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(245, 247, 252, .94));
+      border-color: rgba(0, 0, 0, .08);
+      box-shadow: 0 26px 46px rgba(15, 21, 33, .22)
     }
-    @media(max-width:600px){
-      .promo-overlay{padding:32px 16px 16px}
-      .promo-card{margin:0 auto 16px;max-width:300px;border-radius:16px}
-      .promo-content{padding:16px 18px}
-      .promo-heading{font-size:1.25rem}
-      .promo-highlight{white-space:normal;width:100%;justify-content:center;text-align:center}
-      .promo-note{font-size:.7rem}
+
+    body.light .promo-content {
+      color: #0b0f17
     }
-    @media(max-width:420px){
-      .promo-card{margin-top:0}
-      .promo-content{padding:15px 16px}
-      .promo-heading{font-size:1.18rem}
-      .promo-sub{font-size:.88rem}
-      .promo-bullets{font-size:.82rem;padding-left:14px}
-      .promo-gallery{grid-template-columns:1fr}
+
+    body.light .promo-sub,
+    body.light .promo-note {
+      color: #475467
+    }
+
+    body.light .promo-close {
+      background: rgba(255, 255, 255, .92);
+      color: #0b0f17;
+      border-color: rgba(0, 0, 0, .12)
+    }
+
+    body.light .promo-close:hover {
+      background: rgba(15, 21, 33, .12)
+    }
+
+    body.light .promo-highlight {
+      color: #9a6400;
+      background: rgba(255, 209, 102, .22);
+      border-color: rgba(255, 209, 102, .6)
+    }
+
+    body.light .promo-gallery img {
+      border-color: rgba(0, 0, 0, .1);
+      box-shadow: 0 14px 28px rgba(15, 21, 33, .16)
+    }
+
+    .promo-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 15, 23, .82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 20px 20px;
+      z-index: 2000;
+      transition: opacity .3s ease;
+      overflow-y: auto;
+    }
+
+    .promo-overlay[hidden] {
+      display: none
+    }
+
+    .promo-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(15, 21, 33, .97), rgba(15, 21, 33, .92));
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, .42);
+      border: 1px solid rgba(255, 255, 255, .16);
+      display: flex;
+      flex-direction: column
+    }
+
+    .promo-content {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .promo-heading {
+      font-size: 1.45rem;
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: .01em
+    }
+
+    .promo-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: .95rem
+    }
+
+    .promo-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #ffd166;
+      background: rgba(255, 209, 102, .12);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 209, 102, .35);
+      width: max-content;
+      white-space: nowrap;
+      font-size: .85rem
+    }
+
+    .promo-bullets {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .promo-bullets li {
+      margin-bottom: 4px
+    }
+
+    .promo-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px
+    }
+
+    .promo-gallery img {
+      width: 100%;
+      aspect-ratio: 3/2;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, .3)
+    }
+
+    .promo-note {
+      color: var(--muted);
+      font-size: .78rem;
+      margin: 2px 0 0
+    }
+
+    .promo-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 21, 33, .9);
+      border: 1px solid rgba(255, 255, 255, .25);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+      z-index: 3
+    }
+
+    .promo-close:hover {
+      background: rgba(255, 255, 255, .18);
+      transform: scale(1.05)
+    }
+
+    @media(max-width:900px) {
+      .promo-card {
+        max-width: 360px
+      }
+    }
+
+    @media(max-width:600px) {
+      .promo-overlay {
+        padding: 32px 16px 16px
+      }
+
+      .promo-card {
+        margin: 0 auto 16px;
+        max-width: 300px;
+        border-radius: 16px
+      }
+
+      .promo-content {
+        padding: 16px 18px
+      }
+
+      .promo-heading {
+        font-size: 1.25rem
+      }
+
+      .promo-highlight {
+        white-space: normal;
+        width: 100%;
+        justify-content: center;
+        text-align: center
+      }
+
+      .promo-note {
+        font-size: .7rem
+      }
+    }
+
+    @media(max-width:420px) {
+      .promo-card {
+        margin-top: 0
+      }
+
+      .promo-content {
+        padding: 15px 16px
+      }
+
+      .promo-heading {
+        font-size: 1.18rem
+      }
+
+      .promo-sub {
+        font-size: .88rem
+      }
+
+      .promo-bullets {
+        font-size: .82rem;
+        padding-left: 14px
+      }
+
+      .promo-gallery {
+        grid-template-columns: 1fr
+      }
     }
 
     body.light .fab .btn.acc {
-        background: linear-gradient(180deg,#ffd166,#f7c54b);
-        color: #2b2b2b;
-        border-color: #e1b748;
+      background: linear-gradient(180deg, #ffd166, #f7c54b);
+      color: #2b2b2b;
+      border-color: #e1b748;
     }
 
-    
-    body.light .nav-links a{ color: var(--text); }
-    body.light .nav-links a:hover{ background: rgba(0,0,0,.06); }
-    body.light .nav-links a.active{ background: rgba(0,0,0,.1); }
-    .toggles{display:flex;gap:10px;align-items:center}
-    .chip-group{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--stroke);padding:4px;border-radius:999px}
-    .chip{background:transparent;border:0;color:var(--text);padding:6px 10px;border-radius:999px;cursor:pointer;opacity:1}
-    .chip.active{background:rgba(255,255,255,.1);font-weight:700;opacity:1}
-    .theme-icon-sun, .theme-icon-moon {
+
+    body.light .nav-links a {
+      color: var(--text);
+    }
+
+    body.light .nav-links a:hover {
+      background: rgba(0, 0, 0, .06);
+    }
+
+    body.light .nav-links a.active {
+      background: rgba(0, 0, 0, .1);
+    }
+
+    .toggles {
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    .chip-group {
+      display: flex;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid var(--stroke);
+      padding: 4px;
+      border-radius: 999px
+    }
+
+    .chip {
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      opacity: 1
+    }
+
+    .chip.active {
+      background: rgba(255, 255, 255, .1);
+      font-weight: 700;
+      opacity: 1
+    }
+
+    .theme-icon-sun,
+    .theme-icon-moon {
       width: 24px;
       height: 24px;
       color: var(--text);
       display: none;
     }
+
     body.light .theme-icon-moon {
       display: block;
     }
+
     body:not(.light) .theme-icon-sun {
       display: block;
     }
-    .top-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-    @media (max-width:800px){ .top-ctas{display:none} }
-    .fab{position:fixed;right:18px;bottom:18px;z-index:1100}
-    .fab .dial{position:absolute;right:0;bottom:64px;display:flex;flex-direction:column;gap:8px}
-    .fab.minimized .dial{display:none;} /* Show main button when minimized */
-    .fab.minimized .bubble.main{display:flex;} /* Show main button when minimized */
-    .fab .bubble.main{display:none;} /* Hide main button when not minimized */
-    
-    .fab .bubble{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--stroke);box-shadow:var(--shadow);cursor:pointer}
-    .fab .bubble.main{background:linear-gradient(180deg,#121a29,#0f1521);color:#fff;display:flex;}
-    .fab .bubble.wa{background:linear-gradient(180deg,#15d186,#0dbf78);color:#fff}
-    .fab .bubble.call{background:linear-gradient(180deg,#ffd166,#f7c54b);color:#222}
-    body.light .fab .bubble.main{background:var(--bg-soft); color:var(--text);}
-    .fab .bubble:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-    .ico:hover{transform:translateY(-1px);box-shadow:0 12px 20px rgba(0,0,0,.35)}
-    .live-banner{position:sticky;top:0;z-index:999;background:var(--bg-soft);border-bottom:1px solid var(--stroke);}
-    .par-svc{will-change:transform; transform:translate3d(0,0,0)}
-    @media (prefers-reduced-motion: reduce){ .par-svc{transform:none !important} }
-    @media (prefers-reduced-motion: reduce){ .card,.btn{transition:none} .btn:hover,.card:hover{transform:none;box-shadow:var(--shadow);} }
-  .slide-image {
+
+    .top-ctas {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    @media (max-width:800px) {
+      .top-ctas {
+        display: none
+      }
+    }
+
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1100
+    }
+
+    .fab .dial {
+      position: absolute;
+      right: 0;
+      bottom: 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .fab.minimized .dial {
+      display: none;
+    }
+
+    /* Show main button when minimized */
+    .fab.minimized .bubble.main {
+      display: flex;
+    }
+
+    /* Show main button when minimized */
+    .fab .bubble.main {
+      display: none;
+    }
+
+    /* Hide main button when not minimized */
+
+    .fab .bubble {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      cursor: pointer
+    }
+
+    .fab .bubble.main {
+      background: linear-gradient(180deg, #121a29, #0f1521);
+      color: #fff;
+      display: flex;
+    }
+
+    .fab .bubble.wa {
+      background: linear-gradient(180deg, #15d186, #0dbf78);
+      color: #fff
+    }
+
+    .fab .bubble.call {
+      background: linear-gradient(180deg, #ffd166, #f7c54b);
+      color: #222
+    }
+
+    body.light .fab .bubble.main {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+
+    .fab .bubble:focus-visible {
+      outline: 3px solid var(--acc);
+      outline-offset: 3px
+    }
+
+    .ico:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, .35)
+    }
+
+    .live-banner {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--stroke);
+    }
+
+    .par-svc {
+      will-change: transform;
+      transform: translate3d(0, 0, 0)
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .par-svc {
+        transform: none !important
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .card,
+      .btn {
+        transition: none
+      }
+
+      .btn:hover,
+      .card:hover {
+        transform: none;
+        box-shadow: var(--shadow);
+      }
+    }
+
+    .slide-image {
       width: 100%;
-      height: 420px; /* Same height as the iframe */
-      object-fit: contain; /* Ensure images cover the area */
-      display: none; /* Hide all images by default */
-      border-radius: 14px; /* Match existing card styling */
+      height: 420px;
+      /* Same height as the iframe */
+      object-fit: contain;
+      /* Ensure images cover the area */
+      display: none;
+      /* Hide all images by default */
+      border-radius: 14px;
+      /* Match existing card styling */
     }
+
     .slide-image.active {
-      display: block; /* Show the active image */
+      display: block;
+      /* Show the active image */
     }
-      .location-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-    .trust-strip{display:flex;gap:16px;align-items:center;justify-content:space-between;border:1px solid var(--stroke);border-radius:var(--radius);padding:16px 20px;background:linear-gradient(180deg,#121a29,#0f1521);box-shadow:var(--shadow);margin-bottom:22px;flex-wrap:wrap}
-    .trust-item{display:flex;align-items:center;gap:12px;font-weight:600}
-    .trust-icon{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:var(--acc);border:1px solid var(--stroke)}
-    .testimonial-block{border:1px solid var(--stroke);border-radius:var(--radius);padding:22px;margin-top:22px;background:linear-gradient(180deg,#121a29,#0f1521);box-shadow:var(--shadow)}
-    .testimonial-quote{font-size:1.05rem;font-style:italic;margin:0 0 8px}
-    .testimonial-author{color:var(--muted);font-weight:600;margin:0}
-    .map-container{position:relative}
-    .map-container iframe{width:100%;height:420px;border:0;border-radius:14px}
-    .map-container .map-static{width:100%;border-radius:14px;margin-top:12px;display:block}
-    .map-container.is-loaded .map-static{display:none}
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px
+    }
+
+    .trust-strip {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      background: linear-gradient(180deg, #121a29, #0f1521);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      flex-wrap: wrap
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600
+    }
+
+    .trust-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, .08);
+      color: var(--acc);
+      border: 1px solid var(--stroke)
+    }
+
+    .testimonial-block {
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-top: 22px;
+      background: linear-gradient(180deg, #121a29, #0f1521);
+      box-shadow: var(--shadow)
+    }
+
+    .testimonial-quote {
+      font-size: 1.05rem;
+      font-style: italic;
+      margin: 0 0 8px
+    }
+
+    .testimonial-author {
+      color: var(--muted);
+      font-weight: 600;
+      margin: 0
+    }
+
+    .map-container {
+      position: relative
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 420px;
+      border: 0;
+      border-radius: 14px
+    }
+
+    .map-container .map-static {
+      width: 100%;
+      border-radius: 14px;
+      margin-top: 12px;
+      display: block
+    }
+
+    .map-container.is-loaded .map-static {
+      display: none
+    }
+
     #scroll-to-top {
       position: fixed;
       bottom: 20px;
@@ -325,20 +1314,24 @@
       justify-content: center;
       align-items: center;
     }
+
     #scroll-to-top.is-visible {
       display: flex;
     }
+
     #scroll-to-top:hover {
       background: var(--bg-soft);
     }
   </style>
 </head>
+
 <body data-page="home">
   <header>
     <div class="container">
       <nav>
         <a href="index.html" class="brand">
-          <span class="logo" aria-hidden="true"><img src="images/logo png.png" alt="City Taxi Saarbrücken logo" loading="eager" decoding="async"></span>
+          <span class="logo" aria-hidden="true"><img src="images/logo png.png" alt="City Taxi Saarbrücken logo"
+              loading="eager" decoding="async"></span>
           <div>City Taxi Saarbrücken</div>
         </a>
         <div class="nav-links" id="navMenu">
@@ -359,15 +1352,29 @@
             <button class="chip" data-lang="fr" type="button">FR</button>
           </div>
           <button id="theme-toggle-btn" class="ico theme-toggle" title="Toggle theme">
-            <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-            <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
           </button>
         </div>
       </nav>
     </div>
   </header>
 
-  
+
 
   <section id="home" class="hero">
     <div class="hero-parallax" aria-hidden="true">
@@ -376,20 +1383,26 @@
     </div>
     <div class="container hero-wrap">
       <div>
-        <div class="tagline reveal"><span id="tg1">Reliable</span> • <span id="tg2">Fast</span> • <span id="tg3">Fair Fares</span></div>
+        <div class="tagline reveal"><span id="tg1">Reliable</span> • <span id="tg2">Fast</span> • <span id="tg3">Fair
+            Fares</span></div>
         <h1 class="reveal">City Taxi Saarbrücken</h1>
-        <p class="lead reveal" id="lead">24/7 rides in Saarbrücken and beyond — airport transfers, corporate pick-ups, and smooth intra-city trips. Transparent, regulated pricing. Book online, call, or WhatsApp.</p>
+        <p class="lead reveal" id="lead">24/7 rides in Saarbrücken and beyond — airport transfers, corporate pick-ups,
+          and smooth intra-city trips. Transparent, regulated pricing. Book online, call, or WhatsApp.</p>
         <div class="cta-row reveal">
-          <a class="btn acc" href="tel:+4915560777077" aria-label="Call City Taxi Saarbrücken now">📞 Call Now +4915560777077</a>
-          <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener" aria-label="Chat via WhatsApp">💬 WhatsApp</a>
+          <a class="btn acc" href="tel:+4915560777077" aria-label="Call City Taxi Saarbrücken now">📞 Call Now
+            +4915560777077</a>
+          <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener"
+            aria-label="Chat via WhatsApp">💬 WhatsApp</a>
         </div>
         <div class="cta-row reveal" style="margin-top:12px">
           <a class="btn book" id="btn_book_now" href="#booking">✍️ Book Online</a>
         </div>
       </div>
       <div class="hero-card reveal">
-        <img alt="City Taxi Saarbrücken" src="images/cover.jpg" data-parallax-img="-0.2" loading="eager" fetchpriority="high" decoding="async" />
-        <div class="muted" id="hero_bullets" style="margin-top:10px">Always on time • Clean cars • Card payments accepted</div>
+        <img alt="City Taxi Saarbrücken" src="images/cover.jpg" data-parallax-img="-0.2" loading="eager"
+          fetchpriority="high" decoding="async" />
+        <div class="muted" id="hero_bullets" style="margin-top:10px">Always on time • Clean cars • Card payments
+          accepted</div>
       </div>
     </div>
   </section>
@@ -397,35 +1410,42 @@
   <section id="services">
     <div class="container">
       <h2 class="reveal" id="h_services">Our Services</h2>
-      <p class="muted reveal" id="services_intro">From quick city hops to business travel and airport runs — choose what you need:</p>
+      <p class="muted reveal" id="services_intro">From quick city hops to business travel and airport runs — choose what
+        you need:</p>
       <div class="grid-3">
         <div class="card reveal">
-          <img class="par-svc" data-parallax-img="-0.18" alt="Airport Pickup" src="images/airport.png" style="object-fit: contain;" loading="lazy" width="360" height="240" />
+          <img class="par-svc" data-parallax-img="-0.18" alt="Airport Pickup" src="images/airport.png"
+            style="object-fit: contain;" loading="lazy" width="360" height="240" />
           <h3 id="s_air_title">Airport Pickup</h3>
           <p class="muted" id="s_air_desc">SCN transfers made easy — terminal pickup with live flight tracking.</p>
         </div>
         <div class="card reveal">
-          <img class="par-svc" data-parallax-img="-0.14" alt="Corporate Pickup" src="images/corporate.jpg" loading="lazy" width="360" height="240" />
+          <img class="par-svc" data-parallax-img="-0.14" alt="Corporate Pickup" src="images/corporate.jpg"
+            loading="lazy" width="360" height="240" />
           <h3 id="s_corp_title">Corporate Pickup</h3>
           <p class="muted" id="s_corp_desc">Professional drivers, punctual schedules, and invoices on request.</p>
         </div>
         <div class="card reveal">
-          <img class="par-svc" data-parallax-img="-0.16" alt="Intra-City Pickup" src="images/intracity.jpg" loading="lazy" width="360" height="240" />
+          <img class="par-svc" data-parallax-img="-0.16" alt="Intra-City Pickup" src="images/intracity.jpg"
+            loading="lazy" width="360" height="240" />
           <h3 id="s_city_title">Intra-City Pickup</h3>
           <p class="muted" id="s_city_desc">Tap, ride, arrive — fast city trips anywhere in Saarbrücken.</p>
         </div>
         <div class="card reveal">
-          <img class="par-svc" data-parallax-img="-0.18" alt="Krankenfahrten" src="images/krankenfahrten.png" style="object-fit: contain;" loading="lazy" width="360" height="240" />
+          <img class="par-svc" data-parallax-img="-0.18" alt="Krankenfahrten" src="images/krankenfahrten.png"
+            style="object-fit: contain;" loading="lazy" width="360" height="240" />
           <h3 id="s_krank_title">Krankenfahrten</h3>
           <p class="muted" id="s_krank_desc">Zuverlässiger und komfortabler Transport zu Ihren Arztterminen.</p>
         </div>
         <div class="card reveal">
-          <img class="par-svc" data-parallax-img="-0.18" alt="DB Vouchers" src="images/DB.jpg" style="object-fit: contain;" loading="lazy" width="360" height="240" />
+          <img class="par-svc" data-parallax-img="-0.18" alt="DB Vouchers" src="images/DB.jpg"
+            style="object-fit: contain;" loading="lazy" width="360" height="240" />
           <h3 id="s_db_title">DB Vouchers</h3>
           <p class="muted" id="s_db_desc">We accept DB vouchers for your train-to-taxi journey.</p>
         </div>
         <div class="card reveal">
-          <img class="par-svc" data-parallax-img="-0.18" alt="Payment Methods" src="images/payment.png" style="object-fit: contain;" loading="lazy" width="360" height="240" />
+          <img class="par-svc" data-parallax-img="-0.18" alt="Payment Methods" src="images/payment.png"
+            style="object-fit: contain;" loading="lazy" width="360" height="240" />
           <h3 id="s_payment_title">Payment Methods</h3>
           <p class="muted" id="s_payment_desc">Payment accepted by card, contactless, PayPal, or cash.</p>
         </div>
@@ -439,12 +1459,14 @@
       <p class="muted reveal" id="fleet_intro">Comfortable, spacious, and safe — vehicles for solo rides and groups.</p>
       <div class="grid-2">
         <div class="card reveal">
-          <img alt="VW Touran – 7-Sitzer" src="images/VW-Touran.png" style="object-fit: contain;" loading="lazy" width="480" height="320" />
+          <img alt="VW Touran – 7-Sitzer" src="images/VW-Touran.png" style="object-fit: contain;" loading="lazy"
+            width="480" height="320" />
           <h3>VW Touran – 7-Sitzer</h3>
           <div class="spec" id="fleet_spec1">👥 Up to 7 passengers • 🧳 Extra luggage</div>
         </div>
         <div class="card reveal">
-          <img alt="Mercedes-Benz E-Klasse 200 Limousine" src="images/benz-e-class.png" loading="lazy" width="480" height="320" />
+          <img alt="Mercedes-Benz E-Klasse 200 Limousine" src="images/benz-e-class.png" loading="lazy" width="480"
+            height="320" />
           <h3>Mercedes‑Benz E‑Klasse 200 – Limousine</h3>
           <div class="spec" id="fleet_spec2">🛋️ Executive comfort • 🔇 Quiet ride</div>
         </div>
@@ -470,53 +1492,90 @@
       </div>
       <div class="tariff">
         <div>
-        <h2 class="reveal" id="h_tariff">Tariff & Fare Calculator</h2>
-        <p class="muted reveal" id="tariff_intro">Taxi fares in Saarland are regulated by law. You pay only the legally required amount. The fare consists of a base fee, distance, and any waiting time. Additional charges may apply.</p>
-        <h3 class="reveal" id="day_title">Day tariff (06:00–22:00)</h3>
-        <table class="reveal" aria-label="Day tariff table">
-          <tr><th>Component</th><th>Price</th></tr>
-          <tr><td id="t_basic">Basic fee</td><td>€4.50</td></tr>
-          <tr><td id="t_u2">Up to 2 km</td><td>€2.70 / km</td></tr>
-          <tr><td id="t_u10">Up to 10 km</td><td>€2.50 / km</td></tr>
-          <tr><td id="t_f10">From 10 km</td><td>€2.30 / km</td></tr>
-          <tr><td id="t_wait">Waiting time (per hour)</td><td>€32.00</td></tr>
-        </table>
-        <h3 class="reveal" style="margin-top:16px" id="night_title">Night tariff (22:00–06:00) and Sundays/Public Holidays (00:00–24:00)</h3>
-        <table class="reveal" aria-label="Night tariff table">
-          <tr><th>Component</th><th>Price</th></tr>
-          <tr><td id="t_basic2">Basic fee</td><td>€4.50</td></tr>
-          <tr><td id="t_u2b">Up to 2 km</td><td>€2.70 / km</td></tr>
-          <tr><td id="t_o2">Over 2 km</td><td>€2.60 / km</td></tr>
-        </table>
-      </div>
+          <h2 class="reveal" id="h_tariff">Tariff & Fare Calculator</h2>
+          <p class="muted reveal" id="tariff_intro">Taxi fares in Saarland are regulated by law. You pay only the
+            legally required amount. The fare consists of a base fee, distance, and any waiting time. Additional charges
+            may apply.</p>
+          <h3 class="reveal" id="day_title">Day tariff (06:00–22:00)</h3>
+          <table class="reveal" aria-label="Day tariff table">
+            <tr>
+              <th>Component</th>
+              <th>Price</th>
+            </tr>
+            <tr>
+              <td id="t_basic">Basic fee</td>
+              <td>€4.50</td>
+            </tr>
+            <tr>
+              <td id="t_u2">Up to 2 km</td>
+              <td>€2.70 / km</td>
+            </tr>
+            <tr>
+              <td id="t_u10">Up to 10 km</td>
+              <td>€2.50 / km</td>
+            </tr>
+            <tr>
+              <td id="t_f10">From 10 km</td>
+              <td>€2.30 / km</td>
+            </tr>
+            <tr>
+              <td id="t_wait">Waiting time (per hour)</td>
+              <td>€32.00</td>
+            </tr>
+          </table>
+          <h3 class="reveal" style="margin-top:16px" id="night_title">Night tariff (22:00–06:00) and Sundays/Public
+            Holidays (00:00–24:00)</h3>
+          <table class="reveal" aria-label="Night tariff table">
+            <tr>
+              <th>Component</th>
+              <th>Price</th>
+            </tr>
+            <tr>
+              <td id="t_basic2">Basic fee</td>
+              <td>€4.50</td>
+            </tr>
+            <tr>
+              <td id="t_u2b">Up to 2 km</td>
+              <td>€2.70 / km</td>
+            </tr>
+            <tr>
+              <td id="t_o2">Over 2 km</td>
+              <td>€2.60 / km</td>
+            </tr>
+          </table>
+        </div>
         <div class="calc reveal" aria-live="polite">
-        <h3 style="margin-top:0" id="calc_title">Estimate your fare</h3>
-        <div class="row">
-          <label for="timeType" id="lbl_tariff">Tariff</label>
-          <select id="timeType">
-            <option value="day">Day (06:00–22:00)</option>
-            <option value="night">Night / Sundays & Holidays</option>
-          </select>
-        </div>
-        <div class="row">
-          <label for="distance" id="lbl_distance">Distance (km)</label>
-          <input id="distance" type="number" min="0" step="0.1" placeholder="e.g. 7.5" />
-        </div>
-        <div class="row">
-          <span id="lbl_passengers">Total Passengers</span>
-          <input id="passengers" type="number" min="1" step="1" value="1" />
-        </div>
-        <div class="row">
-          <label for="waiting" id="lbl_waiting">Waiting time (minutes)</label>
-          <input id="waiting" type="number" min="0" step="1" placeholder="e.g. 5" />
-        </div>
-        <div class="row">
-          <label for="extras" id="lbl_extras">Additional charges (€)</label>
-          <input id="extras" type="number" min="0" step="0.1" value="0" />
-        </div>
-        <button class="btn acc" id="calculateFare" type="button" style="margin-top: 10px;">Calculate Fare</button>
-        <br><br><div class="total" id="result">Enter trip details to see the estimate.</div>
-        <br><br><p class="muted" style="margin:10px 0 0" id="calc_disclaimer">This is an estimate based on the official tariff. Final fare may vary due to traffic, route, and additional charges (e.g., tolls, special requests).</p>
+          <h3 style="margin-top:0" id="calc_title">Estimate your fare</h3>
+          <div class="row">
+            <label for="timeType" id="lbl_tariff">Tariff</label>
+            <select id="timeType">
+              <option value="day">Day (06:00–22:00)</option>
+              <option value="night">Night / Sundays & Holidays</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="distance" id="lbl_distance">Distance (km)</label>
+            <input id="distance" type="number" min="0" step="0.1" placeholder="e.g. 7.5" />
+          </div>
+          <div class="row">
+            <span id="lbl_passengers">Total Passengers</span>
+            <input id="passengers" type="number" min="1" step="1" value="1" />
+          </div>
+          <div class="row">
+            <label for="waiting" id="lbl_waiting">Waiting time (minutes)</label>
+            <input id="waiting" type="number" min="0" step="1" placeholder="e.g. 5" />
+          </div>
+          <div class="row">
+            <label for="extras" id="lbl_extras">Additional charges (€)</label>
+            <input id="extras" type="number" min="0" step="0.1" value="0" />
+          </div>
+          <button class="btn acc" id="calculateFare" type="button" style="margin-top: 10px;">Calculate Fare</button>
+          <br><br>
+          <div class="total" id="result">Enter trip details to see the estimate.</div>
+          <br><br>
+          <p class="muted" style="margin:10px 0 0" id="calc_disclaimer">This is an estimate based on the official
+            tariff. Final fare may vary due to traffic, route, and additional charges (e.g., tolls, special requests).
+          </p>
         </div>
       </div>
     </div>
@@ -525,37 +1584,50 @@
   <section id="reviews">
     <div class="container">
       <h2 class="reveal" id="h_reviews">Google Reviews</h2>
-      <p class="muted reveal" id="reviews_intro">We love your feedback. Read what riders say, and leave your own review to help others choose with confidence.</p>
+      <p class="muted reveal" id="reviews_intro">We love your feedback. Read what riders say, and leave your own review
+        to help others choose with confidence.</p>
       <div class="cta-row reveal" style="margin-bottom:12px">
-        <a id="btn_view_reviews" class="btn" href="https://www.google.com/search?sa=X&sca_esv=a635e86d0750cab2&hl=en&gl=de&tbm=lcl&sxsrf=AE3TifMTNPaK6_l6jyViq7m82Radkg3f6w:1755812835189&q=City+Taxi+Saarbr%C3%BCcken+Reviews&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxIxNDYwNzIztzA1MTU0MjAxtTQ2Nt_AyPiKUc45s6RSISSxIlMhODGxKKno8J7k7NQ8haDUsszU8uJFrAQUAADtEtQ4XQAAAA&rldimm=13072678545120459337&ved=2ahUKEwi7qNXC8JyPAxW36wIHHQ4JK9AQ9fQKegQIRxAF&cshid=1755812988953309&biw=1364&bih=699&dpr=2#lkt=LocalPoiReviews" target="_blank" rel="noopener">🔗 View live reviews on Google</a>
-        <a id="btn_leave_review" class="btn acc" href="https://share.google/eDlqIjHdvF2Ti9vQv" target="_blank" rel="noopener">★ Leave a Google Review</a>
+        <a id="btn_view_reviews" class="btn"
+          href="https://www.google.com/search?sa=X&sca_esv=a635e86d0750cab2&hl=en&gl=de&tbm=lcl&sxsrf=AE3TifMTNPaK6_l6jyViq7m82Radkg3f6w:1755812835189&q=City+Taxi+Saarbr%C3%BCcken+Reviews&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxIxNDYwNzIztzA1MTU0MjAxtTQ2Nt_AyPiKUc45s6RSISSxIlMhODGxKKno8J7k7NQ8haDUsszU8uJFrAQUAADtEtQ4XQAAAA&rldimm=13072678545120459337&ved=2ahUKEwi7qNXC8JyPAxW36wIHHQ4JK9AQ9fQKegQIRxAF&cshid=1755812988953309&biw=1364&bih=699&dpr=2#lkt=LocalPoiReviews"
+          target="_blank" rel="noopener">🔗 View live reviews on Google</a>
+        <a id="btn_leave_review" class="btn acc" href="https://share.google/eDlqIjHdvF2Ti9vQv" target="_blank"
+          rel="noopener">★ Leave a Google Review</a>
       </div>
       <div id="slideshow-container" class="reviews-embed reveal">
         <img src="images/1.jpg" alt="Customer review screenshot 1" class="slide-image active" width="640" height="420">
-        <img src="images/2.jpg" alt="Customer review screenshot 2" class="slide-image" loading="lazy" width="640" height="420">
-        <img src="images/3.jpg" alt="Customer review screenshot 3" class="slide-image" loading="lazy" width="640" height="420">
-        <img src="images/4.jpg" alt="Customer review screenshot 4" class="slide-image" loading="lazy" width="640" height="420">
-        <img src="images/5.jpg" alt="Customer review screenshot 5" class="slide-image" loading="lazy" width="640" height="420">
-        <img src="images/6.jpg" alt="Customer review screenshot 6" class="slide-image" loading="lazy" width="640" height="420">
-        <img src="images/7.jpg" alt="Customer review screenshot 7" class="slide-image" loading="lazy" width="640" height="420">
+        <img src="images/2.jpg" alt="Customer review screenshot 2" class="slide-image" loading="lazy" width="640"
+          height="420">
+        <img src="images/3.jpg" alt="Customer review screenshot 3" class="slide-image" loading="lazy" width="640"
+          height="420">
+        <img src="images/4.jpg" alt="Customer review screenshot 4" class="slide-image" loading="lazy" width="640"
+          height="420">
+        <img src="images/5.jpg" alt="Customer review screenshot 5" class="slide-image" loading="lazy" width="640"
+          height="420">
+        <img src="images/6.jpg" alt="Customer review screenshot 6" class="slide-image" loading="lazy" width="640"
+          height="420">
+        <img src="images/7.jpg" alt="Customer review screenshot 7" class="slide-image" loading="lazy" width="640"
+          height="420">
       </div>
       <div class="testimonial-block reveal" aria-live="polite">
         <h3 id="testimonials_heading" style="margin-top:0">What riders say</h3>
-        <p class="testimonial-quote" id="testimonial_quote">“Professional drivers and spotless cars. Highly recommend!”</p>
+        <p class="testimonial-quote" id="testimonial_quote">“Professional drivers and spotless cars. Highly recommend!”
+        </p>
         <p class="testimonial-author" id="testimonial_author">— Lara S.</p>
       </div>
-      
+
     </div>
   </section>
 
   <section id="booking">
     <div class="container">
       <h2 class="reveal" id="h_booking">Booking</h2>
-      <p class="muted reveal" id="booking_intro">Prefer WhatsApp or a quick call? Use the buttons in the header. For email bookings, fill out the form below.</p>
+      <p class="muted reveal" id="booking_intro">Prefer WhatsApp or a quick call? Use the buttons in the header. For
+        email bookings, fill out the form below.</p>
       <div class="grid-2">
         <div class="card reveal">
           <form class="book" action="https://formsubmit.co/citytaxisaarbruecken@gmail.com" method="POST">
-            <input type="hidden" id="autoresponse" name="_autoresponse" value="Sehr geehrte Kundin, sehr geehrter Kunde,&#10;&#10;vielen Dank für Ihre Buchungsanfrage über unsere Website. Wir haben Ihre Anfrage erhalten und melden uns in Kürze bei Ihnen, um die Buchung zu bestätigen. Vielen Dank, dass Sie unseren Service gewählt haben.&#10;&#10;Mit freundlichen Grüßen,&#10;City Taxi Saarbrücken Team">
+            <input type="hidden" id="autoresponse" name="_autoresponse"
+              value="Sehr geehrte Kundin, sehr geehrter Kunde,&#10;&#10;vielen Dank für Ihre Buchungsanfrage über unsere Website. Wir haben Ihre Anfrage erhalten und melden uns in Kürze bei Ihnen, um die Buchung zu bestätigen. Vielen Dank, dass Sie unseren Service gewählt haben.&#10;&#10;Mit freundlichen Grüßen,&#10;City Taxi Saarbrücken Team">
             <label for="name">
               <span id="lbl_name">Name</span>
               <input id="name" name="Name" type="text" placeholder="Your full name" required />
@@ -570,12 +1642,14 @@
             </label>
             <label for="message">
               <span id="lbl_message">Message</span>
-              <textarea id="message" name="Message" placeholder="Pickup address, destination, date & time, passengers, luggage…" required></textarea>
+              <textarea id="message" name="Message"
+                placeholder="Pickup address, destination, date & time, passengers, luggage…" required></textarea>
             </label>
             <button class="btn acc" id="btn_send" type="submit">Send Booking Request</button>
             <div id="bookingStatus" class="muted" aria-live="polite" style="margin-top:8px"></div>
           </form>
-          <p class="muted" style="margin-top:10px" id="booking_hint">Submitting will send your request directly to our inbox without opening your email app. You'll see a confirmation here once it's sent.</p>
+          <p class="muted" style="margin-top:10px" id="booking_hint">Submitting will send your request directly to our
+            inbox without opening your email app. You'll see a confirmation here once it's sent.</p>
         </div>
         <div class="card reveal">
           <h3 style="margin-top:0" id="booking_fast_title">Need instant confirmation?</h3>
@@ -583,7 +1657,8 @@
           <div class="cta-row" style="margin-top:8px">
             <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener">💬 WhatsApp</a>
             <a class="btn acc" href="tel:+4915560777077" id="booking_fast_call">📞 Call +49 155 607 770 77</a>
-            <a class="btn mail" href="mailto:citytaxisaarbruecken@gmail.com" style="margin-top: 8px;">📧 Email citytaxisaarbruecken@gmail.com</a>
+            <a class="btn mail" href="mailto:citytaxisaarbruecken@gmail.com" style="margin-top: 8px;">📧 Email
+              citytaxisaarbruecken@gmail.com</a>
           </div>
         </div>
       </div>
@@ -596,14 +1671,19 @@
       <div class="location-grid">
         <div class="card reveal">
           <h3 style="margin-top:0" id="business_title">Business Address</h3>
-          <p><strong>City Taxi Saarbrücken</strong><br/>Ursulinenstr. 42<br/>66111 Saarbrücken</p>
+          <p><strong>City Taxi Saarbrücken</strong><br />Jakob Str. 2<br />66115 Saarbrücken</p>
           <p class="muted" id="business_bullets">Open 24/7 • Card payments • Receipts on request</p>
         </div>
         <div class="map-container reveal">
-          <iframe title="Map of City Taxi Saarbrücken" loading="lazy" allowfullscreen data-src="https://www.google.com/maps?q=Ursulinenstr.+42,+66111+Saarbr%C3%BCcken&output=embed"></iframe>
-          <img class="map-static" src="https://staticmap.openstreetmap.de/staticmap.php?center=49.2396,6.9969&zoom=15&size=640x360&markers=49.2396,6.9969,lightblue1" alt="Static map showing the location of City Taxi Saarbrücken" loading="lazy">
+          <iframe title="Map of City Taxi Saarbrücken" loading="lazy" allowfullscreen
+            data-src="https://www.google.com/maps?q=Jakob+Str.+2,+66115+Saarbr%C3%BCcken&output=embed"></iframe>
+          <img class="map-static"
+            src="https://staticmap.openstreetmap.de/staticmap.php?center=49.2396,6.9969&zoom=15&size=640x360&markers=49.2396,6.9969,lightblue1"
+            alt="Static map showing the location of City Taxi Saarbrücken" loading="lazy">
           <noscript>
-            <p class="muted">Interactive map requires JavaScript. Please use the address above or view <a href="https://www.openstreetmap.org/?mlat=49.2396&mlon=6.9969#map=15/49.2396/6.9969" target="_blank" rel="noopener">our location on OpenStreetMap</a>.</p>
+            <p class="muted">Interactive map requires JavaScript. Please use the address above or view <a
+                href="https://www.openstreetmap.org/?mlat=49.2396&mlon=6.9969#map=15/49.2396/6.9969" target="_blank"
+                rel="noopener">our location on OpenStreetMap</a>.</p>
           </noscript>
         </div>
       </div>
@@ -614,13 +1694,16 @@
     <div class="container footer-grid">
       <div class="card">
         <h3 id="footer_contact_title">Contact</h3>
-        <p><span id="footer_phone_label">Phone</span>: <a href="tel:+4915560777077">+49 155 607 770 77</a><br/>
-        <span id="footer_email_label">Email</span>: <a href="mailto:citytaxisaarbruecken@gmail.com">citytaxisaarbruecken@gmail.com</a></p>
+        <p><span id="footer_phone_label">Phone</span>: <a href="tel:+4915560777077">+49 155 607 770 77</a><br />
+          <span id="footer_email_label">Email</span>: <a
+            href="mailto:citytaxisaarbruecken@gmail.com">citytaxisaarbruecken@gmail.com</a>
+        </p>
         <p class="muted" id="footer_benefits">24/7 dispatch • Card payments • Invoices on request</p>
       </div>
       <div class="card">
         <h3 id="jobs">Jobs & Licensing</h3>
-        <p id="job_ads_text" class="muted">Job advertisements: We occasionally hire professional drivers with a valid German passenger transport license. Call for the available positions.</p>
+        <p id="job_ads_text" class="muted">Job advertisements: We occasionally hire professional drivers with a valid
+          German passenger transport license. Call for the available positions.</p>
       </div>
     </div>
     <div class="container" style="margin-top:14px">
@@ -629,25 +1712,30 @@
         <a href="privacy.html" id="lnk_privacy">Data protection</a>
         <a href="find-us.html" id="lnk_jobs">Find Us</a>
       </div>
-      <p id="copyright_text" class="muted" style="margin:8px 0 0">© <span id="y"></span> City Taxi Saarbrücken. All rights reserved.</p>
+      <p id="copyright_text" class="muted" style="margin:8px 0 0">© <span id="y"></span> City Taxi Saarbrücken. All
+        rights reserved.</p>
     </div>
-</footer>
+  </footer>
 
   <div class="promo-overlay" id="unityPromo" hidden>
-    <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="unityPromoTitle" aria-describedby="unityPromoDesc" tabindex="-1">
+    <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="unityPromoTitle"
+      aria-describedby="unityPromoDesc" tabindex="-1">
       <button class="promo-close" type="button" id="unityPromoClose" aria-label="Fenster schließen">✕</button>
       <div class="promo-content">
         <div class="promo-highlight">10 % Rabatt auf Fahrten &gt; 20 €</div>
         <h2 class="promo-heading" id="unityPromoTitle">35 Jahre Deutsche Einheit – Sonderaktion in Saarbrücken</h2>
-        <p class="promo-sub" id="unityPromoDesc">Bis zum 05.10. um 23:59 Uhr erhalten Sie 10 % Rabatt auf jede Fahrt über 20 €, wenn Sie sich beim Kontakt auf unser Online-Einheitsangebot beziehen.</p>
+        <p class="promo-sub" id="unityPromoDesc">Bis zum 05.10. um 23:59 Uhr erhalten Sie 10 % Rabatt auf jede Fahrt
+          über 20 €, wenn Sie sich beim Kontakt auf unser Online-Einheitsangebot beziehen.</p>
         <ul class="promo-bullets">
           <li>Stichwort „Einheitsrabatt“ bei Anruf, WhatsApp, E-Mail oder im Formular angeben.</li>
           <li>Gültig für Fahrten ab Saarbrücken &amp; Umgebung bis einschließlich 05.10., 23:59 Uhr.</li>
           <li>Der Nachlass wird nach Prüfung in der Bestätigung bzw. vor Ort verrechnet.</li>
         </ul>
         <div class="promo-gallery">
-          <img src="images/unitysaarbrucken.jpg" alt="Saarbrücken feiert den Tag der Deutschen Einheit" loading="eager" decoding="async" width="360" height="240">
-          <img src="images/happy-german-unity-day.jpg" alt="Happy German Unity Day Illustration" loading="eager" decoding="async" width="360" height="240">
+          <img src="images/unitysaarbrucken.jpg" alt="Saarbrücken feiert den Tag der Deutschen Einheit" loading="eager"
+            decoding="async" width="360" height="240">
+          <img src="images/happy-german-unity-day.jpg" alt="Happy German Unity Day Illustration" loading="eager"
+            decoding="async" width="360" height="240">
         </div>
         <p class="promo-note">Die Aktion gilt ausschließlich für Anfragen, die über unsere Website initiiert werden.</p>
       </div>
@@ -656,9 +1744,11 @@
 
   <div class="fab" id="fab" aria-live="polite">
     <div class="dial" role="menu" aria-label="Quick contact">
-      <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener" role="menuitem" aria-label="Contact via WhatsApp">💬 WhatsApp</a>
+      <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener" role="menuitem"
+        aria-label="Contact via WhatsApp">💬 WhatsApp</a>
       <a class="btn acc" href="tel:+4915560777077" role="menuitem" aria-label="Call City Taxi Saarbrücken">📞 Call</a>
-      <a class="btn mail" href="mailto:citytaxisaarbruecken@gmail.com" role="menuitem" aria-label="Send an email">📧 Email</a>
+      <a class="btn mail" href="mailto:citytaxisaarbruecken@gmail.com" role="menuitem" aria-label="Send an email">📧
+        Email</a>
     </div>
     <button class="bubble main" id="fabMain" aria-label="Open contact options">☎</button>
   </div>
@@ -683,7 +1773,11 @@
   <script src="js/index.js" defer></script>
 
   <button id="scroll-to-top" title="Go to top">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
   </button>
 </body>
+
 </html>
