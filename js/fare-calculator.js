@@ -21,15 +21,15 @@
       const passengers = Math.max(1, parseInt(passengersInput?.value || '1', 10));
       const type = typeSelect.value || 'day';
 
-      const base = 4.50;
+      const base = 4.80;
       let distanceCost = 0;
       if(type === 'day'){
-        if(km <= 2){ distanceCost = km * 2.70; }
-        else if(km <= 10){ distanceCost = (2 * 2.70) + (km - 2) * 2.50; }
-        else { distanceCost = (2 * 2.70) + (8 * 2.50) + (km - 10) * 2.30; }
+        if(km <= 3){ distanceCost = km * 3.10; }
+        else if(km <= 10){ distanceCost = (3 * 3.10) + (km - 3) * 2.80; }
+        else { distanceCost = (3 * 3.10) + (7 * 2.80) + (km - 10) * 2.60; }
       } else {
-        if(km <= 2){ distanceCost = km * 2.70; }
-        else { distanceCost = (2 * 2.70) + (km - 2) * 2.60; }
+        if(km <= 3){ distanceCost = km * 3.10; }
+        else { distanceCost = (3 * 3.10) + (km - 3) * 2.90; }
       }
       const waitCost = (32 / 60) * waitMin;
       const passengerSurcharge = passengers > 4 ? 10 : 0;
