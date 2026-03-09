@@ -3,7 +3,7 @@
   if(!CTS) return;
 
   const renderCookie = (el, dict) => {
-    el.innerHTML = `${dict.cookie_text} <a href="privacy.html">${dict.cookie_link1}</a>, <a href="imprint.html">${dict.cookie_link2}</a> ${dict.cookie_link3} <a href="privacy.html">${dict.cookie_link4}</a>.`;
+    CTS.renderCookieNotice(el, dict);
   };
 
   document.addEventListener('DOMContentLoaded', () => {
