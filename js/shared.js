@@ -64,7 +64,9 @@
 
     htmlIds.forEach(id => {
       const el = document.getElementById(id);
-      if(el && dict[id]) el.innerHTML = dict[id];
+      if(!el || !dict[id]) return;
+      if(el.hasAttribute('data-allow-html')) el.innerHTML = dict[id];
+      else el.textContent = dict[id];
     });
 
     Object.entries(placeholderIds).forEach(([elementId, key]) => {
@@ -333,5 +335,35 @@
 
   CTS.formatCurrency = function(value){
     return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(value);
+  };
+
+  CTS.renderCookieNotice = function(el, dict){
+    if(!el || !dict) return;
+    const parts = [
+      dict.cookie_text || '',
+      ' ',
+      dict.cookie_link1 || '',
+      ', ',
+      dict.cookie_link2 || '',
+      ' ',
+      dict.cookie_link3 || '',
+      ' ',
+      dict.cookie_link4 || '',
+      '.'
+    ];
+    const linkTargets = { 2: 'privacy.html', 4: 'imprint.html', 8: 'privacy.html' };
+    const fragment = document.createDocumentFragment();
+    parts.forEach((part, index) => {
+      if(!part) return;
+      if(linkTargets[index]){
+        const link = document.createElement('a');
+        link.href = linkTargets[index];
+        link.textContent = part;
+        fragment.appendChild(link);
+        return;
+      }
+      fragment.appendChild(document.createTextNode(part));
+    });
+    el.replaceChildren(fragment);
   };
 })();
