@@ -3,6 +3,51 @@
   const CTS = window.CTS;
   if(!CTS) return;
 
+  // Saarbrücken coordinates
+  const SB_LAT = 49.2354;
+  const SB_LON = 6.9969;
+
+  function getSunTimes(date, lat, lon) {
+    const rad = Math.PI / 180;
+    const J2000 = 2451545.0;
+    const JD = date / 86400000 + 2440587.5;
+    const n = Math.ceil(JD - J2000 - 0.0009 - lon / 360);
+    const Jstar = n + 0.0009 + lon / 360;
+    const M = (357.5291 + 0.98560028 * Jstar) % 360;
+    const Mr = M * rad;
+    const C = 1.9148 * Math.sin(Mr) + 0.0200 * Math.sin(2 * Mr) + 0.0003 * Math.sin(3 * Mr);
+    const lambda = (M + C + 102.9372 + 180) % 360;
+    const lr = lambda * rad;
+    const Jtransit = J2000 + Jstar + 0.0053 * Math.sin(Mr) - 0.0069 * Math.sin(2 * lr);
+    const sinD = Math.sin(lr) * Math.sin(23.4397 * rad);
+    const cosD = Math.cos(Math.asin(sinD));
+    const cosW = (Math.sin(-0.833 * rad) - Math.sin(lat * rad) * sinD) / (Math.cos(lat * rad) * cosD);
+    if(Math.abs(cosW) > 1) return null;
+    const W = Math.acos(cosW) / rad;
+    const toDate = jd => new Date((jd - 2440587.5) * 86400000);
+    return { sunrise: toDate(Jtransit - W / 360), sunset: toDate(Jtransit + W / 360) };
+  }
+
+  function applyHeroTime() {
+    const hero = document.getElementById('home');
+    const img = document.getElementById('heroBgImg');
+    if(!hero || !img) return;
+    const now = new Date();
+    const times = getSunTimes(now, SB_LAT, SB_LON);
+    const isDay = times ? (now >= times.sunrise && now <= times.sunset) : (now.getHours() >= 6 && now.getHours() < 20);
+    const newSrc = isDay ? 'images/ludwig-morning.jpg' : 'images/ludwig-night.jpg';
+    hero.setAttribute('data-time', isDay ? 'day' : 'night');
+    if(img.src !== newSrc && !img.src.endsWith(newSrc)){
+      img.style.opacity = '0';
+      const tmp = new Image();
+      tmp.onload = () => {
+        img.src = newSrc;
+        img.style.opacity = '1';
+      };
+      tmp.src = newSrc;
+    }
+  }
+
   const cookieRenderer = (el, dict) => {
     CTS.renderCookieNotice(el, dict);
   };
@@ -122,6 +167,7 @@
   };
 
   document.addEventListener('DOMContentLoaded', () => {
+    applyHeroTime();
     CTS.initThemeToggle('theme-toggle-btn');
     CTS.initHamburger('hamburger', 'navMenu');
     CTS.initSmoothScroll({ linksSelector: '.nav-links a', headerSelector: 'header' });
