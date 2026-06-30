@@ -72,15 +72,7 @@
     };
 
     trigger?.addEventListener('click', () => calc());
-    window.CTS.onLangChange((lang, dict) => {
-      if(typeSelect && dict.option_day && dict.option_night){
-        if(typeSelect.options.length >= 2){
-          typeSelect.options[0].text = dict.option_day;
-          typeSelect.options[1].text = dict.option_night;
-        }
-      }
-      calc(dict);
-    });
+    window.CTS.onLangChange((lang, dict) => calc(dict));
     calc();
   }
 

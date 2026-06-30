@@ -16,14 +16,6 @@
     if(dict.autoresponse) el.value = dict.autoresponse;
   };
 
-  const markLoadedMaps = () => {
-    document.querySelectorAll('.map-container iframe').forEach(frame => {
-      frame.addEventListener('load', () => {
-        frame.closest('.map-container')?.classList.add('is-loaded');
-      }, { once: true });
-    });
-  };
-
   let testimonialTimer = null;
   let testimonialIndex = 0;
   let testimonialItems = [];
@@ -139,8 +131,7 @@
     CTS.initCookieBanner({ bannerId: 'cookie', fabId: 'fab', raiseClass: 'fab-raised' });
     CTS.initFab();
     CTS.initScrollToTop('scroll-to-top');
-    markLoadedMaps();
-    CTS.lazyLoad('iframe[data-src]');
+    CTS.initLazyMaps();
     CTS.initSlideshow({ containerId: 'slideshow-container', interval: 2000 });
 
     testimonialQuoteEl = document.getElementById('testimonial_quote');
@@ -161,14 +152,6 @@
         updateCopyright(dict);
         startTestimonials(dict);
       }
-    });
-
-    CTS.onLangChange((lang, dict) => {
-      const phoneBtn = document.getElementById('booking_fast_call');
-      if(phoneBtn) phoneBtn.textContent = dict.booking_fast_call;
-      const autoresponseField = document.getElementById('autoresponse');
-      if(autoresponseField && dict.autoresponse) autoresponseField.value = dict.autoresponse;
-      startTestimonials(dict);
     });
 
     initUnityPromo();

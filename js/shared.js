@@ -257,29 +257,30 @@
     const banner = document.getElementById(bannerId);
     if(!banner) return;
     const fab = document.getElementById(fabId);
-    const stored = localStorage.getItem('cts_cookies');
-    if(!stored){
+
+    const show = () => {
       banner.classList.remove('cookie-hidden');
-      if(fab && raiseClass) fab.classList.add(raiseClass);
-    } else {
-      banner.classList.add('cookie-hidden');
-    }
-    const hide = () => {
-      banner.classList.add('cookie-hidden');
-      if(fab && raiseClass) fab.classList.remove(raiseClass);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        banner.classList.add('is-visible');
+        if(fab && raiseClass) fab.classList.add(raiseClass);
+      }));
     };
+
+    const hide = () => {
+      banner.classList.remove('is-visible');
+      if(fab && raiseClass) fab.classList.remove(raiseClass);
+      banner.addEventListener('transitionend', () => banner.classList.add('cookie-hidden'), { once: true });
+    };
+
+    if(localStorage.getItem('cts_cookies')){
+      banner.classList.add('cookie-hidden');
+    } else {
+      setTimeout(show, 700);
+    }
+
     document.getElementById('acceptCookies')?.addEventListener('click', () => { localStorage.setItem('cts_cookies','accepted'); hide(); });
     document.getElementById('declineCookies')?.addEventListener('click', () => { localStorage.setItem('cts_cookies','declined'); hide(); });
     document.getElementById('essentialsCookies')?.addEventListener('click', () => { localStorage.setItem('cts_cookies','essentials'); hide(); });
-    const expandBtn = document.getElementById('expandCookie');
-    const text = document.getElementById('cookie_text');
-    if(expandBtn && text){
-      expandBtn.addEventListener('click', () => {
-        const open = text.style.display === 'none';
-        text.style.display = open ? 'block' : 'none';
-        expandBtn.textContent = open ? '▼' : '▲';
-      });
-    }
   };
 
   CTS.initFab = function({ fabId = 'fab', mainId = 'fabMain', minimizedClass = 'minimized' } = {}){
@@ -308,6 +309,34 @@
         el.removeAttribute('data-src');
       }
     });
+  };
+
+  CTS.initLazyMaps = function(selector){
+    const containers = document.querySelectorAll(selector || '.map-container');
+    if(!containers.length) return;
+
+    const loadFrame = (container) => {
+      const frame = container.querySelector('iframe');
+      if(!frame) return;
+      const onLoad = () => container.classList.add('is-loaded');
+      frame.addEventListener('load', onLoad, { once: true });
+      const lazySrc = frame.getAttribute('data-src');
+      if(lazySrc){
+        frame.src = lazySrc;
+        frame.removeAttribute('data-src');
+      }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          loadFrame(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '300px 0px' });
+
+    containers.forEach(c => observer.observe(c));
   };
 
   CTS.initScrollToTop = function(btnId){

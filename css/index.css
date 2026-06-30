@@ -151,11 +151,6 @@
       outline-offset: 2px
     }
 
-    .btn:focus-visible {
-      outline: 3px solid var(--acc);
-      outline-offset: 2px
-    }
-
     .ico {
       width: 40px;
       height: 40px;
@@ -175,10 +170,45 @@
       perspective: 1000px
     }
 
+    .hero-bg-wrap {
+      position: absolute;
+      inset: -22% 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 15, 23, .52) 0%,
+        rgba(11, 15, 23, .70) 55%,
+        rgba(11, 15, 23, .93) 100%
+      );
+    }
+
     .hero-parallax {
       position: absolute;
       inset: 0;
-      pointer-events: none
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero .container.hero-wrap {
+      position: relative;
+      z-index: 3;
     }
 
     .hero-parallax .p-layer {
@@ -408,11 +438,8 @@
     form.book label {
       display: grid;
       grid-template-columns: 120px 1fr;
-      /* Fixed width for label, rest for input */
       align-items: center;
-      /* Vertically align items in the row */
       gap: 10px;
-      /* Gap between label and input */
     }
 
     form.book input,
@@ -435,27 +462,9 @@
       gap: 16px
     }
 
-    .map-container {
-      position: relative;
-      overflow: hidden;
-      padding-top: 56.25%;
-      /* 16:9 Aspect Ratio */
-      border: 1px solid var(--stroke);
-      border-radius: var(--radius);
-    }
-
-    .map-container iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
     footer {
       border-top: 1px solid var(--stroke);
-      padding: 40px 0;
+      padding: 40px 0 32px;
       color: var(--muted)
     }
 
@@ -471,13 +480,40 @@
       flex-wrap: wrap
     }
 
+    @media (max-width: 600px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        padding-bottom: 80px;
+      }
+
+      .footer-links {
+        gap: 12px;
+      }
+    }
+
     .cookie {
       position: fixed;
       bottom: 16px;
       left: 16px;
       right: 16px;
       z-index: 9999;
-      display: none
+      transform: translateY(calc(100% + 32px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .4s cubic-bezier(.4, 0, .2, 1), opacity .4s ease;
+    }
+
+    .cookie.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cookie-hidden {
+      display: none;
     }
 
     .cookie .wrap {
@@ -486,16 +522,17 @@
       background: #0f1521;
       border: 1px solid var(--stroke);
       border-radius: 14px;
-      padding: 14px;
+      padding: 14px 16px;
       display: flex;
       gap: 12px;
-      align-items: flex-start;
+      align-items: center;
       box-shadow: var(--shadow)
     }
 
     .cookie .wrap p {
       margin: 0;
-      color: var(--muted)
+      color: var(--muted);
+      font-size: .9rem;
     }
 
     .cookie .wrap .content {
@@ -504,19 +541,38 @@
 
     .cookie .wrap .cta-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
+      align-items: center;
+    }
+
+    .btn.small {
+      padding: 8px 14px;
+      font-size: .85rem;
+      border-radius: 10px;
+    }
+
+    .fab {
+      transition: bottom .35s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .fab.fab-raised {
+      bottom: 110px;
     }
 
     @media (max-width: 800px) {
       .cookie .wrap {
         flex-direction: column;
         align-items: stretch;
+        gap: 10px;
       }
 
       .cookie .wrap .cta-row {
-        margin-top: 10px;
         justify-content: flex-end;
+      }
+
+      .fab.fab-raised {
+        bottom: 140px;
       }
     }
 
@@ -1074,17 +1130,13 @@
       display: none;
     }
 
-    /* Show main button when minimized */
     .fab.minimized .bubble.main {
       display: flex;
     }
 
-    /* Show main button when minimized */
     .fab .bubble.main {
       display: none;
     }
-
-    /* Hide main button when not minimized */
 
     .fab .bubble {
       width: 56px;
@@ -1146,9 +1198,6 @@
       .par-svc {
         transform: none !important
       }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
 
       .card,
       .btn {
@@ -1165,18 +1214,13 @@
     .slide-image {
       width: 100%;
       height: 420px;
-      /* Same height as the iframe */
       object-fit: contain;
-      /* Ensure images cover the area */
       display: none;
-      /* Hide all images by default */
       border-radius: 14px;
-      /* Match existing card styling */
     }
 
     .slide-image.active {
       display: block;
-      /* Show the active image */
     }
 
     .location-grid {
@@ -1240,25 +1284,62 @@
     }
 
     .map-container {
-      position: relative
+      position: relative;
+      height: 420px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    .map-container::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.06) 50%, transparent 100%);
+      background-size: 200% 100%;
+      animation: map-pulse 1.6s ease-in-out infinite;
+      z-index: 1;
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .map-container.is-loaded::before {
+      display: none;
+    }
+
+    @keyframes map-pulse {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
 
     .map-container iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      height: 420px;
+      height: 100%;
       border: 0;
-      border-radius: 14px
+      border-radius: 14px;
+      opacity: 0;
+      transition: opacity .5s ease;
+      z-index: 2;
+    }
+
+    .map-container.is-loaded iframe {
+      opacity: 1;
     }
 
     .map-container .map-static {
+      position: absolute;
+      inset: 0;
       width: 100%;
+      height: 100%;
+      object-fit: cover;
       border-radius: 14px;
-      margin-top: 12px;
-      display: block
+      z-index: 0;
     }
 
     .map-container.is-loaded .map-static {
-      display: none
+      display: none;
     }
 
     #scroll-to-top {
@@ -1296,4 +1377,4 @@
 .ml-auto{margin-left:auto}
 .m-8-0-0{margin:8px 0 0}
 .m-10-0-0{margin:10px 0 0}
-.img-contain{object-fit:contain}
+.img-contain,.card img.img-contain{object-fit:contain;background:transparent}

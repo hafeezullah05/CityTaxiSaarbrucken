@@ -99,6 +99,11 @@
 
 
   <section id="home" class="hero">
+    <div class="hero-bg-wrap" aria-hidden="true">
+      <img class="hero-bg-img" src="images/unitysaarbrucken.jpg" alt=""
+        data-parallax-img="0.28" loading="eager" decoding="async" fetchpriority="high" />
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-parallax" aria-hidden="true">
       <div class="p-layer l1" data-parallax="-0.15"></div>
       <div class="p-layer l2" data-parallax="-0.08"></div>
@@ -285,9 +290,7 @@
             <input id="extras" type="number" min="0" step="0.1" value="0" />
           </div>
           <button class="btn acc mt-10" id="calculateFare" type="button">Calculate Fare</button>
-          <br><br>
-          <div class="total" id="result">Enter trip details to see the estimate.</div>
-          <br><br>
+          <div class="total mt-12" id="result">Enter trip details to see the estimate.</div>
           <p class="muted m-10-0-0" id="calc_disclaimer">This is an estimate based on the official
             tariff. Final fare may vary due to traffic, route, and additional charges (e.g., tolls, special requests).
           </p>

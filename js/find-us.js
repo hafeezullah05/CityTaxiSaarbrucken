@@ -3,14 +3,6 @@
   const CTS = window.CTS;
   if(!CTS) return;
 
-  const hideFallbackOnLoad = () => {
-    document.querySelectorAll('.map-container iframe').forEach(frame => {
-      frame.addEventListener('load', () => {
-        frame.closest('.map-container')?.classList.add('is-loaded');
-      }, { once: true });
-    });
-  };
-
   const renderCookie = (el, dict) => {
     CTS.renderCookieNotice(el, dict);
   };
@@ -21,7 +13,7 @@
     CTS.initCookieBanner({ bannerId: 'cookie', fabId: 'fab', raiseClass: 'fab-raised' });
     CTS.initFab();
     CTS.setYear('y');
-    hideFallbackOnLoad();
+    CTS.initLazyMaps();
 
     CTS.initLanguage({
       defaultLang: 'de',
