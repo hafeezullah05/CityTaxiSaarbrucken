@@ -97,75 +97,6 @@
     }
   };
 
-  const withinUnityPromoWindow = () => {
-    const now = new Date();
-    const year = now.getFullYear();
-    const promoStart = new Date(year, 8, 1, 0, 0, 0); // 1 Sep 00:00 local time (early preview)
-    const promoEnd = new Date(year, 9, 5, 23, 59, 59, 999); // 5 Oct 23:59:59
-    return now >= promoStart && now <= promoEnd;
-  };
-
-  const initUnityPromo = () => {
-    const overlay = document.getElementById('unityPromo');
-    const closeBtn = document.getElementById('unityPromoClose');
-    if(!overlay || !closeBtn) return;
-    if(!withinUnityPromoWindow()) return;
-
-    const dialog = overlay.querySelector('.promo-card');
-    let lastFocused = null;
-
-    const hideOverlay = () => {
-      overlay.style.opacity = '0';
-      setTimeout(() => {
-        overlay.hidden = true;
-        if(lastFocused && typeof lastFocused.focus === 'function'){
-          lastFocused.focus({ preventScroll: true });
-        }
-      }, 260);
-      document.removeEventListener('keydown', handleKeydown);
-      overlay.removeEventListener('click', handleOverlayClick);
-      closeBtn.removeEventListener('click', hideOverlay);
-    };
-
-    const handleKeydown = (event) => {
-      if(event.key === 'Escape'){
-        event.preventDefault();
-        hideOverlay();
-      }
-      if(event.key === 'Tab' && dialog){
-        const focusable = dialog.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])');
-        if(focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if(event.shiftKey && document.activeElement === first){
-          event.preventDefault();
-          last.focus();
-        } else if(!event.shiftKey && document.activeElement === last){
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    const handleOverlayClick = (event) => {
-      if(event.target === overlay) hideOverlay();
-    };
-
-    closeBtn.addEventListener('click', hideOverlay);
-
-    lastFocused = document.activeElement;
-    overlay.hidden = false;
-    overlay.style.opacity = '0';
-    requestAnimationFrame(() => {
-      overlay.style.opacity = '1';
-      closeBtn.focus({ preventScroll: true });
-    });
-
-    document.addEventListener('keydown', handleKeydown);
-    overlay.addEventListener('click', handleOverlayClick);
-
-  };
-
   document.addEventListener('DOMContentLoaded', () => {
     applyHeroTime();
     CTS.initThemeToggle('theme-toggle-btn');
@@ -199,7 +130,5 @@
         startTestimonials(dict);
       }
     });
-
-    initUnityPromo();
   });
 })();
