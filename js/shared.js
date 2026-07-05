@@ -165,6 +165,9 @@
     const burger = document.getElementById(hamburgerId);
     const menu = document.getElementById(menuId);
     burger?.addEventListener('click', () => menu?.classList.toggle('active'));
+    menu?.addEventListener('click', (event) => {
+      if(event.target.closest('a')) menu.classList.remove('active');
+    });
   };
 
   CTS.initSmoothScroll = function({ linksSelector, headerSelector }){
