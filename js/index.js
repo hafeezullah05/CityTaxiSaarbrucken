@@ -108,6 +108,7 @@
     CTS.initCookieBanner({ bannerId: 'cookie', fabId: 'fab', raiseClass: 'fab-raised' });
     CTS.initFab();
     CTS.initScrollToTop('scroll-to-top');
+    CTS.initChatbot();
     CTS.initLazyMaps();
     CTS.initSlideshow({ containerId: 'slideshow-container', interval: 2000 });
 

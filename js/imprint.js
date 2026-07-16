@@ -11,6 +11,7 @@
     CTS.initHamburger('hamburger', 'navMenu');
     CTS.initCookieBanner({ bannerId: 'cookie', fabId: 'fab', raiseClass: 'fab-raised' });
     CTS.initFab();
+    CTS.initChatbot();
     CTS.setYear('y');
 
     CTS.initLanguage({
