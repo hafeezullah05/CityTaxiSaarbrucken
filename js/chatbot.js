@@ -3,9 +3,9 @@
   if(!CTS) return;
 
   const UI_TEXT = {
-    en: { title: 'Ask City Taxi', placeholder: 'Type your question…', send: 'Send', close: 'Close chat', open: 'Chat with us', you: 'You' },
-    de: { title: 'City Taxi fragen', placeholder: 'Ihre Frage…', send: 'Senden', close: 'Chat schließen', open: 'Chat starten', you: 'Sie' },
-    fr: { title: 'Demandez à City Taxi', placeholder: 'Votre question…', send: 'Envoyer', close: 'Fermer le chat', open: 'Discuter avec nous', you: 'Vous' }
+    en: { title: 'Ask City Taxi', placeholder: 'Type your question…', send: 'Send', close: 'Close chat', open: 'Chat with us', you: 'You', nudge: 'New! Ask our AI assistant anything, anytime.', nudgeClose: 'Dismiss' },
+    de: { title: 'City Taxi fragen', placeholder: 'Ihre Frage…', send: 'Senden', close: 'Chat schließen', open: 'Chat starten', you: 'Sie', nudge: 'Neu! Fragen Sie unseren KI-Assistenten – jederzeit.', nudgeClose: 'Schließen' },
+    fr: { title: 'Demandez à City Taxi', placeholder: 'Votre question…', send: 'Envoyer', close: 'Fermer le chat', open: 'Discuter avec nous', you: 'Vous', nudge: 'Nouveau ! Posez vos questions à notre assistant IA, à tout moment.', nudgeClose: 'Fermer' }
   };
 
   const stripAccents = (str) => str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -139,8 +139,47 @@
       '</form>'
     ].join('');
 
+    const nudge = document.createElement('div');
+    nudge.className = 'chatbot-nudge';
+    nudge.id = 'chatbotNudge';
+    nudge.hidden = true;
+    nudge.innerHTML = [
+      '<button type="button" class="chatbot-nudge-close" id="chatbotNudgeClose" aria-label="Dismiss">✕</button>',
+      '<p class="chatbot-nudge-text" id="chatbotNudgeText"></p>'
+    ].join('');
+
     document.body.appendChild(toggle);
     document.body.appendChild(panel);
+    document.body.appendChild(nudge);
+
+    const nudgeTextEl = nudge.querySelector('#chatbotNudgeText');
+    const nudgeCloseBtn = nudge.querySelector('#chatbotNudgeClose');
+    const NUDGE_SEEN_KEY = 'cts_chat_nudge_seen';
+    let nudgeTimer = null;
+
+    const dismissNudge = () => {
+      nudge.classList.remove('chatbot-nudge-visible');
+      window.setTimeout(() => { nudge.hidden = true; }, 250);
+      window.localStorage.setItem(NUDGE_SEEN_KEY, '1');
+      if(nudgeTimer) window.clearTimeout(nudgeTimer);
+    };
+
+    const maybeShowNudge = () => {
+      if(window.localStorage.getItem(NUDGE_SEEN_KEY)) return;
+      if(!panel.hidden) return;
+      nudge.hidden = false;
+      requestAnimationFrame(() => nudge.classList.add('chatbot-nudge-visible'));
+      nudgeTimer = window.setTimeout(dismissNudge, 12000);
+    };
+
+    nudgeCloseBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      dismissNudge();
+    });
+    nudge.addEventListener('click', () => {
+      dismissNudge();
+      openPanel();
+    });
 
     const messagesEl = panel.querySelector('#chatbotMessages');
     const quickRepliesEl = panel.querySelector('#chatbotQuickReplies');
@@ -244,6 +283,8 @@
       inputEl.setAttribute('placeholder', currentUiText.placeholder);
       toggle.setAttribute('aria-label', currentUiText.open);
       closeBtn.setAttribute('aria-label', currentUiText.close);
+      nudgeTextEl.textContent = currentUiText.nudge;
+      nudgeCloseBtn.setAttribute('aria-label', currentUiText.nudgeClose);
       renderQuickReplies();
       conversationHistory = [];
       if(greeted){
@@ -268,6 +309,7 @@
     };
 
     toggle.addEventListener('click', () => {
+      dismissNudge();
       if(panel.hidden) openPanel();
       else closePanel();
     });
@@ -285,12 +327,15 @@
     if(CTS.onLangChange) CTS.onLangChange(applyLang);
     applyLang(CTS.getLang ? CTS.getLang('en') : 'en');
 
+    window.setTimeout(maybeShowNudge, 2000);
+
     const cookieEl = document.getElementById('cookie');
     if(cookieEl && window.MutationObserver){
       const syncRaise = () => {
         const raised = cookieEl.classList.contains('is-visible');
         toggle.classList.toggle('chatbot-raised', raised);
         panel.classList.toggle('chatbot-raised', raised);
+        nudge.classList.toggle('chatbot-raised', raised);
       };
       new MutationObserver(syncRaise).observe(cookieEl, { attributes: true, attributeFilter: ['class'] });
       syncRaise();
