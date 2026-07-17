@@ -227,7 +227,6 @@
 
     const renderQuickReplies = () => {
       quickRepliesEl.innerHTML = '';
-      quickRepliesEl.hidden = false;
       if(!currentKb) return;
       currentKb.entries.filter(e => e.chip).forEach(entry => {
         const chip = document.createElement('button');
@@ -239,16 +238,11 @@
       });
     };
 
-    const hideQuickReplies = () => {
-      quickRepliesEl.hidden = true;
-    };
-
     const handleUserQuery = async (text, knownEntry) => {
       if(!text || !text.trim()) return;
       const trimmed = text.trim();
       addMessage(trimmed, 'user');
       inputEl.value = '';
-      hideQuickReplies();
 
       // Quick-reply chips answer instantly from the local knowledge base — no API call needed.
       if(knownEntry){
