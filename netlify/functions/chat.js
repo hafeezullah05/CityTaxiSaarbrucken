@@ -101,21 +101,15 @@ export default async (req) => {
     });
   }
 
-  const rawApiKey = process.env.ANTHROPIC_API_KEY;
+  const rawApiKey = process.env.ANTHROPIC_Secret_API_KEY;
   const apiKey = typeof rawApiKey === 'string' ? rawApiKey.trim() : '';
   if (!apiKey) {
-    console.error('ANTHROPIC_API_KEY is not set');
+    console.error('ANTHROPIC_Secret_API_KEY is not set');
     return new Response(JSON.stringify({ error: 'Server not configured' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' }
     });
   }
-  console.log(
-    'API key diagnostic: length=' + apiKey.length +
-    ' prefix=' + JSON.stringify(apiKey.slice(0, 14)) +
-    ' suffix=' + JSON.stringify(apiKey.slice(-6)) +
-    ' rawLength=' + (typeof rawApiKey === 'string' ? rawApiKey.length : 'n/a')
-  );
 
   const messages = history
     .slice(-6)
