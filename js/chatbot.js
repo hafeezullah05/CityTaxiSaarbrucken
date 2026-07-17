@@ -3,9 +3,9 @@
   if(!CTS) return;
 
   const UI_TEXT = {
-    en: { title: 'Ask City Taxi', placeholder: 'Type your question…', send: 'Send', close: 'Close chat', open: 'Chat with us', you: 'You', nudge: 'New! Ask our AI assistant anything, anytime.', nudgeClose: 'Dismiss' },
-    de: { title: 'City Taxi fragen', placeholder: 'Ihre Frage…', send: 'Senden', close: 'Chat schließen', open: 'Chat starten', you: 'Sie', nudge: 'Neu! Fragen Sie unseren KI-Assistenten – jederzeit.', nudgeClose: 'Schließen' },
-    fr: { title: 'Demandez à City Taxi', placeholder: 'Votre question…', send: 'Envoyer', close: 'Fermer le chat', open: 'Discuter avec nous', you: 'Vous', nudge: 'Nouveau ! Posez vos questions à notre assistant IA, à tout moment.', nudgeClose: 'Fermer' }
+    en: { title: 'Ask City Taxi', placeholder: 'Type your question…', send: 'Send', close: 'Close chat', open: 'Chat with us', you: 'You', nudge: 'New! Ask our AI assistant anything, anytime.', nudgeClose: 'Dismiss', capReached: 'You\'ve reached today\'s question limit for our AI assistant. For anything else, please call or WhatsApp us at +49 155 607 770 77 — we\'re available 24/7.' },
+    de: { title: 'City Taxi fragen', placeholder: 'Ihre Frage…', send: 'Senden', close: 'Chat schließen', open: 'Chat starten', you: 'Sie', nudge: 'Neu! Fragen Sie unseren KI-Assistenten – jederzeit.', nudgeClose: 'Schließen', capReached: 'Sie haben das heutige Frage-Limit für unseren KI-Assistenten erreicht. Für alles andere rufen Sie uns an oder schreiben Sie per WhatsApp: +49 155 607 770 77 — rund um die Uhr erreichbar.' },
+    fr: { title: 'Demandez à City Taxi', placeholder: 'Votre question…', send: 'Envoyer', close: 'Fermer le chat', open: 'Discuter avec nous', you: 'Vous', nudge: 'Nouveau ! Posez vos questions à notre assistant IA, à tout moment.', nudgeClose: 'Fermer', capReached: 'Vous avez atteint la limite de questions du jour pour notre assistant IA. Pour toute autre demande, appelez-nous ou contactez-nous sur WhatsApp au +49 155 607 770 77 — disponibles 24h/24.' }
   };
 
   const stripAccents = (str) => str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -64,7 +64,7 @@
   };
 
   const CHAT_ENDPOINT = '/api/chat';
-  const DAILY_LLM_CAP = 20;
+  const DAILY_LLM_CAP = 50;
   const REQUEST_TIMEOUT_MS = 15000;
 
   const todayKey = () => 'cts_chat_llm_' + new Date().toISOString().slice(0, 10);
@@ -227,6 +227,7 @@
 
     const renderQuickReplies = () => {
       quickRepliesEl.innerHTML = '';
+      quickRepliesEl.hidden = false;
       if(!currentKb) return;
       currentKb.entries.filter(e => e.chip).forEach(entry => {
         const chip = document.createElement('button');
@@ -238,11 +239,16 @@
       });
     };
 
+    const hideQuickReplies = () => {
+      quickRepliesEl.hidden = true;
+    };
+
     const handleUserQuery = async (text, knownEntry) => {
       if(!text || !text.trim()) return;
       const trimmed = text.trim();
       addMessage(trimmed, 'user');
       inputEl.value = '';
+      hideQuickReplies();
 
       // Quick-reply chips answer instantly from the local knowledge base — no API call needed.
       if(knownEntry){
@@ -253,8 +259,9 @@
       setComposerDisabled(true);
       const typingEl = showTyping();
 
+      const capReached = getLlmUsageToday() >= DAILY_LLM_CAP;
       let reply = null;
-      if(getLlmUsageToday() < DAILY_LLM_CAP){
+      if(!capReached){
         reply = await askLLM(trimmed, activeLang, conversationHistory);
       }
 
@@ -268,9 +275,18 @@
         conversationHistory.push({ role: 'assistant', content: reply });
         if(conversationHistory.length > 8) conversationHistory = conversationHistory.slice(-8);
         addMessage(reply, 'bot');
+        return;
+      }
+
+      // The LLM call either failed or the daily cap was already hit — try the local
+      // knowledge base before falling back, and be honest about *why* if it can't help.
+      const entry = findAnswer(currentKb, trimmed);
+      if(entry){
+        addMessage(entry.answer, 'bot');
+      } else if(capReached){
+        addMessage(currentUiText.capReached, 'bot');
       } else {
-        const entry = findAnswer(currentKb, trimmed);
-        addMessage(entry ? entry.answer : currentKb.fallback, 'bot');
+        addMessage(currentKb.fallback, 'bot');
       }
     };
 
