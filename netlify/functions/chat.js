@@ -171,10 +171,17 @@ const submitBookingToFormSubmit = async (input, lang) => {
     method: 'POST',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
-      'Accept': 'application/json'
+      'Accept': 'application/json',
+      'Referer': 'https://citytaxisaarbrucken.de/',
+      'Origin': 'https://citytaxisaarbrucken.de'
     },
     body: formData.toString()
   });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '(no body)');
+    console.error('FormSubmit rejected the request', res.status, errText);
+  }
 
   return res.ok;
 };
