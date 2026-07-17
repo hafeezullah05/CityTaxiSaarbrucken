@@ -3,9 +3,9 @@
   if(!CTS) return;
 
   const UI_TEXT = {
-    en: { title: 'Ask City Taxi', placeholder: 'Type your question…', send: 'Send', close: 'Close chat', open: 'Chat with us', you: 'You', nudge: 'New! Ask our AI assistant anything, anytime.', nudgeClose: 'Dismiss', capReached: 'You\'ve reached today\'s question limit for our AI assistant. For anything else, please call or WhatsApp us at +49 155 607 770 77 — we\'re available 24/7.' },
-    de: { title: 'City Taxi fragen', placeholder: 'Ihre Frage…', send: 'Senden', close: 'Chat schließen', open: 'Chat starten', you: 'Sie', nudge: 'Neu! Fragen Sie unseren KI-Assistenten – jederzeit.', nudgeClose: 'Schließen', capReached: 'Sie haben das heutige Frage-Limit für unseren KI-Assistenten erreicht. Für alles andere rufen Sie uns an oder schreiben Sie per WhatsApp: +49 155 607 770 77 — rund um die Uhr erreichbar.' },
-    fr: { title: 'Demandez à City Taxi', placeholder: 'Votre question…', send: 'Envoyer', close: 'Fermer le chat', open: 'Discuter avec nous', you: 'Vous', nudge: 'Nouveau ! Posez vos questions à notre assistant IA, à tout moment.', nudgeClose: 'Fermer', capReached: 'Vous avez atteint la limite de questions du jour pour notre assistant IA. Pour toute autre demande, appelez-nous ou contactez-nous sur WhatsApp au +49 155 607 770 77 — disponibles 24h/24.' }
+    en: { title: 'Ask City Taxi', placeholder: 'Type your question…', send: 'Send', close: 'Close chat', open: 'Chat with us', you: 'You', nudge: 'New! Ask our AI assistant anything, anytime.', nudgeClose: 'Dismiss', capReached: 'You\'ve reached today\'s question limit for our AI assistant. For anything else, please call or WhatsApp us at +49 155 607 770 77 — we\'re available 24/7.', bookingSuccess: 'Your booking request has been sent! You\'ll receive a confirmation email shortly, and our team will contact you to confirm the details.', bookingError: 'I collected your details, but something went wrong sending the request. Please call or WhatsApp us directly at +49 155 607 770 77 so we don\'t miss your booking.' },
+    de: { title: 'City Taxi fragen', placeholder: 'Ihre Frage…', send: 'Senden', close: 'Chat schließen', open: 'Chat starten', you: 'Sie', nudge: 'Neu! Fragen Sie unseren KI-Assistenten – jederzeit.', nudgeClose: 'Schließen', capReached: 'Sie haben das heutige Frage-Limit für unseren KI-Assistenten erreicht. Für alles andere rufen Sie uns an oder schreiben Sie per WhatsApp: +49 155 607 770 77 — rund um die Uhr erreichbar.', bookingSuccess: 'Ihre Buchungsanfrage wurde gesendet! Sie erhalten in Kürze eine Bestätigungs-E-Mail, und unser Team meldet sich bei Ihnen, um die Details zu bestätigen.', bookingError: 'Ich habe Ihre Daten erfasst, aber beim Senden der Anfrage ist etwas schiefgelaufen. Bitte rufen Sie uns direkt an oder schreiben Sie per WhatsApp: +49 155 607 770 77, damit Ihre Buchung nicht verloren geht.' },
+    fr: { title: 'Demandez à City Taxi', placeholder: 'Votre question…', send: 'Envoyer', close: 'Fermer le chat', open: 'Discuter avec nous', you: 'Vous', nudge: 'Nouveau ! Posez vos questions à notre assistant IA, à tout moment.', nudgeClose: 'Fermer', capReached: 'Vous avez atteint la limite de questions du jour pour notre assistant IA. Pour toute autre demande, appelez-nous ou contactez-nous sur WhatsApp au +49 155 607 770 77 — disponibles 24h/24.', bookingSuccess: 'Votre demande de réservation a été envoyée ! Vous recevrez bientôt un e-mail de confirmation, et notre équipe vous contactera pour confirmer les détails.', bookingError: 'J\'ai bien noté vos informations, mais une erreur est survenue lors de l\'envoi de la demande. Merci de nous appeler ou de nous contacter sur WhatsApp au +49 155 607 770 77 pour ne pas perdre votre réservation.' }
   };
 
   const stripAccents = (str) => str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -91,11 +91,52 @@
       });
       if(!res.ok) return null;
       const data = await res.json();
-      return typeof data.reply === 'string' && data.reply.trim() ? data.reply.trim() : null;
+      if(data.booking && typeof data.booking === 'object') return { booking: data.booking };
+      if(typeof data.reply === 'string' && data.reply.trim()) return { reply: data.reply.trim() };
+      return null;
     } catch(err){
       return null;
     } finally {
       window.clearTimeout(timeoutId);
+    }
+  };
+
+  // FormSubmit sits behind Cloudflare bot-detection that blocks server-to-server
+  // requests, so a completed booking is submitted straight from the visitor's own
+  // browser — the same endpoint and auto-response the site's manual form already uses.
+  const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/citytaxisaarbruecken@gmail.com';
+
+  const submitBookingClientSide = async (booking, lang) => {
+    const childSeatText = { en: ['No', 'Yes'], de: ['Nein', 'Ja'], fr: ['Non', 'Oui'] }[lang] || ['No', 'Yes'];
+    const messageBody = [
+      'Booking request collected by the AI chat assistant.',
+      '',
+      `Pickup: ${booking.pickup}`,
+      `Drop-off: ${booking.dropoff}`,
+      `Date & time: ${booking.datetime}`,
+      `Passengers: ${booking.passengers}`,
+      `Child seat needed: ${childSeatText[booking.childSeat ? 1 : 0]}`
+    ].join('\n');
+
+    const payload = {
+      Name: booking.name,
+      email: booking.email,
+      Phone: booking.phone,
+      Message: messageBody,
+      _subject: 'New Booking Request via AI Chat Assistant',
+      _captcha: 'false',
+      _autoresponse: 'Sehr geehrte Kundin, sehr geehrter Kunde,\n\nvielen Dank für Ihre Buchungsanfrage über unseren Chat-Assistenten. Wir haben Ihre Anfrage erhalten und melden uns in Kürze bei Ihnen, um die Buchung zu bestätigen. Vielen Dank, dass Sie unseren Service gewählt haben.\n\nMit freundlichen Grüßen,\nCity Taxi Saarbrücken Team'
+    };
+
+    try {
+      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      return res.ok;
+    } catch(err){
+      return false;
     }
   };
 
@@ -254,21 +295,35 @@
       const typingEl = showTyping();
 
       const capReached = getLlmUsageToday() >= DAILY_LLM_CAP;
-      let reply = null;
+      let result = null;
       if(!capReached){
-        reply = await askLLM(trimmed, activeLang, conversationHistory);
+        result = await askLLM(trimmed, activeLang, conversationHistory);
+      }
+
+      if(result && result.booking){
+        incrementLlmUsage();
+        const submitted = await submitBookingClientSide(result.booking, activeLang);
+        hideTyping(typingEl);
+        setComposerDisabled(false);
+        inputEl.focus();
+        const confirmText = submitted ? currentUiText.bookingSuccess : currentUiText.bookingError;
+        conversationHistory.push({ role: 'user', content: trimmed });
+        conversationHistory.push({ role: 'assistant', content: confirmText });
+        if(conversationHistory.length > 8) conversationHistory = conversationHistory.slice(-8);
+        addMessage(confirmText, 'bot');
+        return;
       }
 
       hideTyping(typingEl);
       setComposerDisabled(false);
       inputEl.focus();
 
-      if(reply){
+      if(result && result.reply){
         incrementLlmUsage();
         conversationHistory.push({ role: 'user', content: trimmed });
-        conversationHistory.push({ role: 'assistant', content: reply });
+        conversationHistory.push({ role: 'assistant', content: result.reply });
         if(conversationHistory.length > 8) conversationHistory = conversationHistory.slice(-8);
-        addMessage(reply, 'bot');
+        addMessage(result.reply, 'bot');
         return;
       }
 

@@ -103,22 +103,10 @@ const BOOKING_TOOL = {
   }
 };
 
-const BOOKING_TEXT = {
-  en: {
-    success: 'Your booking request has been sent! You\'ll receive a confirmation email shortly, and our team will contact you to confirm the details.',
-    error: 'I collected your details, but something went wrong sending the request. Please call or WhatsApp us directly at +49 155 607 770 77 so we don\'t miss your booking.',
-    missing: (fields) => `I still need a bit more information before I can send this booking: ${fields.join(', ')}.`
-  },
-  de: {
-    success: 'Ihre Buchungsanfrage wurde gesendet! Sie erhalten in Kürze eine Bestätigungs-E-Mail, und unser Team meldet sich bei Ihnen, um die Details zu bestätigen.',
-    error: 'Ich habe Ihre Daten erfasst, aber beim Senden der Anfrage ist etwas schiefgelaufen. Bitte rufen Sie uns direkt an oder schreiben Sie per WhatsApp: +49 155 607 770 77, damit Ihre Buchung nicht verloren geht.',
-    missing: (fields) => `Ich benötige noch ein paar Angaben, bevor ich die Buchung senden kann: ${fields.join(', ')}.`
-  },
-  fr: {
-    success: 'Votre demande de réservation a été envoyée ! Vous recevrez bientôt un e-mail de confirmation, et notre équipe vous contactera pour confirmer les détails.',
-    error: 'J\'ai bien noté vos informations, mais une erreur est survenue lors de l\'envoi de la demande. Merci de nous appeler ou de nous contacter sur WhatsApp au +49 155 607 770 77 pour ne pas perdre votre réservation.',
-    missing: (fields) => `Il me manque encore quelques informations avant de pouvoir envoyer cette réservation : ${fields.join(', ')}.`
-  }
+const BOOKING_MISSING_TEXT = {
+  en: (fields) => `I still need a bit more information before I can send this booking: ${fields.join(', ')}.`,
+  de: (fields) => `Ich benötige noch ein paar Angaben, bevor ich die Buchung senden kann: ${fields.join(', ')}.`,
+  fr: (fields) => `Il me manque encore quelques informations avant de pouvoir envoyer cette réservation : ${fields.join(', ')}.`
 };
 
 const FIELD_LABELS = {
@@ -141,46 +129,6 @@ const validateBooking = (input, lang) => {
   if (!isNonEmptyString(input?.datetime)) missing.push(labels.datetime);
   if (!isNonEmptyString(input?.passengers)) missing.push(labels.passengers);
   return missing;
-};
-
-const submitBookingToFormSubmit = async (input, lang) => {
-  const childSeatText = { en: ['No', 'Yes'], de: ['Nein', 'Ja'], fr: ['Non', 'Oui'] }[lang] || ['No', 'Yes'];
-  const messageBody = [
-    'Booking request collected by the AI chat assistant.',
-    '',
-    `Pickup: ${input.pickup}`,
-    `Drop-off: ${input.dropoff}`,
-    `Date & time: ${input.datetime}`,
-    `Passengers: ${input.passengers}`,
-    `Child seat needed: ${childSeatText[input.childSeat ? 1 : 0]}`
-  ].join('\n');
-
-  const payload = {
-    Name: input.name.trim(),
-    email: input.email.trim(),
-    Phone: input.phone.trim(),
-    Message: messageBody,
-    _subject: 'New Booking Request via AI Chat Assistant',
-    _captcha: 'false',
-    _autoresponse:
-      'Sehr geehrte Kundin, sehr geehrter Kunde,\n\nvielen Dank für Ihre Buchungsanfrage über unseren Chat-Assistenten. Wir haben Ihre Anfrage erhalten und melden uns in Kürze bei Ihnen, um die Buchung zu bestätigen. Vielen Dank, dass Sie unseren Service gewählt haben.\n\nMit freundlichen Grüßen,\nCity Taxi Saarbrücken Team'
-  };
-
-  const res = await fetch('https://formsubmit.co/ajax/citytaxisaarbruecken@gmail.com', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    },
-    body: JSON.stringify(payload)
-  });
-
-  if (!res.ok) {
-    const errText = await res.text().catch(() => '(no body)');
-    console.error('FormSubmit rejected the request', res.status, errText);
-  }
-
-  return res.ok;
 };
 
 export default async (req) => {
@@ -261,21 +209,18 @@ export default async (req) => {
     if (toolUse) {
       const missing = validateBooking(toolUse.input, lang);
       if (missing.length > 0) {
-        const reply = (BOOKING_TEXT[lang] || BOOKING_TEXT.en).missing(missing);
+        const reply = (BOOKING_MISSING_TEXT[lang] || BOOKING_MISSING_TEXT.en)(missing);
         return new Response(JSON.stringify({ reply }), {
           status: 200,
           headers: { 'Content-Type': 'application/json' }
         });
       }
 
-      const submitted = await submitBookingToFormSubmit(toolUse.input, lang).catch((err) => {
-        console.error('FormSubmit error', err);
-        return false;
-      });
-
-      const texts = BOOKING_TEXT[lang] || BOOKING_TEXT.en;
-      const reply = submitted ? texts.success : texts.error;
-      return new Response(JSON.stringify({ reply, bookingSubmitted: submitted }), {
+      // Complete and valid — hand the structured booking back to the browser to submit.
+      // FormSubmit sits behind Cloudflare bot-detection that blocks server-to-server
+      // requests from datacenter IPs (like Netlify Functions); a real visitor's browser
+      // submits it directly instead, same as the site's manual booking form already does.
+      return new Response(JSON.stringify({ booking: toolUse.input }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' }
       });
