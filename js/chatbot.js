@@ -168,8 +168,8 @@
       if(window.localStorage.getItem(NUDGE_SEEN_KEY)) return;
       if(!panel.hidden) return;
       nudge.hidden = false;
-      requestAnimationFrame(() => nudge.classList.add('chatbot-nudge-visible'));
-      nudgeTimer = window.setTimeout(dismissNudge, 12000);
+      window.setTimeout(() => nudge.classList.add('chatbot-nudge-visible'), 20);
+      nudgeTimer = window.setTimeout(dismissNudge, 30000);
     };
 
     nudgeCloseBtn.addEventListener('click', (event) => {
