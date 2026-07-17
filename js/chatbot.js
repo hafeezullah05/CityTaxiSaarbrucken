@@ -196,13 +196,11 @@
     const nudgeTextEl = nudge.querySelector('#chatbotNudgeText');
     const nudgeCloseBtn = nudge.querySelector('#chatbotNudgeClose');
     const NUDGE_SEEN_KEY = 'cts_chat_nudge_seen';
-    let nudgeTimer = null;
 
     const dismissNudge = () => {
       nudge.classList.remove('chatbot-nudge-visible');
       window.setTimeout(() => { nudge.hidden = true; }, 250);
       window.localStorage.setItem(NUDGE_SEEN_KEY, '1');
-      if(nudgeTimer) window.clearTimeout(nudgeTimer);
     };
 
     const maybeShowNudge = () => {
@@ -210,7 +208,6 @@
       if(!panel.hidden) return;
       nudge.hidden = false;
       window.setTimeout(() => nudge.classList.add('chatbot-nudge-visible'), 20);
-      nudgeTimer = window.setTimeout(dismissNudge, 30000);
     };
 
     nudgeCloseBtn.addEventListener('click', (event) => {
