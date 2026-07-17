@@ -155,27 +155,24 @@ const submitBookingToFormSubmit = async (input, lang) => {
     `Child seat needed: ${childSeatText[input.childSeat ? 1 : 0]}`
   ].join('\n');
 
-  const formData = new URLSearchParams();
-  formData.set('Name', input.name.trim());
-  formData.set('email', input.email.trim());
-  formData.set('Phone', input.phone.trim());
-  formData.set('Message', messageBody);
-  formData.set('_subject', 'New Booking Request via AI Chat Assistant');
-  formData.set('_captcha', 'false');
-  formData.set(
-    '_autoresponse',
-    'Sehr geehrte Kundin, sehr geehrter Kunde,\n\nvielen Dank für Ihre Buchungsanfrage über unseren Chat-Assistenten. Wir haben Ihre Anfrage erhalten und melden uns in Kürze bei Ihnen, um die Buchung zu bestätigen. Vielen Dank, dass Sie unseren Service gewählt haben.\n\nMit freundlichen Grüßen,\nCity Taxi Saarbrücken Team'
-  );
+  const payload = {
+    Name: input.name.trim(),
+    email: input.email.trim(),
+    Phone: input.phone.trim(),
+    Message: messageBody,
+    _subject: 'New Booking Request via AI Chat Assistant',
+    _captcha: 'false',
+    _autoresponse:
+      'Sehr geehrte Kundin, sehr geehrter Kunde,\n\nvielen Dank für Ihre Buchungsanfrage über unseren Chat-Assistenten. Wir haben Ihre Anfrage erhalten und melden uns in Kürze bei Ihnen, um die Buchung zu bestätigen. Vielen Dank, dass Sie unseren Service gewählt haben.\n\nMit freundlichen Grüßen,\nCity Taxi Saarbrücken Team'
+  };
 
-  const res = await fetch('https://formsubmit.co/citytaxisaarbruecken@gmail.com', {
+  const res = await fetch('https://formsubmit.co/ajax/citytaxisaarbruecken@gmail.com', {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      'Accept': 'application/json',
-      'Referer': 'https://citytaxisaarbrucken.de/',
-      'Origin': 'https://citytaxisaarbrucken.de'
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
     },
-    body: formData.toString()
+    body: JSON.stringify(payload)
   });
 
   if (!res.ok) {
