@@ -371,6 +371,10 @@
       gap: 16px
     }
 
+    .booking-layout {
+      max-width: 760px;
+    }
+
     .tariff {
       display: grid;
       grid-template-columns: 1.1fr .9fr;
@@ -1210,7 +1214,7 @@
   font-weight: 700;
 }
 
-.flip-x {
+.card img.flip-x {
   transform: scaleX(-1);
 }
 
