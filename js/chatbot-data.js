@@ -1,7 +1,7 @@
 (function(){
   window.CTS_CHATBOT_KB = {
     en: {
-      greeting: 'Hi! I\'m the City Taxi Saarbrücken assistant. Ask me about tariffs, booking, our fleet, payment, or how to reach us — or tap a topic below.',
+      greeting: 'Hi, I\'m Nova, the City Taxi Saarbrücken AI assistant. Ask me about tariffs, booking, our fleet, or how to reach us — or tap a topic below.',
       fallback: 'I don\'t have an answer for that yet. For anything I can\'t help with, please call or WhatsApp us at +49 155 607 770 77 — we\'re available 24/7.',
       entries: [
         {
@@ -12,13 +12,11 @@
         },
         {
           id: 'fare_estimate',
-          chip: 'Estimate my fare',
           keywords: ['estimate','calculator','calculate','how much will it cost','fare calculator'],
           answer: 'Scroll down to the "Tariff & Fare Calculator" section on this page — enter your distance and tariff type and it will estimate your fare instantly.'
         },
         {
           id: 'services',
-          chip: 'Our services',
           keywords: ['services','what do you offer','airport','corporate','intra-city','city ride','medical','krankenfahrten','db voucher','db vouchers'],
           answer: 'We offer:\n• Airport Pickup — SCN transfers with live flight tracking\n• Corporate Pickup — professional drivers, punctual, invoices on request\n• Intra-City rides — fast trips anywhere in Saarbrücken\n• Krankenfahrten — reliable transport to medical appointments\n• We accept DB vouchers for train-to-taxi journeys'
         },
@@ -30,7 +28,6 @@
         },
         {
           id: 'payment',
-          chip: 'Payment options',
           keywords: ['payment','pay','card','cash','paypal','contactless','invoice','receipt'],
           answer: 'We accept cash, card, contactless payment, and PayPal. Invoices and digital receipts are available on request.'
         },
@@ -48,7 +45,6 @@
         },
         {
           id: 'hours',
-          chip: 'Opening hours',
           keywords: ['hours','open','opening hours','24/7','available','night service'],
           answer: 'We operate 24/7, every day of the year — including nights, Sundays, and public holidays.'
         },
@@ -74,14 +70,13 @@
         },
         {
           id: 'help',
-          chip: 'What can you do?',
           keywords: ['help','what can you do','options','menu','what can i ask'],
           answer: 'I can help with: tariffs & fares, booking, our fleet, payment options, opening hours, our address, and how to reach us. Tap a topic below or just type your question.'
         },
         {
           id: 'identity',
           keywords: ['are you a bot','are you human','are you real','are you ai','who are you','are you a real person'],
-          answer: 'I\'m an automated assistant for City Taxi Saarbrücken, here to answer common questions from our website content. For anything more personal, call or WhatsApp us at +49 155 607 770 77.'
+          answer: 'I\'m Nova, an automated assistant for City Taxi Saarbrücken, here to answer common questions from our website content. For anything more personal, call or WhatsApp us at +49 155 607 770 77.'
         },
         {
           id: 'thanks',
@@ -95,7 +90,6 @@
         },
         {
           id: 'lost_item',
-          chip: 'Lost an item?',
           keywords: ['lost','left my','forgot my','lost property','lost and found','left something'],
           answer: 'If you left something in one of our taxis, please call us right away at +49 155 607 770 77 so we can check with the driver.'
         },
@@ -111,7 +105,6 @@
         },
         {
           id: 'accessibility',
-          chip: 'Accessibility',
           keywords: ['wheelchair','child seat','baby seat','accessible','disability','mobility'],
           answer: 'Please call us in advance at +49 155 607 770 77 so we can arrange the right vehicle for child seats or accessibility needs.'
         },
@@ -128,7 +121,7 @@
       ]
     },
     de: {
-      greeting: 'Hallo! Ich bin der Assistent von City Taxi Saarbrücken. Fragen Sie mich zu Tarifen, Buchung, unserer Flotte, Zahlung oder Kontakt — oder tippen Sie unten ein Thema an.',
+      greeting: 'Hallo, ich bin Nova, der KI-Assistent von City Taxi Saarbrücken. Fragen Sie mich zu Tarifen, Buchung, unserer Flotte oder Kontakt — oder tippen Sie unten ein Thema an.',
       fallback: 'Dazu habe ich noch keine Antwort. Für alles andere erreichen Sie uns telefonisch oder per WhatsApp unter +49 155 607 770 77 — rund um die Uhr.',
       entries: [
         {
@@ -139,13 +132,11 @@
         },
         {
           id: 'fare_estimate',
-          chip: 'Fahrpreis schätzen',
           keywords: ['fahrpreisrechner','rechner','schätzen','berechnen','was kostet'],
           answer: 'Scrollen Sie zum Abschnitt „Tarif & Fahrpreisrechner" auf dieser Seite — geben Sie Entfernung und Tarifart ein, um sofort eine Schätzung zu erhalten.'
         },
         {
           id: 'services',
-          chip: 'Unsere Leistungen',
           keywords: ['leistungen','angebot','flughafen','firmenfahrten','stadtfahrten','krankenfahrten','db gutschein','db-gutscheine'],
           answer: 'Unsere Leistungen:\n• Flughafentransfer — SCN-Transfers mit Live-Flugverfolgung\n• Firmenfahrten — professionelle Fahrer, pünktlich, Rechnung auf Wunsch\n• Stadtfahrten — schnelle Fahrten in ganz Saarbrücken\n• Krankenfahrten — zuverlässiger Transport zu Arztterminen\n• Wir akzeptieren DB-Gutscheine für Ihre Zug-zum-Taxi-Fahrt'
         },
@@ -157,7 +148,6 @@
         },
         {
           id: 'payment',
-          chip: 'Zahlungsmethoden',
           keywords: ['zahlung','bezahlen','karte','bar','paypal','kontaktlos','rechnung','quittung'],
           answer: 'Wir akzeptieren Bargeld, Karte, kontaktlose Zahlung und PayPal. Rechnungen und digitale Quittungen sind auf Wunsch erhältlich.'
         },
@@ -175,7 +165,6 @@
         },
         {
           id: 'hours',
-          chip: 'Öffnungszeiten',
           keywords: ['öffnungszeiten','geöffnet','24/7','verfügbar','nachtdienst'],
           answer: 'Wir sind rund um die Uhr im Einsatz, jeden Tag im Jahr — auch nachts, sonn- und feiertags.'
         },
@@ -201,14 +190,13 @@
         },
         {
           id: 'help',
-          chip: 'Was kannst du?',
           keywords: ['hilfe','was kannst du','optionen','menü','was kann ich fragen'],
           answer: 'Ich kann helfen bei: Tarifen, Buchung, unserer Flotte, Zahlungsmethoden, Öffnungszeiten, unserer Adresse und Kontakt. Tippen Sie unten ein Thema an oder stellen Sie einfach Ihre Frage.'
         },
         {
           id: 'identity',
           keywords: ['bist du ein bot','bist du ein mensch','bist du echt','bist du ki','wer bist du','bist du eine person'],
-          answer: 'Ich bin ein automatisierter Assistent von City Taxi Saarbrücken und beantworte häufige Fragen zu unserer Website. Für alles Persönlichere rufen Sie uns an oder schreiben Sie per WhatsApp: +49 155 607 770 77.'
+          answer: 'Ich bin Nova, ein automatisierter Assistent von City Taxi Saarbrücken, und beantworte häufige Fragen zu unserer Website. Für alles Persönlichere rufen Sie uns an oder schreiben Sie per WhatsApp: +49 155 607 770 77.'
         },
         {
           id: 'thanks',
@@ -222,7 +210,6 @@
         },
         {
           id: 'lost_item',
-          chip: 'Etwas verloren?',
           keywords: ['verloren','liegen gelassen','vergessen','fundsache','fundbüro'],
           answer: 'Falls Sie etwas in einem unserer Taxis vergessen haben, rufen Sie uns bitte sofort an: +49 155 607 770 77, damit wir beim Fahrer nachfragen können.'
         },
@@ -238,7 +225,6 @@
         },
         {
           id: 'accessibility',
-          chip: 'Barrierefreiheit',
           keywords: ['rollstuhl','kindersitz','babysitz','barrierefrei','behinderung'],
           answer: 'Rufen Sie uns bitte vorab an unter +49 155 607 770 77, damit wir das passende Fahrzeug für Kindersitze oder besondere Bedürfnisse organisieren können.'
         },
@@ -255,7 +241,7 @@
       ]
     },
     fr: {
-      greeting: 'Bonjour ! Je suis l\'assistant de City Taxi Saarbrücken. Posez-moi vos questions sur les tarifs, la réservation, notre flotte, le paiement ou comment nous joindre — ou touchez un sujet ci-dessous.',
+      greeting: 'Bonjour, je suis Nova, l\'assistant IA de City Taxi Saarbrücken. Posez-moi vos questions sur les tarifs, la réservation, notre flotte ou comment nous joindre — ou touchez un sujet ci-dessous.',
       fallback: 'Je n\'ai pas encore de réponse à cela. Pour tout le reste, appelez-nous ou contactez-nous sur WhatsApp au +49 155 607 770 77 — disponibles 24h/24.',
       entries: [
         {
@@ -266,13 +252,11 @@
         },
         {
           id: 'fare_estimate',
-          chip: 'Estimer ma course',
           keywords: ['estimation','calculateur','calculer','combien va coûter'],
           answer: 'Faites défiler jusqu\'à la section « Tarifs & Calculateur » de cette page — indiquez la distance et le type de tarif pour obtenir une estimation instantanée.'
         },
         {
           id: 'services',
-          chip: 'Nos services',
           keywords: ['services','que proposez-vous','aéroport','aeroport','entreprise','ville','médical','medical','bon db'],
           answer: 'Nos services :\n• Transfert aéroport — transferts SCN avec suivi de vol en temps réel\n• Prise en charge entreprise — chauffeurs professionnels, ponctuels, factures sur demande\n• Trajets en ville — rapides, partout à Sarrebruck\n• Transport médical — fiable pour vos rendez-vous médicaux\n• Nous acceptons les bons DB pour vos trajets train-taxi'
         },
@@ -284,7 +268,6 @@
         },
         {
           id: 'payment',
-          chip: 'Moyens de paiement',
           keywords: ['paiement','payer','carte','espèces','especes','paypal','sans contact','facture','reçu','recu'],
           answer: 'Nous acceptons les espèces, la carte, le paiement sans contact et PayPal. Factures et reçus numériques disponibles sur demande.'
         },
@@ -302,7 +285,6 @@
         },
         {
           id: 'hours',
-          chip: 'Horaires',
           keywords: ['horaires','ouvert','24/7','disponible','service de nuit'],
           answer: 'Nous sommes disponibles 24h/24, tous les jours de l\'année — y compris la nuit, les dimanches et jours fériés.'
         },
@@ -328,14 +310,13 @@
         },
         {
           id: 'help',
-          chip: 'Que peux-tu faire ?',
           keywords: ['aide','que peux-tu faire','options','menu','que puis-je demander'],
           answer: 'Je peux vous aider avec : les tarifs, la réservation, notre flotte, les moyens de paiement, les horaires, notre adresse et le contact. Touchez un sujet ci-dessous ou posez votre question.'
         },
         {
           id: 'identity',
           keywords: ['es-tu un bot','es-tu humain','es-tu réel','es-tu ia','qui es-tu','es-tu une personne'],
-          answer: 'Je suis un assistant automatisé de City Taxi Saarbrücken, ici pour répondre aux questions courantes de notre site. Pour toute chose plus personnelle, appelez-nous ou contactez-nous sur WhatsApp au +49 155 607 770 77.'
+          answer: 'Je suis Nova, un assistant automatisé de City Taxi Saarbrücken, ici pour répondre aux questions courantes de notre site. Pour toute chose plus personnelle, appelez-nous ou contactez-nous sur WhatsApp au +49 155 607 770 77.'
         },
         {
           id: 'thanks',
@@ -349,7 +330,6 @@
         },
         {
           id: 'lost_item',
-          chip: 'Objet perdu ?',
           keywords: ['perdu','oublié','objets trouvés','j\'ai oublié'],
           answer: 'Si vous avez oublié quelque chose dans l\'un de nos taxis, appelez-nous immédiatement au +49 155 607 770 77 afin que nous puissions vérifier auprès du chauffeur.'
         },
@@ -365,7 +345,6 @@
         },
         {
           id: 'accessibility',
-          chip: 'Accessibilité',
           keywords: ['fauteuil roulant','siège enfant','accessible','handicap','siège bébé'],
           answer: 'Merci de nous appeler à l\'avance au +49 155 607 770 77 afin que nous puissions organiser le véhicule adapté pour un siège enfant ou des besoins d\'accessibilité.'
         },

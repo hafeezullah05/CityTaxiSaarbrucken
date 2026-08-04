@@ -2,7 +2,7 @@
     *{box-sizing:border-box} html,body{margin:0}
     body{ font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif; color:var(--text);
       background:radial-gradient(1200px 600px at 80% -10%, rgba(6,214,160,.15), transparent 60%), radial-gradient(900px 450px at 10% -10%, rgba(255,209,102,.12), transparent 60%), var(--bg); line-height:1.6; scroll-behavior:smooth; }
-    a{color:var(--acc)} .container{max-width:1100px;margin:auto;padding:0 20px}
+    a{color:var(--acc);text-decoration:none} .container{max-width:1100px;margin:auto;padding:0 20px}
     header{position:sticky;top:0;z-index:1000;backdrop-filter:saturate(140%) blur(8px); background:linear-gradient(180deg, rgba(15,21,33,.85), rgba(15,21,33,.65)); border-bottom:1px solid var(--stroke)}
     nav{display:flex;align-items:center;justify-content:space-between;height:70px}
     .brand{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;}
@@ -132,42 +132,10 @@
       }
     }
     @media (max-width: 800px){ .grid-3{grid-template-columns:1fr} .grid-2{grid-template-columns:1fr} nav{gap:10px} }
-    body.light{ --bg:#f7f9fc; --bg-soft:#ffffff; --card:#ffffff; --text:#0b0f17; --muted:#475467; --stroke:rgba(0,0,0,.12);
-      background:radial-gradient(1200px 600px at 80% -10%, rgba(6,214,160,.15), transparent 60%), radial-gradient(900px 450px at 10% -10%, rgba(255,209,102,.12), transparent 60%), var(--bg) }
-    body.light header{ background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65)); }
-    body.light .btn{ background: var(--bg-soft); border-color: var(--stroke); color: var(--text); }
-    body.light .btn.acc{ background:linear-gradient(180deg,#ffd166,#f7c54b);color:#2b2b2b;border-color:#e1b748 }
-    body.light .hero-card{ background: var(--bg-soft); }
-    body.light .card{ background: var(--bg-soft); }
-    body.light .calc{ background: var(--bg-soft); }
-    body.light .calc input, body.light .calc select{ background: #f0f3f8; color: var(--text); border-color: var(--stroke); }
-    body.light .total{ background: #f0f3f8; }
-    body.light th{ background: #f0f3f8; }
-    body.light .reviews-embed{ background: var(--bg-soft); }
-    body.light form.book input, body.light form.book textarea{ background: #f0f3f8; color: var(--text); border-color: var(--stroke); }
-    body.light .cookie .wrap{ background: var(--bg-soft); }
-    body.light .fab .bubble.main{ background: var(--bg-soft); color: var(--text); border: 1px solid var(--stroke); }
-    body.light .ico{ background: var(--bg-soft); border-color: var(--stroke); color: var(--text); }
-    body.light .nav-links a{ color: var(--text); }
-    body.light .nav-links a:hover{ background: rgba(0,0,0,.06); }
-    body.light .nav-links a.active{ background: rgba(0,0,0,.1); }
-    body.light .btn.wa{ background: linear-gradient(180deg,#15d186,#0dbf78); color: #fff; }
     .toggles{display:flex;gap:10px;align-items:center}
     .chip-group{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--stroke);padding:4px;border-radius:999px}
     .chip{background:transparent;border:0;color:var(--text);padding:6px 10px;border-radius:999px;cursor:pointer;opacity:1}
     .chip.active{background:rgba(255,255,255,.1);font-weight:700;opacity:1}
-    .theme-icon-sun, .theme-icon-moon {
-      width: 24px;
-      height: 24px;
-      color: var(--text);
-      display: none;
-    }
-    body.light .theme-icon-moon {
-      display: block;
-    }
-    body:not(.light) .theme-icon-sun {
-      display: block;
-    }
     .top-ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
     @media (max-width:800px){ .top-ctas{display:none} }
     .fab{position:fixed;right:18px;bottom:18px;z-index:10000;transition: bottom 0.3s ease;}
@@ -181,7 +149,6 @@
     .fab .bubble.main{background:linear-gradient(180deg,#121a29,#0f1521);color:#fff;display:flex;}
     .fab .bubble.wa{background:linear-gradient(180deg,#15d186,#0dbf78);color:#fff}
     .fab .bubble.call{background:linear-gradient(180deg,#ffd166,#f7c54b);color:#222}
-    body.light .fab .bubble.main{ background: var(--bg-soft); color: var(--text); border: 1px solid var(--stroke); }
     .ico:hover{transform:translateY(-1px);box-shadow:0 12px 20px rgba(0,0,0,.35)}
     .live-banner{position:sticky;top:0;z-index:999;background:var(--bg-soft);border-bottom:1px solid var(--stroke);}
     .par-svc{will-change:transform; transform:translate3d(0,0,0)}

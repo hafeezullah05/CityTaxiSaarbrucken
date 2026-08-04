@@ -1,7 +1,6 @@
 (function(){
   const CTS = window.CTS = window.CTS || {};
   const LANG_KEY = 'cts_lang';
-  const THEME_KEY = 'cts_theme';
 
   const langListeners = [];
 
@@ -149,16 +148,6 @@
     if(el && dict && dict.copyright_text){
       el.textContent = dict.copyright_text.replace('{year}', new Date().getFullYear());
     }
-  };
-
-  CTS.initThemeToggle = function(buttonId){
-    const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
-    document.body.classList.toggle('light', savedTheme === 'light');
-    const btn = document.getElementById(buttonId);
-    btn?.addEventListener('click', () => {
-      const isLight = document.body.classList.toggle('light');
-      localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
-    });
   };
 
   CTS.initHamburger = function(hamburgerId, menuId){

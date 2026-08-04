@@ -7,7 +7,6 @@
   };
 
   document.addEventListener('DOMContentLoaded', () => {
-    CTS.initThemeToggle('theme-toggle-btn');
     CTS.initHamburger('hamburger', 'navMenu');
     CTS.initCookieBanner({ bannerId: 'cookie', fabId: 'fab', raiseClass: 'fab-raised' });
     CTS.initFab();

@@ -1,22 +1,44 @@
 (function(){
   function initCalculator(){
     const distanceInput = document.getElementById('distance');
+    const distanceValue = document.getElementById('distanceValue');
     const waitingInput = document.getElementById('waiting');
     const extrasInput = document.getElementById('extras');
-    const typeSelect = document.getElementById('timeType');
+    const dayBtn = document.getElementById('calcDayBtn');
+    const nightBtn = document.getElementById('calcNightBtn');
     const result = document.getElementById('result');
     const trigger = document.getElementById('calculateFare');
 
-    if(!distanceInput || !typeSelect || !result) return;
+    if(!distanceInput || !dayBtn || !nightBtn || !result) return;
 
-    if(!distanceInput.value) distanceInput.value = '7.5';
+    let hasCalculated = false;
+    let activeType = 'day';
+
+    const updateDistanceLabel = () => {
+      if(distanceValue) distanceValue.textContent = `${parseFloat(distanceInput.value || '0').toFixed(1)} km`;
+    };
+    updateDistanceLabel();
+    distanceInput.addEventListener('input', updateDistanceLabel);
+
+    dayBtn.addEventListener('click', () => {
+      activeType = 'day';
+      dayBtn.classList.add('active');
+      nightBtn.classList.remove('active');
+      if(hasCalculated) calc();
+    });
+    nightBtn.addEventListener('click', () => {
+      activeType = 'night';
+      nightBtn.classList.add('active');
+      dayBtn.classList.remove('active');
+      if(hasCalculated) calc();
+    });
 
     const calc = (dict) => {
       const dictionary = dict || window.CTS.getDict(window.CTS._lang || window.CTS.getLang('de'));
       const km = Math.max(0, parseFloat(distanceInput.value || '0'));
       const extras = Math.max(0, parseFloat(extrasInput?.value || '0'));
       const grossraum = waitingInput?.checked ? 10 : 0;
-      const type = typeSelect.value || 'day';
+      const type = activeType;
 
       const base = 4.80;
       let distanceCost = 0;
@@ -46,6 +68,7 @@
         return row;
       };
 
+      result.hidden = false;
       result.replaceChildren();
       result.appendChild(makeLine(dictionary.est_base, format(base)));
       result.appendChild(makeLine(
@@ -71,9 +94,13 @@
       result.appendChild(totalRow);
     };
 
-    trigger?.addEventListener('click', () => calc());
-    window.CTS.onLangChange((lang, dict) => calc(dict));
-    calc();
+    trigger?.addEventListener('click', () => {
+      hasCalculated = true;
+      calc();
+    });
+    window.CTS.onLangChange((lang, dict) => {
+      if(hasCalculated) calc(dict);
+    });
   }
 
   document.addEventListener('DOMContentLoaded', initCalculator);
