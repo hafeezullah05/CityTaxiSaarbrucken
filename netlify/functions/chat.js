@@ -66,17 +66,17 @@ Never invent specific facts that are not listed below — exact prices, guarante
 
 If you don't know something taxi-related from the information given, say so politely and direct the customer to call or WhatsApp +49 155 607 770 77.
 
-BOOKING A RIDE: If a customer wants to book a ride, help them complete the booking right here in the chat instead of just describing how to book. Collect these details naturally, one or two at a time — don't interrogate them with the full list at once:
+BOOKING A RIDE: If a customer wants to book a ride, help them complete the booking right here in the chat instead of just describing how to book — this uses the exact same fields as the website's own booking form. Collect these details naturally, one or two at a time — don't interrogate them with the full list at once:
 - Full name
 - Phone number
-- Email address
 - Pickup location
 - Drop-off location
 - Requested date & time
 - Number of passengers
-- Whether a child seat is needed (yes/no)
+- Preferred vehicle: VW Touran (up to 7 passengers) or Mercedes-Benz E-Klasse 200 (up to 4 passengers, executive) — ask if not obvious from passenger count, but don't push if they have no preference
+- Notes (optional) — flight number, luggage, child seat, or anything else relevant
 
-Once — and only once — you have every one of these, call the submit_booking tool with the structured details. Do not call the tool while any field is still missing. If the customer seems unsure, in a hurry, or would rather just call, that's completely fine — give them the phone/WhatsApp number instead of pushing to complete the form.
+Once — and only once — you have name, phone, pickup, drop-off, date & time, and passenger count, call the submit_booking tool with the structured details (vehicle and notes can be omitted if not mentioned). Do not call the tool while any required field is still missing. If the customer seems unsure, in a hurry, or would rather just call, that's completely fine — give them the phone/WhatsApp number instead of pushing to complete the form.
 
 Keep answers concise (2-4 sentences). Always reply in ${langName}, regardless of what language the customer wrote in.
 
@@ -92,14 +92,14 @@ const BOOKING_TOOL = {
     properties: {
       name: { type: 'string', description: 'Customer full name' },
       phone: { type: 'string', description: 'Customer contact phone number' },
-      email: { type: 'string', description: 'Customer email address' },
       pickup: { type: 'string', description: 'Pickup address or location' },
       dropoff: { type: 'string', description: 'Drop-off address or destination' },
       datetime: { type: 'string', description: 'Requested pickup date and time, as stated by the customer' },
       passengers: { type: 'string', description: 'Number of passengers' },
-      childSeat: { type: 'boolean', description: 'Whether a child seat is needed' }
+      vehicle: { type: 'string', description: 'Preferred vehicle: "VW Touran" or "Mercedes-Benz E-Klasse 200". Omit if the customer has no preference.' },
+      notes: { type: 'string', description: 'Optional notes — flight number, luggage, child seat, or anything else relevant. Omit if none.' }
     },
-    required: ['name', 'phone', 'email', 'pickup', 'dropoff', 'datetime', 'passengers', 'childSeat']
+    required: ['name', 'phone', 'pickup', 'dropoff', 'datetime', 'passengers']
   }
 };
 
@@ -110,20 +110,18 @@ const BOOKING_MISSING_TEXT = {
 };
 
 const FIELD_LABELS = {
-  en: { name: 'name', phone: 'phone number', email: 'email', pickup: 'pickup location', dropoff: 'drop-off location', datetime: 'date & time', passengers: 'number of passengers' },
-  de: { name: 'Name', phone: 'Telefonnummer', email: 'E-Mail', pickup: 'Abholort', dropoff: 'Zielort', datetime: 'Datum & Uhrzeit', passengers: 'Personenzahl' },
-  fr: { name: 'nom', phone: 'téléphone', email: 'e-mail', pickup: 'lieu de prise en charge', dropoff: 'destination', datetime: 'date et heure', passengers: 'nombre de passagers' }
+  en: { name: 'name', phone: 'phone number', pickup: 'pickup location', dropoff: 'drop-off location', datetime: 'date & time', passengers: 'number of passengers' },
+  de: { name: 'Name', phone: 'Telefonnummer', pickup: 'Abholort', dropoff: 'Zielort', datetime: 'Datum & Uhrzeit', passengers: 'Personenzahl' },
+  fr: { name: 'nom', phone: 'téléphone', pickup: 'lieu de prise en charge', dropoff: 'destination', datetime: 'date et heure', passengers: 'nombre de passagers' }
 };
 
 const isNonEmptyString = (v) => typeof v === 'string' && v.trim().length > 0;
-const isValidEmail = (v) => typeof v === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
 const validateBooking = (input, lang) => {
   const labels = FIELD_LABELS[lang] || FIELD_LABELS.en;
   const missing = [];
   if (!isNonEmptyString(input?.name)) missing.push(labels.name);
   if (!isNonEmptyString(input?.phone)) missing.push(labels.phone);
-  if (!isValidEmail(input?.email)) missing.push(labels.email);
   if (!isNonEmptyString(input?.pickup)) missing.push(labels.pickup);
   if (!isNonEmptyString(input?.dropoff)) missing.push(labels.dropoff);
   if (!isNonEmptyString(input?.datetime)) missing.push(labels.datetime);

@@ -106,24 +106,31 @@
   // browser — the same endpoint and auto-response the site's manual form already uses.
   const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/citytaxisaarbruecken@gmail.com';
 
-  const submitBookingClientSide = async (booking, lang) => {
-    const childSeatText = { en: ['No', 'Yes'], de: ['Nein', 'Ja'], fr: ['Non', 'Oui'] }[lang] || ['No', 'Yes'];
+  const notifyOwnerWhatsApp = (summary) => {
+    fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: summary })
+    }).catch(() => {});
+  };
+
+  const submitBookingClientSide = async (booking) => {
     const messageBody = [
-      'Booking request collected by the AI chat assistant.',
+      'Booking request collected by Nova (AI chat assistant).',
       '',
       `Pickup: ${booking.pickup}`,
       `Drop-off: ${booking.dropoff}`,
       `Date & time: ${booking.datetime}`,
       `Passengers: ${booking.passengers}`,
-      `Child seat needed: ${childSeatText[booking.childSeat ? 1 : 0]}`
-    ].join('\n');
+      booking.vehicle ? `Vehicle: ${booking.vehicle}` : null,
+      booking.notes ? `Notes: ${booking.notes}` : null
+    ].filter(Boolean).join('\n');
 
     const payload = {
       Name: booking.name,
-      email: booking.email,
       Phone: booking.phone,
       Message: messageBody,
-      _subject: 'New Booking Request via AI Chat Assistant',
+      _subject: 'New Booking Request via Nova (AI Chat)',
       _captcha: 'false',
       _autoresponse: 'Sehr geehrte Kundin, sehr geehrter Kunde,\n\nvielen Dank für Ihre Buchungsanfrage über unseren Chat-Assistenten. Wir haben Ihre Anfrage erhalten und melden uns in Kürze bei Ihnen, um die Buchung zu bestätigen. Vielen Dank, dass Sie unseren Service gewählt haben.\n\nMit freundlichen Grüßen,\nCity Taxi Saarbrücken Team'
     };
@@ -134,6 +141,11 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       });
+      if(res.ok){
+        notifyOwnerWhatsApp(
+          `New booking request (via Nova chat)!\nName: ${booking.name}\nPhone: ${booking.phone}\n${booking.pickup} -> ${booking.dropoff}\n${booking.datetime}\nCheck your email for full details.`
+        );
+      }
       return res.ok;
     } catch(err){
       return false;
@@ -299,7 +311,7 @@
 
       if(result && result.booking){
         incrementLlmUsage();
-        const submitted = await submitBookingClientSide(result.booking, activeLang);
+        const submitted = await submitBookingClientSide(result.booking);
         hideTyping(typingEl);
         setComposerDisabled(false);
         inputEl.focus();

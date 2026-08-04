@@ -279,7 +279,7 @@
     const fab = document.getElementById(fabId);
     const main = document.getElementById(mainId);
     if(!fab || !main) return;
-    fab.classList.remove(minimizedClass);
+    fab.classList.add(minimizedClass);
     main.addEventListener('click', () => fab.classList.toggle(minimizedClass));
     document.addEventListener('click', (event) => {
       if(!fab.contains(event.target) && !fab.classList.contains(minimizedClass)){
@@ -339,19 +339,6 @@
       else btn.classList.remove('is-visible');
     });
     btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  };
-
-  CTS.initSlideshow = function({ containerId, interval = 2500 } = {}){
-    const container = document.getElementById(containerId);
-    if(!container) return;
-    const frames = Array.from(container.querySelectorAll('.slide-image'));
-    if(frames.length <= 1) return;
-    let index = 0;
-    setInterval(() => {
-      frames[index].classList.remove('active');
-      index = (index + 1) % frames.length;
-      frames[index].classList.add('active');
-    }, interval);
   };
 
   CTS.formatCurrency = function(value){

@@ -72,12 +72,6 @@
             <button class="chip" data-lang="de" type="button">DE</button>
             <button class="chip" data-lang="fr" type="button">FR</button>
           </div>
-          <div class="top-ctas">
-            <a class="btn acc pill-cta" href="tel:+4915560777077" aria-label="Call City Taxi Saarbrücken now">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              +49 155 607 770 77
-            </a>
-          </div>
         </div>
       </nav>
     </div>
@@ -109,8 +103,6 @@
             +4915560777077</a>
           <a class="btn wa" href="https://wa.me/4915560777077" target="_blank" rel="noopener noreferrer"
             aria-label="Chat via WhatsApp">💬 WhatsApp</a>
-        </div>
-        <div class="cta-row reveal mt-12">
           <a class="btn book" id="btn_book_now" href="#booking">✍️ Book Online</a>
         </div>
       </div>
@@ -150,7 +142,7 @@
           <p class="muted" id="s_krank_desc">Zuverlässiger und komfortabler Transport zu Ihren Arztterminen.</p>
         </div>
         <div class="card reveal">
-          <img class="par-svc img-contain" data-parallax-img="-0.18" alt="School Children Pick-up" src="images/intracity.jpg" loading="lazy" width="360" height="240" />
+          <img class="par-svc" data-parallax-img="-0.18" alt="School Children Pick-up" src="images/school-pickup.jpg" loading="lazy" width="360" height="240" />
           <h3 id="s_school_title">School Children Pick-up</h3>
           <p class="muted" id="s_school_desc">Safe, reliable daily transport for children to and from school.</p>
         </div>
@@ -163,13 +155,13 @@
       <h2 class="reveal" id="s_payment_title">Payment Methods</h2>
       <p class="muted reveal" id="s_payment_desc">Payment accepted by card, contactless, PayPal, or cash.</p>
       <div class="payment-grid">
-        <div class="payment-icon-card reveal">
+        <div class="payment-icon-card pay-cash reveal">
           <span class="payment-icon" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M2 10h20"></path></svg>
           </span>
           <span id="pay_cash">Cash</span>
         </div>
-        <div class="payment-icon-card reveal">
+        <div class="payment-icon-card pay-card reveal">
           <span class="payment-icon" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
           </span>
@@ -181,16 +173,14 @@
           </span>
           <span id="pay_contactless">Contactless</span>
         </div>
-        <div class="payment-icon-card reveal">
+        <div class="payment-icon-card pay-paypal reveal">
           <span class="payment-icon" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7h-1V6a4 4 0 0 0-8 0v1H9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path></svg>
           </span>
           <span id="pay_paypal">PayPal</span>
         </div>
         <div class="payment-voucher-card reveal">
-          <span class="payment-icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"></path><line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 2"></line></svg>
-          </span>
+          <img class="payment-voucher-img" src="images/DB.jpg" alt="Deutsche Bahn" loading="lazy" width="56" height="56" />
           <div>
             <h3 id="s_db_title">DB Vouchers</h3>
             <p class="muted" id="s_db_desc">We accept DB vouchers for your train-to-taxi journey.</p>
@@ -362,28 +352,47 @@
         email bookings, fill out the form below.</p>
       <div class="grid-2">
         <div class="card reveal">
-          <form class="book" action="https://formsubmit.co/citytaxisaarbruecken@gmail.com" method="POST">
-            <input type="hidden" id="autoresponse" name="_autoresponse"
-              value="Sehr geehrte Kundin, sehr geehrter Kunde,&#10;&#10;vielen Dank für Ihre Buchungsanfrage über unsere Website. Wir haben Ihre Anfrage erhalten und melden uns in Kürze bei Ihnen, um die Buchung zu bestätigen. Vielen Dank, dass Sie unseren Service gewählt haben.&#10;&#10;Mit freundlichen Grüßen,&#10;City Taxi Saarbrücken Team">
-            <label for="name">
-              <span id="lbl_name">Name</span>
-              <input id="name" name="Name" type="text" placeholder="Your full name" required />
-            </label>
-            <label for="email">
-              <span id="lbl_email">Email</span>
-              <input id="email" name="email" type="email" placeholder="you@example.com" required />
-            </label>
-            <label for="phone">
-              <span id="lbl_phone">Contact Number</span>
-              <input id="phone" name="Phone" type="tel" placeholder="+49 …" required />
-            </label>
-            <label for="message">
-              <span id="lbl_message">Message</span>
-              <textarea id="message" name="Message"
-                placeholder="Pickup address, destination, date & time, passengers, luggage…" required></textarea>
-            </label>
-            <button class="btn acc" id="btn_send" type="submit">Send Booking Request</button>
-            <div id="bookingStatus" class="muted mt-8" aria-live="polite"></div>
+          <form class="book" id="bookingForm">
+            <div class="field">
+              <label for="name" id="lbl_name">Full name</label>
+              <input id="name" name="name" type="text" placeholder="Your full name" required />
+            </div>
+            <div class="field">
+              <label for="phone" id="lbl_phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" placeholder="+49 …" required />
+            </div>
+            <div class="field">
+              <label for="pickup" id="lbl_pickup">Pickup address</label>
+              <input id="pickup" name="pickup" type="text" placeholder="Street, area, or landmark" required />
+            </div>
+            <div class="field">
+              <label for="dropoff" id="lbl_dropoff">Destination</label>
+              <input id="dropoff" name="dropoff" type="text" placeholder="Where to?" required />
+            </div>
+            <div class="field-row3">
+              <div class="field">
+                <label for="datetime" id="lbl_datetime">Date &amp; time</label>
+                <input id="datetime" name="datetime" type="datetime-local" required />
+              </div>
+              <div class="field">
+                <label for="passengers" id="lbl_passengers">Passengers</label>
+                <input id="passengers" name="passengers" type="number" min="1" max="7" value="1" required />
+              </div>
+              <div class="field">
+                <label for="vehicle" id="lbl_vehicle">Vehicle</label>
+                <select id="vehicle" name="vehicle">
+                  <option value="VW Touran">VW Touran</option>
+                  <option value="Mercedes-Benz E-Klasse 200">Mercedes-Benz E-Klasse 200</option>
+                </select>
+              </div>
+            </div>
+            <div class="field field-full">
+              <label for="notes" id="lbl_notes">Notes</label>
+              <textarea id="notes" name="notes"
+                placeholder="Flight number, luggage, child seat…"></textarea>
+            </div>
+            <button class="btn acc field-full" id="btn_send" type="submit">Request Booking</button>
+            <div id="bookingStatus" class="muted field-full" aria-live="polite"></div>
           </form>
           <p class="muted mt-10" id="booking_hint">Submitting will send your request directly to our
             inbox without opening your email app. You'll see a confirmation here once it's sent.</p>
@@ -414,29 +423,12 @@
         <a id="btn_leave_review" class="btn acc" href="https://share.google/eDlqIjHdvF2Ti9vQv" target="_blank"
           rel="noopener noreferrer">★ Leave a Google Review</a>
       </div>
-      <p class="muted reveal" id="gallery_caption">A look around Saarbrücken — where we drive every day.</p>
-      <div id="slideshow-container" class="reviews-embed reveal">
-        <img src="images/1.jpg" alt="Saarbrücken town hall (Rathaus) at dusk" class="slide-image active" width="640" height="420">
-        <img src="images/2.jpg" alt="Saar river promenade in Saarbrücken" class="slide-image" loading="lazy" width="640"
-          height="420">
-        <img src="images/3.jpg" alt="Ludwigskirche in Saarbrücken at sunset" class="slide-image" loading="lazy" width="640"
-          height="420">
-        <img src="images/4.jpg" alt="Aerial night view of Saarbrücken town hall and city centre" class="slide-image" loading="lazy" width="640"
-          height="420">
-        <img src="images/5.jpg" alt="Saarbrücken Hauptbahnhof (main train station)" class="slide-image" loading="lazy" width="640"
-          height="420">
-        <img src="images/6.jpg" alt="Saarbrücken town hall (Rathaus) by day" class="slide-image" loading="lazy" width="640"
-          height="420">
-        <img src="images/7.jpg" alt="Saarbrücken Schloss (castle) at dusk" class="slide-image" loading="lazy" width="640"
-          height="420">
+      <div class="rating-pill reveal">
+        <span class="rating-score">4.9</span>
+        <span class="rating-stars" aria-hidden="true">★★★★★</span>
+        <span class="rating-source">Google</span>
       </div>
-      <div class="testimonial-block reveal" aria-live="polite">
-        <h3 id="testimonials_heading" class="mt-0">What riders say</h3>
-        <p class="testimonial-quote" id="testimonial_quote">“Professional drivers and spotless cars. Highly recommend!”
-        </p>
-        <p class="testimonial-author" id="testimonial_author">— Lara S.</p>
-      </div>
-
+      <div class="review-grid reveal" id="reviewGrid" aria-live="polite"></div>
     </div>
   </section>
 
