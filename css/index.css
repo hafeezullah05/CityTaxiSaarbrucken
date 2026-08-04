@@ -501,6 +501,11 @@
       resize: vertical
     }
 
+    form.book input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+
     @media (max-width: 640px) {
       form.book,
       form.book .field-row3 {
